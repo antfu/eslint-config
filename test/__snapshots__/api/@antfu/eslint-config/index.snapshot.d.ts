@@ -1698,7 +1698,6 @@ export interface RuleOptions {
   'test/no-interpolation-in-snapshots'?: Linter.RuleEntry<[]>;
   'test/no-large-snapshots'?: Linter.RuleEntry<TestNoLargeSnapshots>;
   'test/no-mocks-import'?: Linter.RuleEntry<[]>;
-  'test/no-only-tests'?: Linter.RuleEntry<TestNoOnlyTests>;
   'test/no-restricted-matchers'?: Linter.RuleEntry<TestNoRestrictedMatchers>;
   'test/no-restricted-vi-methods'?: Linter.RuleEntry<TestNoRestrictedViMethods>;
   'test/no-standalone-expect'?: Linter.RuleEntry<TestNoStandaloneExpect>;
@@ -10407,12 +10406,6 @@ type TestNoLargeSnapshots = [] | [{
   allowedSnapshots?: {
     [k: string]: unknown[] | undefined;
   };
-}];
-type TestNoOnlyTests = [] | [{
-  block?: string[];
-  focus?: string[];
-  functions?: string[];
-  fix?: boolean;
 }];
 type TestNoRestrictedMatchers = [] | [{
   [k: string]: (string | null) | undefined;
