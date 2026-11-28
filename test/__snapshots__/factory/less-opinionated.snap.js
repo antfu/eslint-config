@@ -583,9 +583,9 @@
     "name": "antfu/test/rules",
     "rules": [
       "test/consistent-test-it",
+      "test/no-focused-tests",
       "test/no-identical-title",
       "test/no-import-node-test",
-      "test/no-only-tests",
       "test/prefer-hooks-in-order",
       "test/prefer-lowercase-title",
       "- antfu/no-top-level-await",
