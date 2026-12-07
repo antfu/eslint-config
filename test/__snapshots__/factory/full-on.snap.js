@@ -523,23 +523,11 @@
     ],
   },
   {
-    "files": [
-      "**/*.?([cm])[jt]s?(x)",
-      "**/*.{c,le,sc}ss",
-      "**/*.json",
-      "**/*.json5",
-      "**/*.md",
-      "**/*.svelte?(.{js,ts})",
-      "**/*.vue",
-      "**/*.y?(a)ml",
-      "**/*.xml",
-      "**/*.htm?(l)",
-      "**/*.jsonc",
-      "**/*.toml",
-      "**/*.{g,graph}ql",
-    ],
     "ignores": [
-      "**/*.md/**/*.?([cm])[jt]s?(x)",
+      "**/*.md/**",
+      "**/*.vue/**",
+      "**/*.astro/*.ts",
+      "**/*.?([cm])ts/*.html",
     ],
     "name": "antfu/antislop/rules/universal",
     "rules": [

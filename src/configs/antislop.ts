@@ -1,6 +1,6 @@
 import type { OptionsAntislop, OptionsHasTypeScript, TypedFlatConfigItem } from '../types'
 
-import { GLOB_ALL_SRC, GLOB_GRAPHQL, GLOB_JSONC, GLOB_MARKDOWN_CODE, GLOB_SRC, GLOB_TOML } from '../globs'
+import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_SRC, GLOB_TS, GLOB_VUE } from '../globs'
 import { ensurePackages, interopDefault } from '../utils'
 
 export async function antislop(
@@ -51,23 +51,18 @@ export async function antislop(
           }
         : {},
     },
-    // `no-em-dash` supports any language, so it's applied across all
-    // prose-bearing file types instead of being limited to JS/TS
+    // `no-em-dash` supports any language, so omit `files` and let it run on
+    // every configured language while ignoring virtual sub-files emitted by
+    // processors (whose text is already scanned as part of the host file)
     ...slop
       ? [
           {
-            files: [
-              ...GLOB_ALL_SRC,
-              GLOB_JSONC,
-              GLOB_TOML,
-              GLOB_GRAPHQL,
+            ignores: [
+              `${GLOB_MARKDOWN}/**`,
+              `${GLOB_VUE}/**`,
+              GLOB_ASTRO_TS,
+              `${GLOB_TS}/*.html`,
             ],
-            /**
-             * Markdown code fences are already scanned as part of the raw
-             * Markdown text, so exclude the virtual embedded-code files to
-             * avoid reporting the same em dash twice
-             */
-            ignores: [GLOB_MARKDOWN_CODE],
             name: 'antfu/antislop/rules/universal',
             rules: {
               'slop/no-em-dash': 'error',
