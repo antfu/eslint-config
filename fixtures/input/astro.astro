@@ -18,4 +18,22 @@ const content = "hi!";
   document.querySelector('h1')?.addEventListener('click', () => {
         logger('clicked');
   });
+
+  function someFunction() {
+    const theme = (() => {
+      if (
+        typeof localStorage !== 'undefined' && localStorage.getItem('theme') && typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ) {
+        return localStorage.getItem('theme')
+      }
+    })()
+    if (theme === 'light') {
+      document.documentElement.classList.remove('dark')
+    } else {
+      document.documentElement.classList.add('dark')
+    }
+    if (!theme) document.documentElement.classList.remove('dark')
+    return
+  }
+  someFunction()
 </script>
