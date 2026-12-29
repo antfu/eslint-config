@@ -52,6 +52,11 @@ export async function markdown(
         'markdown/fenced-code-language': 'off',
         /** https://github.com/eslint/markdown/issues/294 */
         'markdown/no-missing-label-refs': 'off',
+        ...gfm
+          ? {
+              'markdown/table-column-count': 'error',
+            }
+          : {},
         ...overridesMarkdown,
       },
     },
