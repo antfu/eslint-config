@@ -2,7 +2,7 @@
   "name": "@antfu/eslint-config",
   "type": "module",
   "version": "10.0.0",
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "description": "Anthony's ESLint config",
   "author": "Anthony Fu <anthonyfu117@hotmail.com> (https://github.com/antfu/)",
   "license": "MIT",
@@ -54,18 +54,19 @@
     "astro-eslint-parser": ">=1.0.2",
     "eslint": "^9.10.0 || ^10.0.0",
     "eslint-plugin-astro": ">=1.2.0",
-    "eslint-plugin-erasable-syntax-only": "^0.7.1",
+    "eslint-plugin-erasable-syntax-only": "^0.7.1 || ^0.8.0",
     "eslint-plugin-format": ">=0.1.0",
     "eslint-plugin-jsx-a11y": ">=6.10.2",
+    "eslint-plugin-mdx": "^3.10.2",
     "eslint-plugin-react-refresh": "^0.5.0",
     "eslint-plugin-slop": ">=0.1.1",
-    "eslint-plugin-solid": "^0.17.0",
+    "eslint-plugin-solid": "^0.17.0 || ^0.18.0 || ^0.19.0 || ^0.20.0",
     "eslint-plugin-sonarjs": ">=4.0.0",
     "eslint-plugin-svelte": ">=2.35.1",
     "eslint-plugin-vuejs-accessibility": "^2.4.1",
-    "prettier-plugin-astro": "^0.14.0",
+    "prettier-plugin-astro": "^1.1.1",
     "prettier-plugin-slidev": "^1.0.5",
-    "svelte-eslint-parser": ">=0.37.0"
+    "svelte-eslint-parser": ">=1.1.1"
   },
   "peerDependenciesMeta": {
     "@angular-eslint/eslint-plugin": {
@@ -102,6 +103,9 @@
       "optional": true
     },
     "eslint-plugin-jsx-a11y": {
+      "optional": true
+    },
+    "eslint-plugin-mdx": {
       "optional": true
     },
     "eslint-plugin-react-refresh": {
@@ -191,6 +195,7 @@
     "eslint-plugin-erasable-syntax-only": "catalog:peer",
     "eslint-plugin-format": "catalog:peer",
     "eslint-plugin-jsx-a11y": "catalog:peer",
+    "eslint-plugin-mdx": "catalog:peer",
     "eslint-plugin-react-refresh": "catalog:peer",
     "eslint-plugin-slop": "catalog:peer",
     "eslint-plugin-solid": "catalog:peer",

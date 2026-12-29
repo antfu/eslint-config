@@ -2,7 +2,7 @@ import type { OptionsFormatters, StylisticConfig, TypedFlatConfigItem } from '..
 import type { VendoredPrettierOptions, VendoredPrettierRuleOptions } from '../vender/prettier-types'
 
 import { isPackageExists } from 'local-pkg'
-import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs'
+import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_MDX, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs'
 
 import { ensurePackages, interopDefault, isPackageInScope, parserPlain } from '../utils'
 import { StylisticConfigDefaults } from './stylistic'
@@ -144,10 +144,31 @@ function buildMarkdownConfigs(
     })
   }
 
+  if (formater === 'prettier') {
+    configs.push({
+      files: [GLOB_MDX],
+      languageOptions: {
+        parser: parserPlain,
+      },
+      name: 'antfu/formatter/mdx',
+      rules: {
+        'format/prettier': [
+          'error',
+          mergePrettierOptions(prettierOptions, {
+            embeddedLanguageFormatting: 'off',
+            parser: 'mdx',
+          }),
+        ],
+      },
+    })
+  }
+
   return configs
 }
 
-function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): TypedFlatConfigItem[] {
+async function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Promise<TypedFlatConfigItem[]> {
+  const pluginStylistic = await interopDefault(import('@stylistic/eslint-plugin'))
+
   return [
     {
       files: [GLOB_ASTRO],
@@ -171,13 +192,15 @@ function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): TypedFlatC
       files: [GLOB_ASTRO, GLOB_ASTRO_TS],
       name: 'antfu/formatter/astro/disables',
       rules: {
-        'style/arrow-parens': 'off',
-        'style/block-spacing': 'off',
-        'style/comma-dangle': 'off',
-        'style/indent': 'off',
-        'style/no-multi-spaces': 'off',
-        'style/quotes': 'off',
-        'style/semi': 'off',
+        'antfu/consistent-chaining': 'off',
+        'antfu/consistent-list-newline': 'off',
+        'antfu/if-newline': 'off',
+        'antfu/reasonable-newline': 'off',
+        ...Object.fromEntries(
+          Object.keys(pluginStylistic.rules)
+            .sort()
+            .map(rule => [`style/${rule}`, 'off']),
+        ),
       },
     },
   ]
@@ -331,7 +354,7 @@ export async function formatters(
     configs.push(...buildMarkdownConfigs(options, prettierOptions, dprintOptions))
 
   if (options.astro)
-    configs.push(...buildAstroConfigs(prettierOptions))
+    configs.push(...await buildAstroConfigs(prettierOptions))
 
   if (options.graphql)
     configs.push(buildGraphqlConfig(prettierOptions))

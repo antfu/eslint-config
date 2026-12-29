@@ -24,6 +24,7 @@ export async function jsdoc(_) {}
 export async function jsonc(_) {}
 export async function jsx(_) {}
 export async function markdown(_) {}
+export async function mdx(_) {}
 export async function nextjs(_) {}
 export async function node() {}
 export async function perfectionist(_) {}
@@ -68,6 +69,8 @@ export var GLOB_LESS /* const */
 export var GLOB_MARKDOWN /* const */
 export var GLOB_MARKDOWN_CODE /* const */
 export var GLOB_MARKDOWN_IN_MARKDOWN /* const */
+export var GLOB_MDX /* const */
+export var GLOB_MDX_CODE /* const */
 export var GLOB_POSTCSS /* const */
 export var GLOB_SCSS /* const */
 export var GLOB_SRC /* const */
