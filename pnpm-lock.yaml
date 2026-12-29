@@ -387,9 +387,6 @@ catalogs:
     eslint-plugin-n:
       specifier: ^18.6.0
       version: 18.6.0
-    eslint-plugin-no-only-tests:
-      specifier: ^3.4.0
-      version: 3.4.0
     eslint-plugin-perfectionist:
       specifier: ^5.14.0
       version: 5.14.0
@@ -500,9 +497,6 @@ importers:
       eslint-plugin-n:
         specifier: catalog:prod
         version: 18.6.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
-      eslint-plugin-no-only-tests:
-        specifier: catalog:prod
-        version: 3.4.0
       eslint-plugin-perfectionist:
         specifier: catalog:prod
         version: 5.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -2882,10 +2876,6 @@ packages:
         optional: true
       typescript:
         optional: true
-
-  eslint-plugin-no-only-tests@3.4.0:
-    resolution: {integrity: sha512-4S3/9Nb7A2tiMcpzEQE9bQSlpeOz6WJkgryBuou/SA8W2x2c8Zf4j0NvTKBjv6qNhF9T79tmkecm/0CHqV0UGg==}
-    engines: {node: '>=5.0.0'}
 
   eslint-plugin-perfectionist@5.14.0:
     resolution: {integrity: sha512-z8mINHD3a4lMwtCuBJ5d5oZjfKwFjWF1gVKXxnUr04beCFwFYQP4TWd+182Mnk038n5Wc+LtSuvQMpbnPvdVSg==}
@@ -7131,8 +7121,6 @@ snapshots:
       semver: 7.8.6
     optionalDependencies:
       typescript: 6.0.3
-
-  eslint-plugin-no-only-tests@3.4.0: {}
 
   eslint-plugin-perfectionist@5.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
