@@ -379,6 +379,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "languageOptions": {
@@ -472,6 +473,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "antfu/typescript/rules-type-aware",
@@ -1077,6 +1079,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "antfu/react/type-aware-rules",
@@ -1743,6 +1746,18 @@
   },
   {
     "files": [
+      "**/*.mdx",
+    ],
+    "languageOptions": {
+      "parser": "parser-plain",
+    },
+    "name": "antfu/formatter/mdx",
+    "rules": [
+      "format/prettier",
+    ],
+  },
+  {
+    "files": [
       "**/*.astro",
     ],
     "languageOptions": {
@@ -1872,6 +1887,73 @@
     "name": "antfu/formatter/graphql",
     "rules": [
       "format/prettier",
+    ],
+  },
+  {
+    "name": "antfu/mdx/setup",
+    "plugins": [
+      "mdx",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx",
+    ],
+    "languageOptions": {
+      "parser": "eslint-mdx",
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true,
+        },
+      },
+    },
+    "name": "antfu/mdx/rules",
+    "processor": "mdx/remark",
+    "rules": [
+      "mdx/remark",
+      "no-unused-expressions",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx/**/*.?([cm])[jt]s?(x)",
+      "**/*.mdx/**/*.vue",
+    ],
+    "languageOptions": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "impliedStrict": true,
+        },
+      },
+    },
+    "name": "antfu/mdx/disables/code",
+    "rules": [
+      "- antfu/no-top-level-await",
+      "- e18e/prefer-static-regex",
+      "- no-alert",
+      "- no-console",
+      "- no-labels",
+      "- no-lone-blocks",
+      "- no-restricted-syntax",
+      "- no-undef",
+      "- no-unused-expressions",
+      "- no-unused-labels",
+      "- no-unused-vars",
+      "- node/prefer-global/process",
+      "- style/comma-dangle",
+      "- style/eol-last",
+      "- style/padding-line-between-statements",
+      "- ts/consistent-type-imports",
+      "- ts/explicit-function-return-type",
+      "- ts/no-namespace",
+      "- ts/no-redeclare",
+      "- ts/no-require-imports",
+      "- ts/no-unused-expressions",
+      "- ts/no-unused-vars",
+      "- ts/no-use-before-define",
+      "- unicode-bom",
+      "- unused-imports/no-unused-imports",
+      "- unused-imports/no-unused-vars",
     ],
   },
   {

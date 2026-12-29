@@ -32,6 +32,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
   angular?: boolean | OptionsOverrides;
   antislop?: boolean | OptionsAntislop;
   markdown?: boolean | OptionsMarkdown;
+  mdx?: boolean | OptionsOverrides;
   stylistic?: boolean | (StylisticConfig & OptionsOverrides);
   regexp?: boolean | (OptionsRegExp & OptionsOverrides);
   react?: boolean | OptionsReact;
@@ -619,6 +620,56 @@ export interface RuleOptions {
   'max-params'?: Linter.RuleEntry<MaxParams>;
   'max-statements'?: Linter.RuleEntry<MaxStatements>;
   'max-statements-per-line'?: Linter.RuleEntry<MaxStatementsPerLine>;
+  'mdx/blockquote-indentation'?: Linter.RuleEntry<MdxBlockquoteIndentation>;
+  'mdx/checkbox-character-style'?: Linter.RuleEntry<MdxCheckboxCharacterStyle>;
+  'mdx/code-block-style'?: Linter.RuleEntry<MdxCodeBlockStyle>;
+  'mdx/definition-case'?: Linter.RuleEntry<MdxDefinitionCase>;
+  'mdx/definition-spacing'?: Linter.RuleEntry<MdxDefinitionSpacing>;
+  'mdx/emphasis-marker'?: Linter.RuleEntry<MdxEmphasisMarker>;
+  'mdx/fenced-code-flag'?: Linter.RuleEntry<MdxFencedCodeFlag>;
+  'mdx/fenced-code-marker'?: Linter.RuleEntry<MdxFencedCodeMarker>;
+  'mdx/final-definition'?: Linter.RuleEntry<MdxFinalDefinition>;
+  'mdx/final-newline'?: Linter.RuleEntry<MdxFinalNewline>;
+  'mdx/hard-break-spaces'?: Linter.RuleEntry<MdxHardBreakSpaces>;
+  'mdx/heading-increment'?: Linter.RuleEntry<MdxHeadingIncrement>;
+  'mdx/heading-style'?: Linter.RuleEntry<MdxHeadingStyle>;
+  'mdx/link-title-style'?: Linter.RuleEntry<MdxLinkTitleStyle>;
+  'mdx/list-item-bullet-indent'?: Linter.RuleEntry<MdxListItemBulletIndent>;
+  'mdx/list-item-content-indent'?: Linter.RuleEntry<MdxListItemContentIndent>;
+  'mdx/list-item-indent'?: Linter.RuleEntry<MdxListItemIndent>;
+  'mdx/list-item-spacing'?: Linter.RuleEntry<MdxListItemSpacing>;
+  'mdx/maximum-heading-length'?: Linter.RuleEntry<MdxMaximumHeadingLength>;
+  'mdx/maximum-line-length'?: Linter.RuleEntry<MdxMaximumLineLength>;
+  'mdx/no-blockquote-without-marker'?: Linter.RuleEntry<MdxNoBlockquoteWithoutMarker>;
+  'mdx/no-consecutive-blank-lines'?: Linter.RuleEntry<MdxNoConsecutiveBlankLines>;
+  'mdx/no-duplicate-definitions'?: Linter.RuleEntry<MdxNoDuplicateDefinitions>;
+  'mdx/no-duplicate-headings'?: Linter.RuleEntry<MdxNoDuplicateHeadings>;
+  'mdx/no-duplicate-headings-in-section'?: Linter.RuleEntry<MdxNoDuplicateHeadingsInSection>;
+  'mdx/no-emphasis-as-heading'?: Linter.RuleEntry<MdxNoEmphasisAsHeading>;
+  'mdx/no-file-name-articles'?: Linter.RuleEntry<MdxNoFileNameArticles>;
+  'mdx/no-file-name-consecutive-dashes'?: Linter.RuleEntry<MdxNoFileNameConsecutiveDashes>;
+  'mdx/no-file-name-irregular-characters'?: Linter.RuleEntry<MdxNoFileNameIrregularCharacters>;
+  'mdx/no-file-name-mixed-case'?: Linter.RuleEntry<MdxNoFileNameMixedCase>;
+  'mdx/no-file-name-outer-dashes'?: Linter.RuleEntry<MdxNoFileNameOuterDashes>;
+  'mdx/no-heading-content-indent'?: Linter.RuleEntry<MdxNoHeadingContentIndent>;
+  'mdx/no-heading-punctuation'?: Linter.RuleEntry<MdxNoHeadingPunctuation>;
+  'mdx/no-literal-urls'?: Linter.RuleEntry<MdxNoLiteralUrls>;
+  'mdx/no-multiple-toplevel-headings'?: Linter.RuleEntry<MdxNoMultipleToplevelHeadings>;
+  'mdx/no-shell-dollars'?: Linter.RuleEntry<MdxNoShellDollars>;
+  'mdx/no-shortcut-reference-image'?: Linter.RuleEntry<MdxNoShortcutReferenceImage>;
+  'mdx/no-shortcut-reference-link'?: Linter.RuleEntry<MdxNoShortcutReferenceLink>;
+  'mdx/no-table-indentation'?: Linter.RuleEntry<MdxNoTableIndentation>;
+  'mdx/no-undefined-references'?: Linter.RuleEntry<MdxNoUndefinedReferences>;
+  'mdx/no-unused-definitions'?: Linter.RuleEntry<MdxNoUnusedDefinitions>;
+  'mdx/ordered-list-marker-style'?: Linter.RuleEntry<MdxOrderedListMarkerStyle>;
+  'mdx/ordered-list-marker-value'?: Linter.RuleEntry<MdxOrderedListMarkerValue>;
+  'mdx/remark'?: Linter.RuleEntry<MdxRemark>;
+  'mdx/rule-style'?: Linter.RuleEntry<MdxRuleStyle>;
+  'mdx/strong-marker'?: Linter.RuleEntry<MdxStrongMarker>;
+  'mdx/table-cell-padding'?: Linter.RuleEntry<MdxTableCellPadding>;
+  'mdx/table-pipe-alignment'?: Linter.RuleEntry<MdxTablePipeAlignment>;
+  'mdx/table-pipes'?: Linter.RuleEntry<MdxTablePipes>;
+  'mdx/unordered-list-marker-style'?: Linter.RuleEntry<MdxUnorderedListMarkerStyle>;
   'multiline-comment-style'?: Linter.RuleEntry<MultilineCommentStyle>;
   'multiline-ternary'?: Linter.RuleEntry<MultilineTernary>;
   'new-cap'?: Linter.RuleEntry<NewCap>;
@@ -2669,7 +2720,7 @@ export interface StylisticOptions extends StylisticConfig, OptionsOverrides {
 
 // #region Types
 export type Awaitable<T> = T | Promise<T>;
-export type ConfigNames = 'antfu/gitignore' | 'antfu/ignores' | 'antfu/javascript/setup' | 'antfu/javascript/rules' | 'antfu/eslint-comments/rules' | 'antfu/command/rules' | 'antfu/perfectionist/setup' | 'antfu/node/setup' | 'antfu/node/rules' | 'antfu/jsdoc/setup' | 'antfu/jsdoc/rules' | 'antfu/imports/rules' | 'antfu/e18e/rules' | 'antfu/unicorn/setup' | 'antfu/unicorn/rules' | 'antfu/jsx/setup' | 'antfu/typescript/setup' | 'antfu/typescript/parser' | 'antfu/typescript/type-aware-parser' | 'antfu/typescript/rules' | 'antfu/typescript/rules-type-aware' | 'antfu/typescript/erasable-syntax-only' | 'antfu/antislop/setup' | 'antfu/antislop/rules/universal' | 'antfu/antislop/rules/javascript' | 'antfu/stylistic/rules' | 'antfu/regexp/rules' | 'antfu/test/setup' | 'antfu/test/rules' | 'antfu/vue/setup' | 'antfu/vue/rules' | 'antfu/react/setup' | 'antfu/react/rules' | 'antfu/react/typescript' | 'antfu/react/type-aware-rules' | 'antfu/nextjs/setup' | 'antfu/nextjs/rules' | 'antfu/solid/setup' | 'antfu/solid/rules' | 'antfu/svelte/setup' | 'antfu/svelte/rules' | 'antfu/unocss' | 'antfu/astro/setup' | 'antfu/astro/rules' | 'antfu/angular/setup' | 'antfu/angular/rules/ts' | 'antfu/angular/rules/template' | 'antfu/jsonc/setup' | 'antfu/jsonc/rules' | 'antfu/sort/package-json' | 'antfu/sort/tsconfig-json' | 'antfu/pnpm/package-json' | 'antfu/pnpm/pnpm-workspace-yaml' | 'antfu/pnpm/pnpm-workspace-yaml-stylistic' | 'antfu/pnpm/pnpm-workspace-yaml-sort' | 'antfu/yaml/setup' | 'antfu/yaml/rules' | 'antfu/toml/setup' | 'antfu/toml/rules' | 'antfu/markdown/setup' | 'antfu/markdown/processor' | 'antfu/markdown/parser' | 'antfu/markdown/rules' | 'antfu/markdown/disables/code' | 'antfu/formatter/setup' | 'antfu/formatter/css' | 'antfu/formatter/scss' | 'antfu/formatter/less' | 'antfu/formatter/html' | 'antfu/formatter/xml' | 'antfu/formatter/svg' | 'antfu/formatter/markdown' | 'antfu/formatter/astro' | 'antfu/formatter/astro/disables' | 'antfu/formatter/graphql' | 'antfu/disables/scripts' | 'antfu/disables/cli' | 'antfu/disables/bin' | 'antfu/disables/dts' | 'antfu/disables/cjs' | 'antfu/disables/config-files';
+export type ConfigNames = 'antfu/gitignore' | 'antfu/ignores' | 'antfu/javascript/setup' | 'antfu/javascript/rules' | 'antfu/eslint-comments/rules' | 'antfu/command/rules' | 'antfu/perfectionist/setup' | 'antfu/node/setup' | 'antfu/node/rules' | 'antfu/jsdoc/setup' | 'antfu/jsdoc/rules' | 'antfu/imports/rules' | 'antfu/e18e/rules' | 'antfu/unicorn/setup' | 'antfu/unicorn/rules' | 'antfu/jsx/setup' | 'antfu/typescript/setup' | 'antfu/typescript/parser' | 'antfu/typescript/type-aware-parser' | 'antfu/typescript/rules' | 'antfu/typescript/rules-type-aware' | 'antfu/typescript/erasable-syntax-only' | 'antfu/antislop/setup' | 'antfu/antislop/rules/universal' | 'antfu/antislop/rules/javascript' | 'antfu/stylistic/rules' | 'antfu/regexp/rules' | 'antfu/test/setup' | 'antfu/test/rules' | 'antfu/vue/setup' | 'antfu/vue/rules' | 'antfu/react/setup' | 'antfu/react/rules' | 'antfu/react/typescript' | 'antfu/react/type-aware-rules' | 'antfu/nextjs/setup' | 'antfu/nextjs/rules' | 'antfu/solid/setup' | 'antfu/solid/rules' | 'antfu/svelte/setup' | 'antfu/svelte/rules' | 'antfu/unocss' | 'antfu/astro/setup' | 'antfu/astro/rules' | 'antfu/angular/setup' | 'antfu/angular/rules/ts' | 'antfu/angular/rules/template' | 'antfu/jsonc/setup' | 'antfu/jsonc/rules' | 'antfu/sort/package-json' | 'antfu/sort/tsconfig-json' | 'antfu/pnpm/package-json' | 'antfu/pnpm/pnpm-workspace-yaml' | 'antfu/pnpm/pnpm-workspace-yaml-stylistic' | 'antfu/pnpm/pnpm-workspace-yaml-sort' | 'antfu/yaml/setup' | 'antfu/yaml/rules' | 'antfu/toml/setup' | 'antfu/toml/rules' | 'antfu/markdown/setup' | 'antfu/markdown/processor' | 'antfu/markdown/parser' | 'antfu/markdown/rules' | 'antfu/markdown/disables/code' | 'antfu/formatter/setup' | 'antfu/formatter/css' | 'antfu/formatter/scss' | 'antfu/formatter/less' | 'antfu/formatter/html' | 'antfu/formatter/xml' | 'antfu/formatter/svg' | 'antfu/formatter/markdown' | 'antfu/formatter/mdx' | 'antfu/formatter/astro' | 'antfu/formatter/astro/disables' | 'antfu/formatter/graphql' | 'antfu/mdx/setup' | 'antfu/mdx/rules' | 'antfu/mdx/disables/code' | 'antfu/disables/scripts' | 'antfu/disables/cli' | 'antfu/disables/bin' | 'antfu/disables/dts' | 'antfu/disables/cjs' | 'antfu/disables/config-files';
 export type OptionsTypescript = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly) | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly);
 export type ResolvedOptions<T> = T extends boolean ? never : NonNullable<T>;
 export type Rules = Record<string, Linter.RuleEntry<any> | undefined> & RuleOptions;
@@ -2704,6 +2755,7 @@ export declare function jsdoc(_?: OptionsStylistic): Promise<TypedFlatConfigItem
 export declare function jsonc(_?: OptionsFiles & OptionsStylistic & OptionsOverrides): Promise<TypedFlatConfigItem[]>;
 export declare function jsx(_?: OptionsJSX): Promise<TypedFlatConfigItem[]>;
 export declare function markdown(_?: OptionsFiles & OptionsComponentExts & OptionsMarkdown): Promise<TypedFlatConfigItem[]>;
+export declare function mdx(_?: OptionsFiles & OptionsComponentExts & OptionsOverrides): Promise<TypedFlatConfigItem[]>;
 export declare function nextjs(_?: OptionsOverrides & OptionsFiles): Promise<TypedFlatConfigItem[]>;
 export declare function node(): Promise<TypedFlatConfigItem[]>;
 export declare function perfectionist(_: OptionsOverrides): Promise<TypedFlatConfigItem[]>;
@@ -2757,6 +2809,8 @@ export declare const GLOB_LESS: string;
 export declare const GLOB_MARKDOWN: string;
 export declare const GLOB_MARKDOWN_CODE: string;
 export declare const GLOB_MARKDOWN_IN_MARKDOWN: string;
+export declare const GLOB_MDX: string;
+export declare const GLOB_MDX_CODE: string;
 export declare const GLOB_POSTCSS: string;
 export declare const GLOB_SCSS: string;
 export declare const GLOB_SRC: string;
@@ -4994,6 +5048,135 @@ type MaxStatements = [] | [(number | {
 type MaxStatementsPerLine = [] | [{
   max?: number;
 }];
+type MdxBlockquoteIndentation = [] | [(number | string)];
+type MdxCheckboxCharacterStyle = [] | [("consistent" | {
+  checked?: ("consistent" | "X" | "x");
+  unchecked?: (" " | "\t" | "consistent");
+})];
+type MdxCodeBlockStyle = [] | [("consistent" | "fenced" | "indented")];
+type MdxDefinitionCase = [] | [{
+  enabled: true;
+}];
+type MdxDefinitionSpacing = [] | [{
+  enabled: true;
+}];
+type MdxEmphasisMarker = [] | [("_" | "*" | "consistent")];
+type MdxFencedCodeFlag = [] | [(string[] | {
+  allowEmpty?: boolean;
+  flags?: string[];
+})];
+type MdxFencedCodeMarker = [] | [("`" | "~" | "consistent")];
+type MdxFinalDefinition = [] | [{
+  enabled: true;
+}];
+type MdxFinalNewline = [] | [{
+  enabled: true;
+}];
+type MdxHardBreakSpaces = [] | [{
+  allowSpaces?: boolean;
+}];
+type MdxHeadingIncrement = [] | [{
+  enabled: true;
+}];
+type MdxHeadingStyle = [] | [("atx-closed" | "atx" | "consistent" | "setext")];
+type MdxLinkTitleStyle = [] | [("\"" | "'" | "()" | "consistent")];
+type MdxListItemBulletIndent = [] | [{
+  enabled: true;
+}];
+type MdxListItemContentIndent = [] | [{
+  enabled: true;
+}];
+type MdxListItemIndent = [] | [("mixed" | "one" | "tab")];
+type MdxListItemSpacing = [] | [{
+  checkBlanks?: boolean;
+}];
+type MdxMaximumHeadingLength = [] | [(number | {
+  size?: (number | null);
+  stringLength?: unknown;
+})];
+type MdxMaximumLineLength = [] | [(number | {
+  size?: (number | null);
+})];
+type MdxNoBlockquoteWithoutMarker = [] | [{
+  enabled: true;
+}];
+type MdxNoConsecutiveBlankLines = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateDefinitions = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateHeadings = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateHeadingsInSection = [] | [{
+  enabled: true;
+}];
+type MdxNoEmphasisAsHeading = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameArticles = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameConsecutiveDashes = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameIrregularCharacters = [] | [(string | {
+  [k: string]: unknown | undefined;
+} | null)];
+type MdxNoFileNameMixedCase = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameOuterDashes = [] | [{
+  enabled: true;
+}];
+type MdxNoHeadingContentIndent = [] | [{
+  enabled: true;
+}];
+type MdxNoHeadingPunctuation = [] | [(string | {
+  [k: string]: unknown | undefined;
+} | null)];
+type MdxNoLiteralUrls = [] | [{
+  enabled: true;
+}];
+type MdxNoMultipleToplevelHeadings = [] | [number];
+type MdxNoShellDollars = [] | [{
+  enabled: true;
+}];
+type MdxNoShortcutReferenceImage = [] | [{
+  enabled: true;
+}];
+type MdxNoShortcutReferenceLink = [] | [{
+  enabled: true;
+}];
+type MdxNoTableIndentation = [] | [{
+  enabled: true;
+}];
+type MdxNoUndefinedReferences = [] | [{
+  allow?: (string | {
+    [k: string]: unknown | undefined;
+  })[];
+  allowShortcutLink?: boolean;
+}];
+type MdxNoUnusedDefinitions = [] | [{
+  enabled: true;
+}];
+type MdxOrderedListMarkerStyle = [] | [("." | ")" | "consistent")];
+type MdxOrderedListMarkerValue = [] | [("one" | "ordered" | "single")];
+type MdxRemark = [] | [{
+  deprecationWarnings?: boolean;
+  native?: boolean;
+}];
+type MdxRuleStyle = [] | [string];
+type MdxStrongMarker = [] | [("_" | "*" | "consistent")];
+type MdxTableCellPadding = [] | [("compact" | "consistent" | "padded")];
+type MdxTablePipeAlignment = [] | [{
+  enabled: true;
+}];
+type MdxTablePipes = [] | [{
+  enabled: true;
+}];
+type MdxUnorderedListMarkerStyle = [] | [("-" | "*" | "+" | "consistent")];
 type MultilineCommentStyle = ([] | [("starred-block" | "bare-block")] | [] | ["separate-lines"] | ["separate-lines", {
   checkJSDoc?: boolean;
 }]);

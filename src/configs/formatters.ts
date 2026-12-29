@@ -2,7 +2,7 @@ import type { OptionsFormatters, StylisticConfig, TypedFlatConfigItem } from '..
 import type { VendoredPrettierOptions, VendoredPrettierRuleOptions } from '../vender/prettier-types'
 
 import { isPackageExists } from 'local-pkg'
-import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs'
+import { GLOB_ASTRO, GLOB_ASTRO_TS, GLOB_CSS, GLOB_GRAPHQL, GLOB_HTML, GLOB_LESS, GLOB_MARKDOWN, GLOB_MDX, GLOB_POSTCSS, GLOB_SCSS, GLOB_SVG, GLOB_XML } from '../globs'
 
 import { ensurePackages, interopDefault, isPackageInScope, parserPlain } from '../utils'
 import { StylisticConfigDefaults } from './stylistic'
@@ -138,6 +138,25 @@ function buildMarkdownConfigs(
             plugins: [
               'prettier-plugin-slidev',
             ],
+          }),
+        ],
+      },
+    })
+  }
+
+  if (formater === 'prettier') {
+    configs.push({
+      files: [GLOB_MDX],
+      languageOptions: {
+        parser: parserPlain,
+      },
+      name: 'antfu/formatter/mdx',
+      rules: {
+        'format/prettier': [
+          'error',
+          mergePrettierOptions(prettierOptions, {
+            embeddedLanguageFormatting: 'off',
+            parser: 'mdx',
           }),
         ],
       },
