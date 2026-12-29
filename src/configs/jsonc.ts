@@ -1,4 +1,5 @@
 import type { OptionsFiles, OptionsOverrides, OptionsStylistic, TypedFlatConfigItem } from '../types'
+
 import { GLOB_JSON, GLOB_JSON5, GLOB_JSONC } from '../globs'
 import { interopDefault } from '../utils'
 
@@ -13,28 +14,22 @@ export async function jsonc(
 
   const {
     indent = 2,
-  } = typeof stylistic === 'boolean' ? {} : stylistic
+  } = typeof stylistic === 'boolean'
+    ? {}
+    : stylistic
 
-  const [
-    pluginJsonc,
-    parserJsonc,
-  ] = await Promise.all([
-    interopDefault(import('eslint-plugin-jsonc')),
-    interopDefault(import('jsonc-eslint-parser')),
-  ] as const)
+  const pluginJsonc = await interopDefault(import('eslint-plugin-jsonc'))
 
   return [
     {
       name: 'antfu/jsonc/setup',
       plugins: {
-        jsonc: pluginJsonc as any,
+        jsonc: pluginJsonc,
       },
     },
     {
       files,
-      languageOptions: {
-        parser: parserJsonc,
-      },
+      language: 'jsonc/x',
       name: 'antfu/jsonc/rules',
       rules: {
         'jsonc/no-bigint-literals': 'error',
@@ -69,11 +64,27 @@ export async function jsonc(
               'jsonc/array-bracket-spacing': ['error', 'never'],
               'jsonc/comma-dangle': ['error', 'never'],
               'jsonc/comma-style': ['error', 'last'],
-              'jsonc/indent': ['error', indent],
-              'jsonc/key-spacing': ['error', { afterColon: true, beforeColon: false }],
-              'jsonc/object-curly-newline': ['error', { consistent: true, multiline: true }],
+              'jsonc/indent': [
+                'error',
+                typeof indent === 'number'
+                  ? indent
+                  : indent === 'tab'
+                    ? 'tab'
+                    : 2,
+              ],
+              'jsonc/key-spacing': [
+                'error',
+                { afterColon: true, beforeColon: false },
+              ],
+              'jsonc/object-curly-newline': [
+                'error',
+                { consistent: true, multiline: true },
+              ],
               'jsonc/object-curly-spacing': ['error', 'always'],
-              'jsonc/object-property-newline': ['error', { allowMultiplePropertiesPerLine: true }],
+              'jsonc/object-property-newline': [
+                'error',
+                { allowAllPropertiesOnSameLine: true },
+              ],
               'jsonc/quote-props': 'error',
               'jsonc/quotes': 'error',
             }

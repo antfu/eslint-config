@@ -1,4 +1,5 @@
 import type { OptionsFiles, OptionsOverrides, OptionsStylistic, TypedFlatConfigItem } from '../types'
+
 import { GLOB_TOML } from '../globs'
 import { interopDefault } from '../utils'
 
@@ -13,7 +14,9 @@ export async function toml(
 
   const {
     indent = 2,
-  } = typeof stylistic === 'boolean' ? {} : stylistic
+  } = typeof stylistic === 'boolean'
+    ? {}
+    : stylistic
 
   const [
     pluginToml,
@@ -54,7 +57,14 @@ export async function toml(
               'toml/array-bracket-newline': 'error',
               'toml/array-bracket-spacing': 'error',
               'toml/array-element-newline': 'error',
-              'toml/indent': ['error', indent === 'tab' ? 2 : indent],
+              'toml/indent': [
+                'error',
+                typeof indent === 'number'
+                  ? indent
+                  : indent === 'tab'
+                    ? 'tab'
+                    : 2,
+              ],
               'toml/inline-table-curly-spacing': 'error',
               'toml/key-spacing': 'error',
               'toml/padding-line-between-pairs': 'error',

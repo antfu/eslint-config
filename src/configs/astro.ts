@@ -1,4 +1,5 @@
 import type { OptionsFiles, OptionsOverrides, OptionsStylistic, TypedFlatConfigItem } from '../types'
+
 import { GLOB_ASTRO } from '../globs'
 import { interopDefault } from '../utils'
 
@@ -42,7 +43,13 @@ export async function astro(
       name: 'antfu/astro/rules',
       processor: 'astro/client-side-ts',
       rules: {
-        // use recommended rules
+        /**
+         * Astro uses top level await for e.g. data fetching
+         * https://docs.astro.build/en/guides/data-fetching/#fetch-in-astro
+         */
+        'antfu/no-top-level-await': 'off',
+
+        /** use recommended rules */
         'astro/missing-client-only-directive-value': 'error',
         'astro/no-conflict-set-directives': 'error',
         'astro/no-deprecated-astro-canonicalurl': 'error',
@@ -58,7 +65,6 @@ export async function astro(
           ? {
               'style/indent': 'off',
               'style/jsx-closing-tag-location': 'off',
-              'style/jsx-indent': 'off',
               'style/jsx-one-expression-per-line': 'off',
               'style/no-multiple-empty-lines': 'off',
             }

@@ -1,5 +1,6 @@
 import type { OptionsFiles, OptionsOverrides, OptionsStylistic, TypedFlatConfigItem } from '../types'
 import { GLOB_YAML } from '../globs'
+
 import { interopDefault } from '../utils'
 
 export async function yaml(
@@ -14,7 +15,9 @@ export async function yaml(
   const {
     indent = 2,
     quotes = 'single',
-  } = typeof stylistic === 'boolean' ? {} : stylistic
+  } = typeof stylistic === 'boolean'
+    ? {}
+    : stylistic
 
   const [
     pluginYaml,
@@ -57,10 +60,27 @@ export async function yaml(
               'yaml/flow-mapping-curly-spacing': 'error',
               'yaml/flow-sequence-bracket-newline': 'error',
               'yaml/flow-sequence-bracket-spacing': 'error',
-              'yaml/indent': ['error', indent === 'tab' ? 2 : indent],
+              'yaml/indent': [
+                'error',
+                typeof indent === 'number'
+                  ? indent
+                  : 2,
+              ],
               'yaml/key-spacing': 'error',
+              'yaml/no-multiple-empty-lines': [
+                'error',
+                { max: 1, maxBOF: 0, maxEOF: 0 },
+              ],
               'yaml/no-tab-indent': 'error',
-              'yaml/quotes': ['error', { avoidEscape: false, prefer: quotes }],
+              'yaml/quotes': [
+                'error',
+                {
+                  avoidEscape: true,
+                  prefer: quotes === 'backtick'
+                    ? 'single'
+                    : quotes,
+                },
+              ],
               'yaml/spaced-comment': 'error',
             }
           : {},

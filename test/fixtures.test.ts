@@ -1,9 +1,16 @@
-import { join, resolve } from 'node:path'
-import { afterAll, beforeAll, it } from 'vitest'
-import fs from 'fs-extra'
-import { execa } from 'execa'
-import fg from 'fast-glob'
 import type { OptionsConfig, TypedFlatConfigItem } from '../src/types'
+
+import fs from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { x } from 'tinyexec'
+import { glob } from 'tinyglobby'
+
+import { afterAll, beforeAll, it } from 'vitest'
+
+const isWindows = process.platform === 'win32'
+const timeout = isWindows ? 300_000 : 60_000
+const eslintBin = resolve(dirname(fileURLToPath(import.meta.resolve('eslint/package.json'))), 'bin/eslint.js')
 
 beforeAll(async () => {
   await fs.rm('_fixtures', { recursive: true, force: true })
@@ -32,6 +39,7 @@ runWithConfig(
   {
     typescript: true,
     vue: true,
+    toml: true,
     stylistic: {
       indent: 'tab',
       quotes: 'double',
@@ -53,6 +61,37 @@ runWithConfig(
   {
     rules: {
       'ts/consistent-type-definitions': ['error', 'type'],
+    },
+  },
+)
+
+// https://github.com/antfu/eslint-config/issues/255
+runWithConfig(
+  'ts-strict',
+  {
+    typescript: {
+      tsconfigPath: './tsconfig.json',
+    },
+  },
+  {
+    rules: {
+      'ts/no-unsafe-return': ['off'],
+    },
+  },
+)
+
+// https://github.com/antfu/eslint-config/issues/618
+runWithConfig(
+  'ts-strict-with-react',
+  {
+    typescript: {
+      tsconfigPath: './tsconfig.json',
+    },
+    react: true,
+  },
+  {
+    rules: {
+      'ts/no-unsafe-return': ['off'],
     },
   },
 )
@@ -79,13 +118,31 @@ runWithConfig(
   },
 )
 
+// https://github.com/antfu/eslint-config/issues/837
+runWithConfig(
+  'issue-837',
+  {
+    typescript: false,
+    vue: false,
+  },
+  {
+    rules: {
+      'no-irregular-whitespace': [
+        'warn',
+        { skipStrings: true, skipTemplates: true },
+      ],
+    },
+  },
+)
+
 function runWithConfig(name: string, configs: OptionsConfig, ...items: TypedFlatConfigItem[]) {
   it.concurrent(name, async ({ expect }) => {
     const from = resolve('fixtures/input')
     const output = resolve('fixtures/output', name)
     const target = resolve('_fixtures', name)
 
-    await fs.copy(from, target, {
+    await fs.cp(from, target, {
+      recursive: true,
       filter: (src) => {
         return !src.includes('node_modules')
       },
@@ -100,12 +157,15 @@ export default antfu(
 )
   `)
 
-    await execa('npx', ['eslint', '.', '--fix'], {
-      cwd: target,
-      stdio: 'pipe',
+    await x(process.execPath, [eslintBin, '.', '--fix'], {
+      throwOnError: true,
+      nodeOptions: {
+        cwd: target,
+        stdio: 'pipe',
+      },
     })
 
-    const files = await fg('**/*', {
+    const files = await glob('**/*', {
       ignore: [
         'node_modules',
         'eslint.config.js',
@@ -118,11 +178,10 @@ export default antfu(
       const source = await fs.readFile(join(from, file), 'utf-8')
       const outputPath = join(output, file)
       if (content === source) {
-        if (fs.existsSync(outputPath))
-          await fs.remove(outputPath)
+        await fs.rm(outputPath, { force: true })
         return
       }
       await expect.soft(content).toMatchFileSnapshot(join(output, file))
     }))
-  }, 30_000)
+  }, timeout)
 }

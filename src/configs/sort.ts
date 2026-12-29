@@ -40,6 +40,7 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
               'keywords',
               'categories',
               'sideEffects',
+              'imports',
               'exports',
               'main',
               'module',
@@ -51,9 +52,11 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
               'icon',
               'files',
               'engines',
+              'devEngines',
               'activationEvents',
               'contributes',
               'scripts',
+              'scripts-info',
               'peerDependencies',
               'peerDependenciesMeta',
               'dependencies',
@@ -70,12 +73,30 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
             pathPattern: '^$',
           },
           {
+            order: [
+              'cpu',
+              'os',
+              'libc',
+              'runtime',
+              'packageManager',
+            ],
+            pathPattern: '^devEngines$',
+          },
+          {
             order: { type: 'asc' },
             pathPattern: '^(?:dev|peer|optional|bundled)?[Dd]ependencies(Meta)?$',
           },
           {
             order: { type: 'asc' },
             pathPattern: '^(?:resolutions|overrides|pnpm.overrides)$',
+          },
+          {
+            order: { type: 'asc' },
+            pathPattern: '^workspaces\\.catalog$',
+          },
+          {
+            order: { type: 'asc' },
+            pathPattern: '^workspaces\\.catalogs\\.[^.]+$',
           },
           {
             order: [
@@ -116,7 +137,7 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
 export function sortTsconfig(): TypedFlatConfigItem[] {
   return [
     {
-      files: ['**/tsconfig.json', '**/tsconfig.*.json'],
+      files: ['**/[jt]sconfig.json', '**/[jt]sconfig.*.json'],
       name: 'antfu/sort/tsconfig-json',
       rules: {
         'jsonc/sort-keys': [
@@ -154,6 +175,7 @@ export function sortTsconfig(): TypedFlatConfigItem[] {
               'useDefineForClassFields',
               'emitDecoratorMetadata',
               'experimentalDecorators',
+              'libReplacement',
               /* Modules */
               'baseUrl',
               'rootDir',
@@ -224,9 +246,11 @@ export function sortTsconfig(): TypedFlatConfigItem[] {
               'allowSyntheticDefaultImports',
               'esModuleInterop',
               'forceConsistentCasingInFileNames',
+              'isolatedDeclarations',
               'isolatedModules',
               'preserveSymlinks',
               'verbatimModuleSyntax',
+              'erasableSyntaxOnly',
               /* Completeness */
               'skipDefaultLibCheck',
               'skipLibCheck',

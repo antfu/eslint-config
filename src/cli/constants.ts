@@ -1,8 +1,6 @@
-import c from 'picocolors'
-import pkgJson from '../../package.json'
 import type { ExtraLibrariesOption, FrameworkOption, PromItem } from './types'
 
-export { pkgJson }
+import c from 'ansis'
 
 export const vscodeSettingsString = `
   // Disable the default formatter, use eslint instead
@@ -15,18 +13,18 @@ export const vscodeSettingsString = `
     "source.organizeImports": "never"
   },
 
-  // Silent the stylistic rules in you IDE, but still auto fix them
+  // Silent the stylistic rules in your IDE, but still auto fix them
   "eslint.rules.customizations": [
-    { "rule": "style/*", "severity": "off" },
-    { "rule": "format/*", "severity": "off" },
-    { "rule": "*-indent", "severity": "off" },
-    { "rule": "*-spacing", "severity": "off" },
-    { "rule": "*-spaces", "severity": "off" },
-    { "rule": "*-order", "severity": "off" },
-    { "rule": "*-dangle", "severity": "off" },
-    { "rule": "*-newline", "severity": "off" },
-    { "rule": "*quotes", "severity": "off" },
-    { "rule": "*semi", "severity": "off" }
+    { "rule": "style/*", "severity": "off", "fixable": true },
+    { "rule": "format/*", "severity": "off", "fixable": true },
+    { "rule": "*-indent", "severity": "off", "fixable": true },
+    { "rule": "*-spacing", "severity": "off", "fixable": true },
+    { "rule": "*-spaces", "severity": "off", "fixable": true },
+    { "rule": "*-order", "severity": "off", "fixable": true },
+    { "rule": "*-dangle", "severity": "off", "fixable": true },
+    { "rule": "*-newline", "severity": "off", "fixable": true },
+    { "rule": "*quotes", "severity": "off", "fixable": true },
+    { "rule": "*semi", "severity": "off", "fixable": true }
   ],
 
   // Enable eslint for all supported languages
@@ -39,6 +37,7 @@ export const vscodeSettingsString = `
     "html",
     "markdown",
     "json",
+    "json5",
     "jsonc",
     "yaml",
     "toml",
@@ -46,6 +45,7 @@ export const vscodeSettingsString = `
     "gql",
     "graphql",
     "astro",
+    "svelte",
     "css",
     "less",
     "scss",
@@ -102,9 +102,17 @@ export const dependenciesMap = {
     'eslint-plugin-astro',
     'astro-eslint-parser',
   ],
+  formatter: [
+    'eslint-plugin-format',
+  ],
+  formatterAstro: [
+    'prettier-plugin-astro',
+  ],
+  nextjs: [
+    '@next/eslint-plugin-next',
+  ],
   react: [
     '@eslint-react/eslint-plugin',
-    'eslint-plugin-react-hooks',
     'eslint-plugin-react-refresh',
   ],
   slidev: [
@@ -116,6 +124,9 @@ export const dependenciesMap = {
   svelte: [
     'eslint-plugin-svelte',
     'svelte-eslint-parser',
+  ],
+  unocss: [
+    '@unocss/eslint-plugin',
   ],
   vue: [],
 } as const

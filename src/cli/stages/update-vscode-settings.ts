@@ -1,14 +1,18 @@
-import path from 'node:path'
-import fsp from 'node:fs/promises'
+import type { PromptResult } from '../types'
 import fs from 'node:fs'
+import fsp from 'node:fs/promises'
+import path from 'node:path'
+
 import process from 'node:process'
-import c from 'picocolors'
 import * as p from '@clack/prompts'
 
-import { vscodeSettingsString } from '../constants'
-import type { PromptResult } from '../types'
+import { green } from 'ansis'
 
-export async function updateVscodeSettings(result: PromptResult) {
+import { vscodeSettingsString } from '../constants'
+
+const LAST_LINE_PATTERN = /\s*\}$/
+
+export async function updateVscodeSettings(result: PromptResult): Promise<void> {
   const cwd = process.cwd()
 
   if (!result.updateVscodeSettings)
@@ -22,16 +26,18 @@ export async function updateVscodeSettings(result: PromptResult) {
 
   if (!fs.existsSync(settingsPath)) {
     await fsp.writeFile(settingsPath, `{${vscodeSettingsString}}\n`, 'utf-8')
-    p.log.success(c.green(`Created .vscode/settings.json`))
+    p.log.success(green`Created .vscode/settings.json`)
   }
   else {
     let settingsContent = await fsp.readFile(settingsPath, 'utf8')
 
-    settingsContent = settingsContent.trim().replace(/\s*\}$/, '')
-    settingsContent += settingsContent.endsWith(',') || settingsContent.endsWith('{') ? '' : ','
+    settingsContent = settingsContent.trim().replace(LAST_LINE_PATTERN, '')
+    settingsContent += settingsContent.endsWith(',') || settingsContent.endsWith('{')
+      ? ''
+      : ','
     settingsContent += `${vscodeSettingsString}}\n`
 
     await fsp.writeFile(settingsPath, settingsContent, 'utf-8')
-    p.log.success(c.green(`Updated .vscode/settings.json`))
+    p.log.success(green`Updated .vscode/settings.json`)
   }
 }

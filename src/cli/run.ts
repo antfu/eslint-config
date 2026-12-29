@@ -1,16 +1,18 @@
 /* eslint-disable perfectionist/sort-objects */
+import type { ExtraLibrariesOption, FrameworkOption, PromptResult } from './types'
+
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
-import c from 'picocolors'
 import * as p from '@clack/prompts'
+import c from 'ansis'
 
 import { extra, extraOptions, frameworkOptions, frameworks } from './constants'
-import { isGitClean } from './utils'
-import type { ExtraLibrariesOption, FrameworkOption, PromItem, PromptResult } from './types'
-import { updatePackageJson } from './stages/update-package-json'
 import { updateEslintFiles } from './stages/update-eslint-files'
+import { updatePackageJson } from './stages/update-package-json'
 import { updateVscodeSettings } from './stages/update-vscode-settings'
+
+import { isGitClean } from './utils'
 
 export interface CliRunOptions {
   /**
@@ -27,13 +29,13 @@ export interface CliRunOptions {
   extra?: string[]
 }
 
-export async function run(options: CliRunOptions = {}) {
+export async function run(options: CliRunOptions = {}): Promise<void> {
   const argSkipPrompt = !!process.env.SKIP_PROMPT || options.yes
-  const argTemplate = <FrameworkOption[]>options.frameworks?.map(m => m.trim())
-  const argExtra = <ExtraLibrariesOption[]>options.extra?.map(m => m.trim())
+  const argTemplate = <FrameworkOption[]>options.frameworks?.map(m => m?.trim()).filter(Boolean)
+  const argExtra = <ExtraLibrariesOption[]>options.extra?.map(m => m?.trim()).filter(Boolean)
 
   if (fs.existsSync(path.join(process.cwd(), 'eslint.config.js'))) {
-    p.log.warn(c.yellow(`eslint.config.js already exists, migration wizard exited.`))
+    p.log.warn(c.yellow`eslint.config.js already exists, migration wizard exited.`)
     return process.exit(1)
   }
 
@@ -48,7 +50,7 @@ export async function run(options: CliRunOptions = {}) {
   if (!argSkipPrompt) {
     result = await p.group({
       uncommittedConfirmed: () => {
-        if (argSkipPrompt || isGitClean())
+        if (isGitClean())
           return Promise.resolve(true)
 
         return p.confirm({
@@ -66,14 +68,14 @@ export async function run(options: CliRunOptions = {}) {
           ? `"${argTemplate}" isn't a valid template. Please choose from below: `
           : 'Select a framework:'
 
-        return p.multiselect<PromItem<FrameworkOption>[], FrameworkOption>({
+        return p.multiselect<FrameworkOption>({
           message: c.reset(message),
           options: frameworkOptions,
           required: false,
         })
       },
       extra: ({ results }) => {
-        const isArgExtraValid = argExtra?.length && !argExtra.filter(element => !extra.includes(<ExtraLibrariesOption>element)).length
+        const isArgExtraValid = argExtra?.length && argExtra.every(element => extra.includes(<ExtraLibrariesOption>element))
 
         if (!results.uncommittedConfirmed || isArgExtraValid)
           return
@@ -82,7 +84,7 @@ export async function run(options: CliRunOptions = {}) {
           ? `"${argExtra}" isn't a valid extra util. Please choose from below: `
           : 'Select a extra utils:'
 
-        return p.multiselect<PromItem<ExtraLibrariesOption>[], ExtraLibrariesOption>({
+        return p.multiselect<ExtraLibrariesOption>({
           message: c.reset(message),
           options: extraOptions,
           required: false,
@@ -113,6 +115,6 @@ export async function run(options: CliRunOptions = {}) {
   await updateEslintFiles(result)
   await updateVscodeSettings(result)
 
-  p.log.success(c.green(`Setup completed`))
-  p.outro(`Now you can update the dependencies and run ${c.blue('eslint . --fix')}\n`)
+  p.log.success(c.green`Setup completed`)
+  p.outro(`Now you can update the dependencies by run ${c.blue('pnpm install')} and run ${c.blue('eslint --fix')}\n`)
 }
