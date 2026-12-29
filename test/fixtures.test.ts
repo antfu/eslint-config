@@ -1,7 +1,8 @@
 import type { OptionsConfig, TypedFlatConfigItem } from '../src/types'
 
 import fs from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { x } from 'tinyexec'
 import { glob } from 'tinyglobby'
 
@@ -9,6 +10,7 @@ import { afterAll, beforeAll, it } from 'vitest'
 
 const isWindows = process.platform === 'win32'
 const timeout = isWindows ? 300_000 : 60_000
+const eslintBin = resolve(dirname(fileURLToPath(import.meta.resolve('eslint/package.json'))), 'bin/eslint.js')
 
 beforeAll(async () => {
   await fs.rm('_fixtures', { recursive: true, force: true })
@@ -155,7 +157,7 @@ export default antfu(
 )
   `)
 
-    await x('npx', ['eslint', '.', '--fix'], {
+    await x(process.execPath, [eslintBin, '.', '--fix'], {
       throwOnError: true,
       nodeOptions: {
         cwd: target,

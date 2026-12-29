@@ -10,8 +10,7 @@ function normalizeRules(rules: Record<string, any>): Record<string, any> {
         typeof value === 'string'
           ? [value]
           : value,
-      ],
-    ),
+      ]),
   )
 }
 
