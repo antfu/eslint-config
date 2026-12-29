@@ -32,6 +32,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
   angular?: boolean | OptionsOverrides;
   antislop?: boolean | OptionsAntislop;
   markdown?: boolean | OptionsMarkdown;
+  mdx?: boolean | OptionsOverrides;
   stylistic?: boolean | (StylisticConfig & OptionsOverrides);
   regexp?: boolean | (OptionsRegExp & OptionsOverrides);
   react?: boolean | OptionsReact;
@@ -91,7 +92,6 @@ export interface OptionsJSX {
 export interface OptionsJSXA11y extends OptionsOverrides {}
 export interface OptionsMarkdown extends OptionsOverrides {
   gfm?: boolean;
-  parser?: 'markdown' | 'mdx';
   overridesMarkdown?: TypedFlatConfigItem['rules'];
 }
 export interface OptionsOverrides {
@@ -169,6 +169,7 @@ export interface RuleOptions {
   'angular-template/no-empty-control-flow'?: Linter.RuleEntry<[]>;
   'angular-template/no-inline-styles'?: Linter.RuleEntry<AngularTemplateNoInlineStyles>;
   'angular-template/no-interpolation-in-attributes'?: Linter.RuleEntry<AngularTemplateNoInterpolationInAttributes>;
+  'angular-template/no-multi-token-class-key'?: Linter.RuleEntry<[]>;
   'angular-template/no-negated-async'?: Linter.RuleEntry<[]>;
   'angular-template/no-nested-tags'?: Linter.RuleEntry<[]>;
   'angular-template/no-non-null-assertion'?: Linter.RuleEntry<[]>;
@@ -180,10 +181,11 @@ export interface RuleOptions {
   'angular-template/prefer-class-binding'?: Linter.RuleEntry<[]>;
   'angular-template/prefer-contextual-for-variables'?: Linter.RuleEntry<AngularTemplatePreferContextualForVariables>;
   'angular-template/prefer-control-flow'?: Linter.RuleEntry<[]>;
+  'angular-template/prefer-let-for-async-pipe'?: Linter.RuleEntry<[]>;
   'angular-template/prefer-ngsrc'?: Linter.RuleEntry<[]>;
   'angular-template/prefer-self-closing-tags'?: Linter.RuleEntry<[]>;
   'angular-template/prefer-static-string-properties'?: Linter.RuleEntry<AngularTemplatePreferStaticStringProperties>;
-  'angular-template/prefer-style-binding'?: Linter.RuleEntry<[]>;
+  'angular-template/prefer-style-binding'?: Linter.RuleEntry<AngularTemplatePreferStyleBinding>;
   'angular-template/prefer-template-literal'?: Linter.RuleEntry<[]>;
   'angular-template/require-switch-default'?: Linter.RuleEntry<[]>;
   'angular-template/role-has-required-aria'?: Linter.RuleEntry<[]>;
@@ -205,8 +207,9 @@ export interface RuleOptions {
   'angular/no-developer-preview'?: Linter.RuleEntry<[]>;
   'angular/no-duplicates-in-metadata-arrays'?: Linter.RuleEntry<[]>;
   'angular/no-empty-lifecycle-method'?: Linter.RuleEntry<[]>;
-  'angular/no-experimental'?: Linter.RuleEntry<[]>;
+  'angular/no-experimental'?: Linter.RuleEntry<AngularNoExperimental>;
   'angular/no-forward-ref'?: Linter.RuleEntry<[]>;
+  'angular/no-global-document'?: Linter.RuleEntry<AngularNoGlobalDocument>;
   'angular/no-implicit-take-until-destroyed'?: Linter.RuleEntry<[]>;
   'angular/no-input-prefix'?: Linter.RuleEntry<AngularNoInputPrefix>;
   'angular/no-input-rename'?: Linter.RuleEntry<AngularNoInputRename>;
@@ -433,7 +436,7 @@ export interface RuleOptions {
   'jsdoc/empty-tags'?: Linter.RuleEntry<JsdocEmptyTags>;
   'jsdoc/escape-inline-tags'?: Linter.RuleEntry<JsdocEscapeInlineTags>;
   'jsdoc/implements-on-classes'?: Linter.RuleEntry<JsdocImplementsOnClasses>;
-  'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<[]>;
+  'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<JsdocImportsAsDependencies>;
   'jsdoc/informative-docs'?: Linter.RuleEntry<JsdocInformativeDocs>;
   'jsdoc/lines-before-block'?: Linter.RuleEntry<JsdocLinesBeforeBlock>;
   'jsdoc/match-description'?: Linter.RuleEntry<JsdocMatchDescription>;
@@ -617,7 +620,56 @@ export interface RuleOptions {
   'max-params'?: Linter.RuleEntry<MaxParams>;
   'max-statements'?: Linter.RuleEntry<MaxStatements>;
   'max-statements-per-line'?: Linter.RuleEntry<MaxStatementsPerLine>;
-  'mdx/remark'?: Linter.RuleEntry<[]>;
+  'mdx/blockquote-indentation'?: Linter.RuleEntry<MdxBlockquoteIndentation>;
+  'mdx/checkbox-character-style'?: Linter.RuleEntry<MdxCheckboxCharacterStyle>;
+  'mdx/code-block-style'?: Linter.RuleEntry<MdxCodeBlockStyle>;
+  'mdx/definition-case'?: Linter.RuleEntry<MdxDefinitionCase>;
+  'mdx/definition-spacing'?: Linter.RuleEntry<MdxDefinitionSpacing>;
+  'mdx/emphasis-marker'?: Linter.RuleEntry<MdxEmphasisMarker>;
+  'mdx/fenced-code-flag'?: Linter.RuleEntry<MdxFencedCodeFlag>;
+  'mdx/fenced-code-marker'?: Linter.RuleEntry<MdxFencedCodeMarker>;
+  'mdx/final-definition'?: Linter.RuleEntry<MdxFinalDefinition>;
+  'mdx/final-newline'?: Linter.RuleEntry<MdxFinalNewline>;
+  'mdx/hard-break-spaces'?: Linter.RuleEntry<MdxHardBreakSpaces>;
+  'mdx/heading-increment'?: Linter.RuleEntry<MdxHeadingIncrement>;
+  'mdx/heading-style'?: Linter.RuleEntry<MdxHeadingStyle>;
+  'mdx/link-title-style'?: Linter.RuleEntry<MdxLinkTitleStyle>;
+  'mdx/list-item-bullet-indent'?: Linter.RuleEntry<MdxListItemBulletIndent>;
+  'mdx/list-item-content-indent'?: Linter.RuleEntry<MdxListItemContentIndent>;
+  'mdx/list-item-indent'?: Linter.RuleEntry<MdxListItemIndent>;
+  'mdx/list-item-spacing'?: Linter.RuleEntry<MdxListItemSpacing>;
+  'mdx/maximum-heading-length'?: Linter.RuleEntry<MdxMaximumHeadingLength>;
+  'mdx/maximum-line-length'?: Linter.RuleEntry<MdxMaximumLineLength>;
+  'mdx/no-blockquote-without-marker'?: Linter.RuleEntry<MdxNoBlockquoteWithoutMarker>;
+  'mdx/no-consecutive-blank-lines'?: Linter.RuleEntry<MdxNoConsecutiveBlankLines>;
+  'mdx/no-duplicate-definitions'?: Linter.RuleEntry<MdxNoDuplicateDefinitions>;
+  'mdx/no-duplicate-headings'?: Linter.RuleEntry<MdxNoDuplicateHeadings>;
+  'mdx/no-duplicate-headings-in-section'?: Linter.RuleEntry<MdxNoDuplicateHeadingsInSection>;
+  'mdx/no-emphasis-as-heading'?: Linter.RuleEntry<MdxNoEmphasisAsHeading>;
+  'mdx/no-file-name-articles'?: Linter.RuleEntry<MdxNoFileNameArticles>;
+  'mdx/no-file-name-consecutive-dashes'?: Linter.RuleEntry<MdxNoFileNameConsecutiveDashes>;
+  'mdx/no-file-name-irregular-characters'?: Linter.RuleEntry<MdxNoFileNameIrregularCharacters>;
+  'mdx/no-file-name-mixed-case'?: Linter.RuleEntry<MdxNoFileNameMixedCase>;
+  'mdx/no-file-name-outer-dashes'?: Linter.RuleEntry<MdxNoFileNameOuterDashes>;
+  'mdx/no-heading-content-indent'?: Linter.RuleEntry<MdxNoHeadingContentIndent>;
+  'mdx/no-heading-punctuation'?: Linter.RuleEntry<MdxNoHeadingPunctuation>;
+  'mdx/no-literal-urls'?: Linter.RuleEntry<MdxNoLiteralUrls>;
+  'mdx/no-multiple-toplevel-headings'?: Linter.RuleEntry<MdxNoMultipleToplevelHeadings>;
+  'mdx/no-shell-dollars'?: Linter.RuleEntry<MdxNoShellDollars>;
+  'mdx/no-shortcut-reference-image'?: Linter.RuleEntry<MdxNoShortcutReferenceImage>;
+  'mdx/no-shortcut-reference-link'?: Linter.RuleEntry<MdxNoShortcutReferenceLink>;
+  'mdx/no-table-indentation'?: Linter.RuleEntry<MdxNoTableIndentation>;
+  'mdx/no-undefined-references'?: Linter.RuleEntry<MdxNoUndefinedReferences>;
+  'mdx/no-unused-definitions'?: Linter.RuleEntry<MdxNoUnusedDefinitions>;
+  'mdx/ordered-list-marker-style'?: Linter.RuleEntry<MdxOrderedListMarkerStyle>;
+  'mdx/ordered-list-marker-value'?: Linter.RuleEntry<MdxOrderedListMarkerValue>;
+  'mdx/remark'?: Linter.RuleEntry<MdxRemark>;
+  'mdx/rule-style'?: Linter.RuleEntry<MdxRuleStyle>;
+  'mdx/strong-marker'?: Linter.RuleEntry<MdxStrongMarker>;
+  'mdx/table-cell-padding'?: Linter.RuleEntry<MdxTableCellPadding>;
+  'mdx/table-pipe-alignment'?: Linter.RuleEntry<MdxTablePipeAlignment>;
+  'mdx/table-pipes'?: Linter.RuleEntry<MdxTablePipes>;
+  'mdx/unordered-list-marker-style'?: Linter.RuleEntry<MdxUnorderedListMarkerStyle>;
   'multiline-comment-style'?: Linter.RuleEntry<MultilineCommentStyle>;
   'multiline-ternary'?: Linter.RuleEntry<MultilineTernary>;
   'new-cap'?: Linter.RuleEntry<NewCap>;
@@ -847,6 +899,7 @@ export interface RuleOptions {
   'node/prefer-promises/dns'?: Linter.RuleEntry<[]>;
   'node/prefer-promises/fs'?: Linter.RuleEntry<[]>;
   'node/process-exit-as-throw'?: Linter.RuleEntry<[]>;
+  'node/require-child-process-timeout'?: Linter.RuleEntry<[]>;
   'node/shebang'?: Linter.RuleEntry<NodeShebang>;
   'nonblock-statement-body-position'?: Linter.RuleEntry<NonblockStatementBodyPosition>;
   'object-curly-newline'?: Linter.RuleEntry<ObjectCurlyNewline>;
@@ -989,6 +1042,7 @@ export interface RuleOptions {
   'react/set-state-in-effect'?: Linter.RuleEntry<[]>;
   'react/set-state-in-render'?: Linter.RuleEntry<[]>;
   'react/static-components'?: Linter.RuleEntry<[]>;
+  'react/unstable-exhaustive-deps'?: Linter.RuleEntry<ReactUnstableExhaustiveDeps>;
   'react/unsupported-syntax'?: Linter.RuleEntry<[]>;
   'react/use-memo'?: Linter.RuleEntry<[]>;
   'react/use-state'?: Linter.RuleEntry<ReactUseState>;
@@ -1149,6 +1203,7 @@ export interface RuleOptions {
   'slop/no-trivial-functions'?: Linter.RuleEntry<SlopNoTrivialFunctions>;
   'slop/no-trivial-type-aliases'?: Linter.RuleEntry<SlopNoTrivialTypeAliases>;
   'slop/prefer-jsdoc'?: Linter.RuleEntry<SlopPreferJsdoc>;
+  'solid/action-yield-after-await'?: Linter.RuleEntry<[]>;
   'solid/components-return-once'?: Linter.RuleEntry<[]>;
   'solid/event-handlers'?: Linter.RuleEntry<SolidEventHandlers>;
   'solid/imports'?: Linter.RuleEntry<[]>;
@@ -1170,6 +1225,7 @@ export interface RuleOptions {
   'solid/no-restated-default-options'?: Linter.RuleEntry<[]>;
   'solid/no-single-arg-create-effect'?: Linter.RuleEntry<[]>;
   'solid/no-store-mutation-outside-setter'?: Linter.RuleEntry<[]>;
+  'solid/no-unassigned-vars'?: Linter.RuleEntry<[]>;
   'solid/no-unknown-namespaces'?: Linter.RuleEntry<SolidNoUnknownNamespaces>;
   'solid/no-unused-signal'?: Linter.RuleEntry<[]>;
   'solid/no-write-in-pure-computation'?: Linter.RuleEntry<[]>;
@@ -1184,6 +1240,7 @@ export interface RuleOptions {
   'solid/self-closing-comp'?: Linter.RuleEntry<SolidSelfClosingComp>;
   'solid/style-prop'?: Linter.RuleEntry<SolidStyleProp>;
   'solid/valid-use-server'?: Linter.RuleEntry<SolidValidUseServer>;
+  'solid/validate-jsx-nesting'?: Linter.RuleEntry<[]>;
   'sonarjs/anchor-precedence'?: Linter.RuleEntry<[]>;
   'sonarjs/argument-type'?: Linter.RuleEntry<[]>;
   'sonarjs/arguments-order'?: Linter.RuleEntry<[]>;
@@ -1277,6 +1334,7 @@ export interface RuleOptions {
   'sonarjs/jsx-no-leaked-render'?: Linter.RuleEntry<[]>;
   'sonarjs/label-position'?: Linter.RuleEntry<[]>;
   'sonarjs/link-with-target-blank'?: Linter.RuleEntry<[]>;
+  'sonarjs/links-identical-texts-different-targets'?: Linter.RuleEntry<[]>;
   'sonarjs/max-lines'?: Linter.RuleEntry<SonarjsMaxLines>;
   'sonarjs/max-lines-per-function'?: Linter.RuleEntry<SonarjsMaxLinesPerFunction>;
   'sonarjs/max-switch-cases'?: Linter.RuleEntry<SonarjsMaxSwitchCases>;
@@ -1504,7 +1562,6 @@ export interface RuleOptions {
   'style/dot-location'?: Linter.RuleEntry<StyleDotLocation>;
   'style/eol-last'?: Linter.RuleEntry<StyleEolLast>;
   'style/exp-jsx-props-style'?: Linter.RuleEntry<StyleExpJsxPropsStyle>;
-  'style/exp-list-style'?: Linter.RuleEntry<StyleExpListStyle>;
   'style/function-call-argument-newline'?: Linter.RuleEntry<StyleFunctionCallArgumentNewline>;
   'style/function-call-spacing'?: Linter.RuleEntry<StyleFunctionCallSpacing>;
   'style/function-paren-newline'?: Linter.RuleEntry<StyleFunctionParenNewline>;
@@ -1521,16 +1578,15 @@ export interface RuleOptions {
   'style/jsx-equals-spacing'?: Linter.RuleEntry<StyleJsxEqualsSpacing>;
   'style/jsx-first-prop-new-line'?: Linter.RuleEntry<StyleJsxFirstPropNewLine>;
   'style/jsx-function-call-newline'?: Linter.RuleEntry<StyleJsxFunctionCallNewline>;
-  'style/jsx-indent'?: Linter.RuleEntry<StyleJsxIndent>;
   'style/jsx-indent-props'?: Linter.RuleEntry<StyleJsxIndentProps>;
   'style/jsx-max-props-per-line'?: Linter.RuleEntry<StyleJsxMaxPropsPerLine>;
   'style/jsx-newline'?: Linter.RuleEntry<StyleJsxNewline>;
   'style/jsx-one-expression-per-line'?: Linter.RuleEntry<StyleJsxOneExpressionPerLine>;
   'style/jsx-pascal-case'?: Linter.RuleEntry<StyleJsxPascalCase>;
-  'style/jsx-props-no-multi-spaces'?: Linter.RuleEntry<[]>;
   'style/jsx-quotes'?: Linter.RuleEntry<StyleJsxQuotes>;
   'style/jsx-self-closing-comp'?: Linter.RuleEntry<StyleJsxSelfClosingComp>;
-  'style/jsx-sort-props'?: Linter.RuleEntry<StyleJsxSortProps>;
+  'style/jsx-shorthand-boolean'?: Linter.RuleEntry<[]>;
+  'style/jsx-shorthand-fragment'?: Linter.RuleEntry<[]>;
   'style/jsx-tag-spacing'?: Linter.RuleEntry<StyleJsxTagSpacing>;
   'style/jsx-wrap-multilines'?: Linter.RuleEntry<StyleJsxWrapMultilines>;
   'style/key-spacing'?: Linter.RuleEntry<StyleKeySpacing>;
@@ -1539,6 +1595,7 @@ export interface RuleOptions {
   'style/linebreak-style'?: Linter.RuleEntry<StyleLinebreakStyle>;
   'style/lines-around-comment'?: Linter.RuleEntry<StyleLinesAroundComment>;
   'style/lines-between-class-members'?: Linter.RuleEntry<StyleLinesBetweenClassMembers>;
+  'style/list-style'?: Linter.RuleEntry<StyleListStyle>;
   'style/max-len'?: Linter.RuleEntry<StyleMaxLen>;
   'style/max-statements-per-line'?: Linter.RuleEntry<StyleMaxStatementsPerLine>;
   'style/member-delimiter-style'?: Linter.RuleEntry<StyleMemberDelimiterStyle>;
@@ -1581,7 +1638,7 @@ export interface RuleOptions {
   'style/template-curly-spacing'?: Linter.RuleEntry<StyleTemplateCurlySpacing>;
   'style/template-tag-spacing'?: Linter.RuleEntry<StyleTemplateTagSpacing>;
   'style/type-annotation-spacing'?: Linter.RuleEntry<StyleTypeAnnotationSpacing>;
-  'style/type-generic-spacing'?: Linter.RuleEntry<[]>;
+  'style/type-generic-spacing'?: Linter.RuleEntry<StyleTypeGenericSpacing>;
   'style/type-named-tuple-spacing'?: Linter.RuleEntry<[]>;
   'style/wrap-iife'?: Linter.RuleEntry<StyleWrapIife>;
   'style/wrap-regex'?: Linter.RuleEntry<[]>;
@@ -1783,7 +1840,7 @@ export interface RuleOptions {
   'toml/table-bracket-spacing'?: Linter.RuleEntry<TomlTableBracketSpacing>;
   'toml/tables-order'?: Linter.RuleEntry<[]>;
   'toml/vue-custom-block/no-parsing-error'?: Linter.RuleEntry<[]>;
-  'ts/adjacent-overload-signatures'?: Linter.RuleEntry<[]>;
+  'ts/adjacent-overload-signatures'?: Linter.RuleEntry<TsAdjacentOverloadSignatures>;
   'ts/array-type'?: Linter.RuleEntry<TsArrayType>;
   'ts/await-thenable'?: Linter.RuleEntry<TsAwaitThenable>;
   'ts/ban-ts-comment'?: Linter.RuleEntry<TsBanTsComment>;
@@ -1864,14 +1921,17 @@ export interface RuleOptions {
   'ts/no-unsafe-argument'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-assignment'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-call'?: Linter.RuleEntry<[]>;
+  'ts/no-unsafe-class-instance-assignment'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-declaration-merging'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-enum-assignment'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-enum-comparison'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-function-type'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-member-access'?: Linter.RuleEntry<TsNoUnsafeMemberAccess>;
+  'ts/no-unsafe-operand'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-return'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-type-assertion'?: Linter.RuleEntry<[]>;
   'ts/no-unsafe-unary-minus'?: Linter.RuleEntry<[]>;
+  'ts/no-unused-destructure-type-properties'?: Linter.RuleEntry<[]>;
   'ts/no-unused-expressions'?: Linter.RuleEntry<TsNoUnusedExpressions>;
   'ts/no-unused-private-class-members'?: Linter.RuleEntry<[]>;
   'ts/no-unused-vars'?: Linter.RuleEntry<TsNoUnusedVars>;
@@ -1943,7 +2003,7 @@ export interface RuleOptions {
   'unicorn/consistent-optional-chaining'?: Linter.RuleEntry<[]>;
   'unicorn/consistent-template-literal-escape'?: Linter.RuleEntry<[]>;
   'unicorn/consistent-tuple-labels'?: Linter.RuleEntry<[]>;
-  'unicorn/custom-error-definition'?: Linter.RuleEntry<[]>;
+  'unicorn/custom-error-definition'?: Linter.RuleEntry<UnicornCustomErrorDefinition>;
   'unicorn/default-export-style'?: Linter.RuleEntry<UnicornDefaultExportStyle>;
   'unicorn/dom-node-dataset'?: Linter.RuleEntry<UnicornDomNodeDataset>;
   'unicorn/empty-brace-spaces'?: Linter.RuleEntry<[]>;
@@ -1966,6 +2026,7 @@ export interface RuleOptions {
   'unicorn/no-abusive-eslint-disable'?: Linter.RuleEntry<[]>;
   'unicorn/no-accessor-recursion'?: Linter.RuleEntry<[]>;
   'unicorn/no-accidental-bitwise-operator'?: Linter.RuleEntry<[]>;
+  'unicorn/no-adjacent-block-comments'?: Linter.RuleEntry<UnicornNoAdjacentBlockComments>;
   'unicorn/no-anonymous-default-export'?: Linter.RuleEntry<[]>;
   'unicorn/no-array-callback-reference'?: Linter.RuleEntry<UnicornNoArrayCallbackReference>;
   'unicorn/no-array-concat-in-loop'?: Linter.RuleEntry<[]>;
@@ -1989,6 +2050,7 @@ export interface RuleOptions {
   'unicorn/no-boolean-sort-comparator'?: Linter.RuleEntry<[]>;
   'unicorn/no-break-in-nested-loop'?: Linter.RuleEntry<UnicornNoBreakInNestedLoop>;
   'unicorn/no-canvas-to-image'?: Linter.RuleEntry<[]>;
+  'unicorn/no-caught-error-message-rewrite'?: Linter.RuleEntry<[]>;
   'unicorn/no-chained-comparison'?: Linter.RuleEntry<[]>;
   'unicorn/no-collection-bracket-access'?: Linter.RuleEntry<[]>;
   'unicorn/no-computed-property-existence-check'?: Linter.RuleEntry<[]>;
@@ -2049,10 +2111,11 @@ export interface RuleOptions {
   'unicorn/no-loop-iterable-mutation'?: Linter.RuleEntry<[]>;
   'unicorn/no-loss-of-precision'?: Linter.RuleEntry<[]>;
   'unicorn/no-magic-array-flat-depth'?: Linter.RuleEntry<[]>;
+  'unicorn/no-magic-escape-sequences'?: Linter.RuleEntry<[]>;
   'unicorn/no-manually-wrapped-comments'?: Linter.RuleEntry<[]>;
   'unicorn/no-mismatched-map-key'?: Linter.RuleEntry<[]>;
   'unicorn/no-misrefactored-assignment'?: Linter.RuleEntry<[]>;
-  'unicorn/no-missing-local-resource'?: Linter.RuleEntry<[]>;
+  'unicorn/no-missing-local-resource'?: Linter.RuleEntry<UnicornNoMissingLocalResource>;
   'unicorn/no-multiple-promise-resolver-calls'?: Linter.RuleEntry<[]>;
   'unicorn/no-named-default'?: Linter.RuleEntry<[]>;
   'unicorn/no-negated-array-predicate'?: Linter.RuleEntry<[]>;
@@ -2086,6 +2149,7 @@ export interface RuleOptions {
   'unicorn/no-top-level-assignment-in-function'?: Linter.RuleEntry<[]>;
   'unicorn/no-top-level-side-effects'?: Linter.RuleEntry<UnicornNoTopLevelSideEffects>;
   'unicorn/no-transition-all'?: Linter.RuleEntry<[]>;
+  'unicorn/no-two-element-array-literal-loop'?: Linter.RuleEntry<[]>;
   'unicorn/no-typeof-undefined'?: Linter.RuleEntry<UnicornNoTypeofUndefined>;
   'unicorn/no-uncalled-method'?: Linter.RuleEntry<[]>;
   'unicorn/no-undeclared-class-members'?: Linter.RuleEntry<[]>;
@@ -2141,7 +2205,7 @@ export interface RuleOptions {
   'unicorn/no-useless-re-export'?: Linter.RuleEntry<[]>;
   'unicorn/no-useless-recursion'?: Linter.RuleEntry<[]>;
   'unicorn/no-useless-set-construction'?: Linter.RuleEntry<[]>;
-  'unicorn/no-useless-spread'?: Linter.RuleEntry<[]>;
+  'unicorn/no-useless-spread'?: Linter.RuleEntry<UnicornNoUselessSpread>;
   'unicorn/no-useless-switch-case'?: Linter.RuleEntry<[]>;
   'unicorn/no-useless-template-literals'?: Linter.RuleEntry<[]>;
   'unicorn/no-useless-undefined'?: Linter.RuleEntry<UnicornNoUselessUndefined>;
@@ -2220,6 +2284,7 @@ export interface RuleOptions {
   'unicorn/prefer-location-assign'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-logical-operator-over-ternary'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-map-from-entries'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-map-get'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-math-abs'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-math-constants'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-math-min-max'?: Linter.RuleEntry<[]>;
@@ -2229,6 +2294,7 @@ export interface RuleOptions {
   'unicorn/prefer-modern-dom-apis'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-modern-math-apis'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-module'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-named-character-references'?: Linter.RuleEntry<UnicornPreferNamedCharacterReferences>;
   'unicorn/prefer-native-coercion-functions'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-negative-index'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-node-protocol'?: Linter.RuleEntry<[]>;
@@ -2241,6 +2307,7 @@ export interface RuleOptions {
   'unicorn/prefer-object-iterable-methods'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-observer-apis'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-optional-catch-binding'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-options-parameter'?: Linter.RuleEntry<UnicornPreferOptionsParameter>;
   'unicorn/prefer-path2d'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-private-class-fields'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-promise-static-methods'?: Linter.RuleEntry<[]>;
@@ -2251,6 +2318,7 @@ export interface RuleOptions {
   'unicorn/prefer-queue-microtask'?: Linter.RuleEntry<UnicornPreferQueueMicrotask>;
   'unicorn/prefer-reflect-apply'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-regexp-escape'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-regexp-exec'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-regexp-test'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-response-static-json'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-scoped-selector'?: Linter.RuleEntry<[]>;
@@ -2266,9 +2334,10 @@ export interface RuleOptions {
   'unicorn/prefer-single-call'?: Linter.RuleEntry<UnicornPreferSingleCall>;
   'unicorn/prefer-single-object-destructuring'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-single-replace'?: Linter.RuleEntry<[]>;
-  'unicorn/prefer-smaller-scope'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-smaller-scope'?: Linter.RuleEntry<UnicornPreferSmallerScope>;
   'unicorn/prefer-split-limit'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-spread'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-string-coercion'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-string-match-all'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-string-pad-start-end'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-string-raw'?: Linter.RuleEntry<[]>;
@@ -2287,8 +2356,8 @@ export interface RuleOptions {
   'unicorn/prefer-top-level-await'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-type-error'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-type-literal-last'?: Linter.RuleEntry<[]>;
-  'unicorn/prefer-uint8array-base64'?: Linter.RuleEntry<[]>;
-  'unicorn/prefer-uint8array-hex'?: Linter.RuleEntry<[]>;
+  'unicorn/prefer-uint8array-base64'?: Linter.RuleEntry<UnicornPreferUint8ArrayBase64>;
+  'unicorn/prefer-uint8array-hex'?: Linter.RuleEntry<UnicornPreferUint8ArrayHex>;
   'unicorn/prefer-unary-minus'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-unicode-code-point-escapes'?: Linter.RuleEntry<[]>;
   'unicorn/prefer-url-can-parse'?: Linter.RuleEntry<[]>;
@@ -2307,6 +2376,7 @@ export interface RuleOptions {
   'unicorn/require-passive-events'?: Linter.RuleEntry<[]>;
   'unicorn/require-post-message-target-origin'?: Linter.RuleEntry<[]>;
   'unicorn/require-proxy-trap-boolean-return'?: Linter.RuleEntry<[]>;
+  'unicorn/require-spread-parentheses'?: Linter.RuleEntry<[]>;
   'unicorn/require-text-decoder-streaming'?: Linter.RuleEntry<[]>;
   'unicorn/single-line-block-comment-style'?: Linter.RuleEntry<UnicornSingleLineBlockCommentStyle>;
   'unicorn/string-content'?: Linter.RuleEntry<UnicornStringContent>;
@@ -2393,7 +2463,7 @@ export interface RuleOptions {
   'vue/key-spacing'?: Linter.RuleEntry<VueKeySpacing>;
   'vue/keyword-spacing'?: Linter.RuleEntry<VueKeywordSpacing>;
   'vue/match-component-file-name'?: Linter.RuleEntry<VueMatchComponentFileName>;
-  'vue/match-component-import-name'?: Linter.RuleEntry<[]>;
+  'vue/match-component-import-name'?: Linter.RuleEntry<VueMatchComponentImportName>;
   'vue/max-attributes-per-line'?: Linter.RuleEntry<VueMaxAttributesPerLine>;
   'vue/max-len'?: Linter.RuleEntry<VueMaxLen>;
   'vue/max-lines-per-block'?: Linter.RuleEntry<VueMaxLinesPerBlock>;
@@ -2413,7 +2483,9 @@ export interface RuleOptions {
   'vue/no-computed-properties-in-data'?: Linter.RuleEntry<[]>;
   'vue/no-console'?: Linter.RuleEntry<VueNoConsole>;
   'vue/no-constant-condition'?: Linter.RuleEntry<VueNoConstantCondition>;
+  'vue/no-content-outside-block'?: Linter.RuleEntry<[]>;
   'vue/no-custom-modifiers-on-v-model'?: Linter.RuleEntry<[]>;
+  'vue/no-define-model-default'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-data-object-declaration'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-delete-set'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-destroyed-lifecycle'?: Linter.RuleEntry<[]>;
@@ -2423,6 +2495,7 @@ export interface RuleOptions {
   'vue/no-deprecated-filter'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-functional-template'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-html-element-is'?: Linter.RuleEntry<[]>;
+  'vue/no-deprecated-html-elements'?: Linter.RuleEntry<VueNoDeprecatedHtmlElements>;
   'vue/no-deprecated-inline-template'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-model-definition'?: Linter.RuleEntry<VueNoDeprecatedModelDefinition>;
   'vue/no-deprecated-props-default-this'?: Linter.RuleEntry<[]>;
@@ -2435,6 +2508,7 @@ export interface RuleOptions {
   'vue/no-deprecated-v-on-native-modifier'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-v-on-number-modifiers'?: Linter.RuleEntry<[]>;
   'vue/no-deprecated-vue-config-keycodes'?: Linter.RuleEntry<[]>;
+  'vue/no-dollar-el'?: Linter.RuleEntry<[]>;
   'vue/no-dupe-keys'?: Linter.RuleEntry<VueNoDupeKeys>;
   'vue/no-dupe-v-else-if'?: Linter.RuleEntry<[]>;
   'vue/no-duplicate-attr-inheritance'?: Linter.RuleEntry<VueNoDuplicateAttrInheritance>;
@@ -2461,6 +2535,7 @@ export interface RuleOptions {
   'vue/no-negated-v-if-condition'?: Linter.RuleEntry<[]>;
   'vue/no-parsing-error'?: Linter.RuleEntry<VueNoParsingError>;
   'vue/no-potential-component-option-typo'?: Linter.RuleEntry<VueNoPotentialComponentOptionTypo>;
+  'vue/no-props-shadow'?: Linter.RuleEntry<[]>;
   'vue/no-ref-as-operand'?: Linter.RuleEntry<[]>;
   'vue/no-ref-object-reactivity-loss'?: Linter.RuleEntry<[]>;
   'vue/no-required-prop-with-default'?: Linter.RuleEntry<VueNoRequiredPropWithDefault>;
@@ -2545,7 +2620,7 @@ export interface RuleOptions {
   'vue/require-explicit-slots'?: Linter.RuleEntry<[]>;
   'vue/require-expose'?: Linter.RuleEntry<[]>;
   'vue/require-macro-variable-name'?: Linter.RuleEntry<VueRequireMacroVariableName>;
-  'vue/require-name-property'?: Linter.RuleEntry<[]>;
+  'vue/require-name-property'?: Linter.RuleEntry<VueRequireNameProperty>;
   'vue/require-prop-comment'?: Linter.RuleEntry<VueRequirePropComment>;
   'vue/require-prop-type-constructor'?: Linter.RuleEntry<[]>;
   'vue/require-prop-types'?: Linter.RuleEntry<[]>;
@@ -2616,6 +2691,7 @@ export interface RuleOptions {
   'yaml/indent'?: Linter.RuleEntry<YamlIndent>;
   'yaml/key-name-casing'?: Linter.RuleEntry<YamlKeyNameCasing>;
   'yaml/key-spacing'?: Linter.RuleEntry<YamlKeySpacing>;
+  'yaml/max-len'?: Linter.RuleEntry<YamlMaxLen>;
   'yaml/no-boolean-key'?: Linter.RuleEntry<[]>;
   'yaml/no-empty-document'?: Linter.RuleEntry<[]>;
   'yaml/no-empty-key'?: Linter.RuleEntry<[]>;
@@ -2644,7 +2720,7 @@ export interface StylisticOptions extends StylisticConfig, OptionsOverrides {
 
 // #region Types
 export type Awaitable<T> = T | Promise<T>;
-export type ConfigNames = 'antfu/gitignore' | 'antfu/ignores' | 'antfu/javascript/setup' | 'antfu/javascript/rules' | 'antfu/eslint-comments/rules' | 'antfu/command/rules' | 'antfu/perfectionist/setup' | 'antfu/node/setup' | 'antfu/node/rules' | 'antfu/jsdoc/setup' | 'antfu/jsdoc/rules' | 'antfu/imports/rules' | 'antfu/e18e/rules' | 'antfu/unicorn/setup' | 'antfu/unicorn/rules' | 'antfu/jsx/setup' | 'antfu/typescript/setup' | 'antfu/typescript/parser' | 'antfu/typescript/type-aware-parser' | 'antfu/typescript/rules' | 'antfu/typescript/rules-type-aware' | 'antfu/typescript/erasable-syntax-only' | 'antfu/antislop/setup' | 'antfu/antislop/rules/universal' | 'antfu/antislop/rules/javascript' | 'antfu/stylistic/rules' | 'antfu/regexp/rules' | 'antfu/test/setup' | 'antfu/test/rules' | 'antfu/vue/setup' | 'antfu/vue/rules' | 'antfu/react/setup' | 'antfu/react/rules' | 'antfu/react/typescript' | 'antfu/react/type-aware-rules' | 'antfu/nextjs/setup' | 'antfu/nextjs/rules' | 'antfu/solid/setup' | 'antfu/solid/rules' | 'antfu/svelte/setup' | 'antfu/svelte/rules' | 'antfu/unocss' | 'antfu/astro/setup' | 'antfu/astro/rules' | 'antfu/angular/setup' | 'antfu/angular/rules/ts' | 'antfu/angular/rules/template' | 'antfu/jsonc/setup' | 'antfu/jsonc/rules' | 'antfu/sort/package-json' | 'antfu/sort/tsconfig-json' | 'antfu/pnpm/package-json' | 'antfu/pnpm/pnpm-workspace-yaml' | 'antfu/pnpm/pnpm-workspace-yaml-stylistic' | 'antfu/pnpm/pnpm-workspace-yaml-sort' | 'antfu/yaml/setup' | 'antfu/yaml/rules' | 'antfu/toml/setup' | 'antfu/toml/rules' | 'antfu/markdown/mdx' | 'antfu/markdown/setup' | 'antfu/markdown/processor' | 'antfu/markdown/parser' | 'antfu/markdown/rules' | 'antfu/markdown/disables/code' | 'antfu/formatter/setup' | 'antfu/formatter/css' | 'antfu/formatter/scss' | 'antfu/formatter/less' | 'antfu/formatter/html' | 'antfu/formatter/xml' | 'antfu/formatter/svg' | 'antfu/formatter/markdown' | 'antfu/formatter/mdx' | 'antfu/formatter/astro' | 'antfu/formatter/astro/disables' | 'antfu/formatter/graphql' | 'antfu/disables/scripts' | 'antfu/disables/cli' | 'antfu/disables/bin' | 'antfu/disables/dts' | 'antfu/disables/cjs' | 'antfu/disables/config-files';
+export type ConfigNames = 'antfu/gitignore' | 'antfu/ignores' | 'antfu/javascript/setup' | 'antfu/javascript/rules' | 'antfu/eslint-comments/rules' | 'antfu/command/rules' | 'antfu/perfectionist/setup' | 'antfu/node/setup' | 'antfu/node/rules' | 'antfu/jsdoc/setup' | 'antfu/jsdoc/rules' | 'antfu/imports/rules' | 'antfu/e18e/rules' | 'antfu/unicorn/setup' | 'antfu/unicorn/rules' | 'antfu/jsx/setup' | 'antfu/typescript/setup' | 'antfu/typescript/parser' | 'antfu/typescript/type-aware-parser' | 'antfu/typescript/rules' | 'antfu/typescript/rules-type-aware' | 'antfu/typescript/erasable-syntax-only' | 'antfu/antislop/setup' | 'antfu/antislop/rules/universal' | 'antfu/antislop/rules/javascript' | 'antfu/stylistic/rules' | 'antfu/regexp/rules' | 'antfu/test/setup' | 'antfu/test/rules' | 'antfu/vue/setup' | 'antfu/vue/rules' | 'antfu/react/setup' | 'antfu/react/rules' | 'antfu/react/typescript' | 'antfu/react/type-aware-rules' | 'antfu/nextjs/setup' | 'antfu/nextjs/rules' | 'antfu/solid/setup' | 'antfu/solid/rules' | 'antfu/svelte/setup' | 'antfu/svelte/rules' | 'antfu/unocss' | 'antfu/astro/setup' | 'antfu/astro/rules' | 'antfu/angular/setup' | 'antfu/angular/rules/ts' | 'antfu/angular/rules/template' | 'antfu/jsonc/setup' | 'antfu/jsonc/rules' | 'antfu/sort/package-json' | 'antfu/sort/tsconfig-json' | 'antfu/pnpm/package-json' | 'antfu/pnpm/pnpm-workspace-yaml' | 'antfu/pnpm/pnpm-workspace-yaml-stylistic' | 'antfu/pnpm/pnpm-workspace-yaml-sort' | 'antfu/yaml/setup' | 'antfu/yaml/rules' | 'antfu/toml/setup' | 'antfu/toml/rules' | 'antfu/markdown/setup' | 'antfu/markdown/processor' | 'antfu/markdown/parser' | 'antfu/markdown/rules' | 'antfu/markdown/disables/code' | 'antfu/formatter/setup' | 'antfu/formatter/css' | 'antfu/formatter/scss' | 'antfu/formatter/less' | 'antfu/formatter/html' | 'antfu/formatter/xml' | 'antfu/formatter/svg' | 'antfu/formatter/markdown' | 'antfu/formatter/mdx' | 'antfu/formatter/astro' | 'antfu/formatter/astro/disables' | 'antfu/formatter/graphql' | 'antfu/mdx/setup' | 'antfu/mdx/rules' | 'antfu/mdx/disables/code' | 'antfu/disables/scripts' | 'antfu/disables/cli' | 'antfu/disables/bin' | 'antfu/disables/dts' | 'antfu/disables/cjs' | 'antfu/disables/config-files';
 export type OptionsTypescript = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly) | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly);
 export type ResolvedOptions<T> = T extends boolean ? never : NonNullable<T>;
 export type Rules = Record<string, Linter.RuleEntry<any> | undefined> & RuleOptions;
@@ -2664,7 +2740,7 @@ export declare function command(): Promise<TypedFlatConfigItem[]>;
 export declare function comments(): Promise<TypedFlatConfigItem[]>;
 export declare function disables(): Promise<TypedFlatConfigItem[]>;
 export declare function ensurePackages(_: (string | undefined)[]): Promise<void>;
-export declare function formatters(_?: OptionsFormatters | true, _?: StylisticConfig, _?: boolean, _?: boolean): Promise<TypedFlatConfigItem[]>;
+export declare function formatters(_?: OptionsFormatters | true, _?: StylisticConfig): Promise<TypedFlatConfigItem[]>;
 export declare function getOverrides<K extends keyof OptionsConfig>(_: OptionsConfig, _: K): Partial<Linter.RulesRecord & RuleOptions>;
 export declare function ignores(_?: string[] | ((_: string[]) => string[]), _?: boolean): Promise<TypedFlatConfigItem[]>;
 export declare function imports(_?: OptionsOverrides & OptionsStylistic): Promise<TypedFlatConfigItem[]>;
@@ -2679,6 +2755,7 @@ export declare function jsdoc(_?: OptionsStylistic): Promise<TypedFlatConfigItem
 export declare function jsonc(_?: OptionsFiles & OptionsStylistic & OptionsOverrides): Promise<TypedFlatConfigItem[]>;
 export declare function jsx(_?: OptionsJSX): Promise<TypedFlatConfigItem[]>;
 export declare function markdown(_?: OptionsFiles & OptionsComponentExts & OptionsMarkdown): Promise<TypedFlatConfigItem[]>;
+export declare function mdx(_?: OptionsFiles & OptionsComponentExts & OptionsOverrides): Promise<TypedFlatConfigItem[]>;
 export declare function nextjs(_?: OptionsOverrides & OptionsFiles): Promise<TypedFlatConfigItem[]>;
 export declare function node(): Promise<TypedFlatConfigItem[]>;
 export declare function perfectionist(_: OptionsOverrides): Promise<TypedFlatConfigItem[]>;
@@ -2837,6 +2914,12 @@ type AngularDirectiveSelector = [] | [({
 type AngularInjectAtTop = [] | [{
   additionalInjectFunctions?: string[];
 }];
+type AngularNoExperimental = [] | [{
+  ignorePackages?: string[];
+}];
+type AngularNoGlobalDocument = [] | [{
+  checkServices?: boolean;
+}];
 type AngularNoInputPrefix = [] | [{
   prefixes?: string[];
 }];
@@ -2864,6 +2947,7 @@ type AngularPreferStandalone = [] | [{
 }];
 type AngularReactiveContextMustReadSignal = [] | [{
   checkResources?: boolean;
+  followLocalCalls?: boolean;
 }];
 type AngularRequireLocalizeMetadata = [] | [{
   requireDescription?: boolean;
@@ -2880,7 +2964,11 @@ type AngularSortKeysInTypeDecorator = [] | [{
 }];
 type AngularTemplateAttributesOrder = [] | [{
   alphabetical?: boolean;
-  order?: [("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"), ...(("STRUCTURAL_DIRECTIVE" | "TEMPLATE_REFERENCE" | "ATTRIBUTE_BINDING" | "INPUT_BINDING" | "TWO_WAY_BINDING" | "OUTPUT_BINDING"))[]];
+  order?: [string, string, string, string, string, string, ...(string)[]];
+  customGroups?: {
+    groupName: string;
+    attributeNamePattern: string;
+  }[];
 }];
 type AngularTemplateButtonHasType = [] | [{
   ignoreWithDirectives?: string[];
@@ -2959,6 +3047,9 @@ type AngularTemplatePreferContextualForVariables = [] | [{
 }];
 type AngularTemplatePreferStaticStringProperties = [] | [{
   ignore?: string[];
+}];
+type AngularTemplatePreferStyleBinding = [] | [{
+  bindUnits?: boolean;
 }];
 type AngularTemplateUseTrackByFunction = [] | [{
   alias?: string[];
@@ -3556,6 +3647,12 @@ type JsdocImplementsOnClasses = [] | [{
     comment?: string;
     context?: string;
   })[];
+  fix?: ("remove" | "type");
+}];
+type JsdocImportsAsDependencies = [] | [{
+  dependencies?: boolean;
+  devDependencies?: boolean;
+  peerDependencies?: boolean;
 }];
 type JsdocInformativeDocs = [] | [{
   aliases?: {
@@ -3693,6 +3790,12 @@ type JsdocRequireDescription = [] | [{
   })[];
   descriptionStyle?: ("body" | "tag" | "any");
   exemptedBy?: string[];
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean;
+    cjs?: boolean;
+    esm?: boolean;
+    window?: boolean;
+  });
 }];
 type JsdocRequireDescriptionCompleteSentence = [] | [{
   abbreviations?: string[];
@@ -3778,6 +3881,7 @@ type JsdocRequireParam = [] | [{
   interfaceExemptsParamsCheck?: boolean;
   unnamedRootBase?: string[];
   useDefaultObjectProperties?: boolean;
+  useObjectTypeForDestructuredRoots?: boolean;
 }];
 type JsdocRequireParamDescription = [] | [{
   contexts?: (string | {
@@ -3785,6 +3889,12 @@ type JsdocRequireParamDescription = [] | [{
     context?: string;
   })[];
   defaultDestructuredRootDescription?: string;
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean;
+    cjs?: boolean;
+    esm?: boolean;
+    window?: boolean;
+  });
   setDefaultDestructuredRootDescription?: boolean;
 }];
 type JsdocRequireParamName = [] | [{
@@ -3838,6 +3948,12 @@ type JsdocRequireReturnsDescription = [] | [{
     comment?: string;
     context?: string;
   })[];
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean;
+    cjs?: boolean;
+    esm?: boolean;
+    window?: boolean;
+  });
 }];
 type JsdocRequireReturnsType = [] | [{
   contexts?: (string | {
@@ -3856,11 +3972,18 @@ type JsdocRequireTemplate = [] | [{
   requireSeparateTemplates?: boolean;
 }];
 type JsdocRequireThrows = [] | [{
+  checkLocalCalls?: boolean;
   contexts?: (string | {
     comment?: string;
     context?: string;
   })[];
   exemptedBy?: string[];
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean;
+    cjs?: boolean;
+    esm?: boolean;
+    window?: boolean;
+  });
 }];
 type JsdocRequireYields = [] | [{
   contexts?: (string | {
@@ -3948,6 +4071,7 @@ type JsdocTypeFormatting = [] | [{
   functionOrClassTypeParameterSpacing?: string;
   genericAndTupleElementSpacing?: string;
   genericDot?: boolean;
+  ignoreMultilineTuples?: boolean;
   keyValuePostColonSpacing?: string;
   keyValuePostKeySpacing?: string;
   keyValuePostOptionalSpacing?: string;
@@ -4924,6 +5048,135 @@ type MaxStatements = [] | [(number | {
 type MaxStatementsPerLine = [] | [{
   max?: number;
 }];
+type MdxBlockquoteIndentation = [] | [(number | string)];
+type MdxCheckboxCharacterStyle = [] | [("consistent" | {
+  checked?: ("consistent" | "X" | "x");
+  unchecked?: (" " | "\t" | "consistent");
+})];
+type MdxCodeBlockStyle = [] | [("consistent" | "fenced" | "indented")];
+type MdxDefinitionCase = [] | [{
+  enabled: true;
+}];
+type MdxDefinitionSpacing = [] | [{
+  enabled: true;
+}];
+type MdxEmphasisMarker = [] | [("_" | "*" | "consistent")];
+type MdxFencedCodeFlag = [] | [(string[] | {
+  allowEmpty?: boolean;
+  flags?: string[];
+})];
+type MdxFencedCodeMarker = [] | [("`" | "~" | "consistent")];
+type MdxFinalDefinition = [] | [{
+  enabled: true;
+}];
+type MdxFinalNewline = [] | [{
+  enabled: true;
+}];
+type MdxHardBreakSpaces = [] | [{
+  allowSpaces?: boolean;
+}];
+type MdxHeadingIncrement = [] | [{
+  enabled: true;
+}];
+type MdxHeadingStyle = [] | [("atx-closed" | "atx" | "consistent" | "setext")];
+type MdxLinkTitleStyle = [] | [("\"" | "'" | "()" | "consistent")];
+type MdxListItemBulletIndent = [] | [{
+  enabled: true;
+}];
+type MdxListItemContentIndent = [] | [{
+  enabled: true;
+}];
+type MdxListItemIndent = [] | [("mixed" | "one" | "tab")];
+type MdxListItemSpacing = [] | [{
+  checkBlanks?: boolean;
+}];
+type MdxMaximumHeadingLength = [] | [(number | {
+  size?: (number | null);
+  stringLength?: unknown;
+})];
+type MdxMaximumLineLength = [] | [(number | {
+  size?: (number | null);
+})];
+type MdxNoBlockquoteWithoutMarker = [] | [{
+  enabled: true;
+}];
+type MdxNoConsecutiveBlankLines = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateDefinitions = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateHeadings = [] | [{
+  enabled: true;
+}];
+type MdxNoDuplicateHeadingsInSection = [] | [{
+  enabled: true;
+}];
+type MdxNoEmphasisAsHeading = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameArticles = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameConsecutiveDashes = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameIrregularCharacters = [] | [(string | {
+  [k: string]: unknown | undefined;
+} | null)];
+type MdxNoFileNameMixedCase = [] | [{
+  enabled: true;
+}];
+type MdxNoFileNameOuterDashes = [] | [{
+  enabled: true;
+}];
+type MdxNoHeadingContentIndent = [] | [{
+  enabled: true;
+}];
+type MdxNoHeadingPunctuation = [] | [(string | {
+  [k: string]: unknown | undefined;
+} | null)];
+type MdxNoLiteralUrls = [] | [{
+  enabled: true;
+}];
+type MdxNoMultipleToplevelHeadings = [] | [number];
+type MdxNoShellDollars = [] | [{
+  enabled: true;
+}];
+type MdxNoShortcutReferenceImage = [] | [{
+  enabled: true;
+}];
+type MdxNoShortcutReferenceLink = [] | [{
+  enabled: true;
+}];
+type MdxNoTableIndentation = [] | [{
+  enabled: true;
+}];
+type MdxNoUndefinedReferences = [] | [{
+  allow?: (string | {
+    [k: string]: unknown | undefined;
+  })[];
+  allowShortcutLink?: boolean;
+}];
+type MdxNoUnusedDefinitions = [] | [{
+  enabled: true;
+}];
+type MdxOrderedListMarkerStyle = [] | [("." | ")" | "consistent")];
+type MdxOrderedListMarkerValue = [] | [("one" | "ordered" | "single")];
+type MdxRemark = [] | [{
+  deprecationWarnings?: boolean;
+  native?: boolean;
+}];
+type MdxRuleStyle = [] | [string];
+type MdxStrongMarker = [] | [("_" | "*" | "consistent")];
+type MdxTableCellPadding = [] | [("compact" | "consistent" | "padded")];
+type MdxTablePipeAlignment = [] | [{
+  enabled: true;
+}];
+type MdxTablePipes = [] | [{
+  enabled: true;
+}];
+type MdxUnorderedListMarkerStyle = [] | [("-" | "*" | "+" | "consistent")];
 type MultilineCommentStyle = ([] | [("starred-block" | "bare-block")] | [] | ["separate-lines"] | ["separate-lines", {
   checkJSDoc?: boolean;
 }]);
@@ -5165,6 +5418,7 @@ type NodeNoUnsupportedFeaturesEsSyntax = [] | [{
 type NodeNoUnsupportedFeaturesNodeBuiltins = [] | [{
   version?: string;
   allowExperimental?: boolean;
+  allowUnflagged?: boolean;
   ignores?: ("__filename" | "__dirname" | "require" | "require.cache" | "require.extensions" | "require.main" | "require.resolve" | "require.resolve.paths" | "module" | "module.children" | "module.exports" | "module.filename" | "module.id" | "module.isPreloading" | "module.loaded" | "module.parent" | "module.path" | "module.paths" | "module.require" | "exports" | "AbortController" | "AbortSignal" | "AbortSignal.abort" | "AbortSignal.timeout" | "AbortSignal.any" | "DOMException" | "QuotaExceededError" | "FormData" | "Headers" | "MessageEvent" | "Navigator" | "Request" | "Response" | "WebAssembly" | "Worker" | "WebSocket" | "fetch" | "global" | "queueMicrotask" | "navigator" | "navigator.hardwareConcurrency" | "navigator.language" | "navigator.languages" | "navigator.locks" | "navigator.locks.request" | "navigator.locks.query" | "navigator.platform" | "navigator.userAgent" | "structuredClone" | "localStorage" | "sessionStorage" | "Storage" | "Blob" | "new Buffer()" | "Buffer" | "Buffer.alloc" | "Buffer.allocUnsafe" | "Buffer.allocUnsafeSlow" | "Buffer.byteLength" | "Buffer.compare" | "Buffer.concat" | "Buffer.copyBytesFrom" | "Buffer.from" | "Buffer.isBuffer" | "Buffer.isEncoding" | "Buffer.stringLength" | "File" | "atob" | "btoa" | "console" | "console.profile" | "console.profileEnd" | "console.timeStamp" | "console.Console" | "console.assert" | "console.clear" | "console.count" | "console.countReset" | "console.debug" | "console.dir" | "console.dirxml" | "console.error" | "console.group" | "console.groupCollapsed" | "console.groupEnd" | "console.info" | "console.log" | "console.table" | "console.time" | "console.timeEnd" | "console.timeLog" | "console.trace" | "console.warn" | "crypto" | "crypto.subtle" | "crypto.subtle.decapsulateBits" | "crypto.subtle.decapsulateKey" | "crypto.subtle.decrypt" | "crypto.subtle.deriveBits" | "crypto.subtle.deriveKey" | "crypto.subtle.digest" | "crypto.subtle.encapsulateBits" | "crypto.subtle.encapsulateKey" | "crypto.subtle.encrypt" | "crypto.subtle.exportKey" | "crypto.subtle.generateKey" | "crypto.subtle.getPublicKey" | "crypto.subtle.importKey" | "crypto.subtle.sign" | "crypto.subtle.unwrapKey" | "crypto.subtle.verify" | "crypto.subtle.wrapKey" | "crypto.getRandomValues" | "crypto.randomUUID" | "Crypto" | "CryptoKey" | "SubtleCrypto" | "SubtleCrypto.supports" | "CloseEvent" | "CustomEvent" | "ErrorEvent" | "Event" | "EventSource" | "EventTarget" | "PerformanceEntry" | "PerformanceMark" | "PerformanceMeasure" | "PerformanceObserver" | "PerformanceObserverEntryList" | "PerformanceResourceTiming" | "performance" | "performance.clearMarks" | "performance.clearMeasures" | "performance.clearResourceTimings" | "performance.eventLoopUtilization" | "performance.getEntries" | "performance.getEntriesByName" | "performance.getEntriesByType" | "performance.mark" | "performance.markResourceTiming" | "performance.measure" | "performance.nodeTiming" | "performance.nodeTiming.bootstrapComplete" | "performance.nodeTiming.environment" | "performance.nodeTiming.idleTime" | "performance.nodeTiming.loopExit" | "performance.nodeTiming.loopStart" | "performance.nodeTiming.nodeStart" | "performance.nodeTiming.uvMetricsInfo" | "performance.nodeTiming.v8Start" | "performance.now" | "performance.onresourcetimingbufferfull" | "performance.setResourceTimingBufferSize" | "performance.timeOrigin" | "performance.timerify" | "performance.toJSON" | "process" | "process.allowedNodeEnvironmentFlags" | "process.availableMemory" | "process.arch" | "process.argv" | "process.argv0" | "process.channel" | "process.config" | "process.connected" | "process.debugPort" | "process.env" | "process.execArgv" | "process.execPath" | "process.execve" | "process.exitCode" | "process.features.cached_builtins" | "process.features.debug" | "process.features.inspector" | "process.features.ipv6" | "process.features.require_module" | "process.features.tls" | "process.features.tls_alpn" | "process.features.tls_ocsp" | "process.features.tls_sni" | "process.features.typescript" | "process.features.uv" | "process.finalization.register" | "process.finalization.registerBeforeExit" | "process.finalization.unregister" | "process.getBuiltinModule" | "process.mainModule" | "process.noDeprecation" | "process.permission" | "process.permission.drop" | "process.pid" | "process.platform" | "process.ppid" | "process.ref" | "process.release" | "process.report" | "process.report.excludeEnv" | "process.sourceMapsEnabled" | "process.stdin" | "process.stdin.isRaw" | "process.stdin.isTTY" | "process.stdin.setRawMode" | "process.stdout" | "process.stdout.clearLine" | "process.stdout.clearScreenDown" | "process.stdout.columns" | "process.stdout.cursorTo" | "process.stdout.getColorDepth" | "process.stdout.getWindowSize" | "process.stdout.hasColors" | "process.stdout.isTTY" | "process.stdout.moveCursor" | "process.stdout.rows" | "process.stderr" | "process.stderr.clearLine" | "process.stderr.clearScreenDown" | "process.stderr.columns" | "process.stderr.cursorTo" | "process.stderr.getColorDepth" | "process.stderr.getWindowSize" | "process.stderr.hasColors" | "process.stderr.isTTY" | "process.stderr.moveCursor" | "process.stderr.rows" | "process.threadCpuUsage" | "process.throwDeprecation" | "process.title" | "process.traceDeprecation" | "process.version" | "process.versions" | "process.abort" | "process.addUncaughtExceptionCaptureCallback" | "process.chdir" | "process.constrainedMemory" | "process.cpuUsage" | "process.cwd" | "process.disconnect" | "process.dlopen" | "process.emitWarning" | "process.exit" | "process.getActiveResourcesInfo" | "process.getegid" | "process.geteuid" | "process.getgid" | "process.getgroups" | "process.getuid" | "process.hasUncaughtExceptionCaptureCallback" | "process.hrtime" | "process.hrtime.bigint" | "process.initgroups" | "process.kill" | "process.loadEnvFile" | "process.memoryUsage" | "process.rss" | "process.nextTick" | "process.resourceUsage" | "process.send" | "process.setegid" | "process.seteuid" | "process.setgid" | "process.setgroups" | "process.setuid" | "process.setSourceMapsEnabled" | "process.setUncaughtExceptionCaptureCallback" | "process.umask" | "process.unref" | "process.uptime" | "ReadableStream" | "ReadableStream.from" | "ReadableStreamDefaultReader" | "ReadableStreamBYOBReader" | "ReadableStreamDefaultController" | "ReadableByteStreamController" | "ReadableStreamBYOBRequest" | "WritableStream" | "WritableStreamDefaultWriter" | "WritableStreamDefaultController" | "TransformStream" | "TransformStreamDefaultController" | "ByteLengthQueuingStrategy" | "CountQueuingStrategy" | "TextEncoderStream" | "TextDecoderStream" | "CompressionStream" | "DecompressionStream" | "setInterval" | "clearInterval" | "setTimeout" | "clearTimeout" | "setImmediate" | "clearImmediate" | "URL" | "URL.canParse" | "URL.createObjectURL" | "URL.revokeObjectURL" | "URLSearchParams" | "TextDecoder" | "TextEncoder" | "BroadcastChannel" | "MessageChannel" | "MessagePort" | "assert" | "assert.Assert" | "assert.assert" | "assert.deepEqual" | "assert.deepStrictEqual" | "assert.doesNotMatch" | "assert.doesNotReject" | "assert.doesNotThrow" | "assert.equal" | "assert.fail" | "assert.ifError" | "assert.match" | "assert.notDeepEqual" | "assert.notDeepStrictEqual" | "assert.notEqual" | "assert.notStrictEqual" | "assert.ok" | "assert.partialDeepStrictEqual" | "assert.rejects" | "assert.strictEqual" | "assert.throws" | "assert.CallTracker" | "assert.strict" | "assert.strict.Assert" | "assert.strict.assert" | "assert.strict.deepEqual" | "assert.strict.deepStrictEqual" | "assert.strict.doesNotMatch" | "assert.strict.doesNotReject" | "assert.strict.doesNotThrow" | "assert.strict.equal" | "assert.strict.fail" | "assert.strict.ifError" | "assert.strict.match" | "assert.strict.notDeepEqual" | "assert.strict.notDeepStrictEqual" | "assert.strict.notEqual" | "assert.strict.notStrictEqual" | "assert.strict.ok" | "assert.strict.partialDeepStrictEqual" | "assert.strict.rejects" | "assert.strict.strictEqual" | "assert.strict.throws" | "assert.strict.CallTracker" | "assert/strict" | "assert/strict.Assert" | "assert/strict.assert" | "assert/strict.deepEqual" | "assert/strict.deepStrictEqual" | "assert/strict.doesNotMatch" | "assert/strict.doesNotReject" | "assert/strict.doesNotThrow" | "assert/strict.equal" | "assert/strict.fail" | "assert/strict.ifError" | "assert/strict.match" | "assert/strict.notDeepEqual" | "assert/strict.notDeepStrictEqual" | "assert/strict.notEqual" | "assert/strict.notStrictEqual" | "assert/strict.ok" | "assert/strict.partialDeepStrictEqual" | "assert/strict.rejects" | "assert/strict.strictEqual" | "assert/strict.throws" | "assert/strict.CallTracker" | "async_hooks" | "async_hooks.createHook" | "async_hooks.executionAsyncResource" | "async_hooks.executionAsyncId" | "async_hooks.triggerAsyncId" | "async_hooks.AsyncLocalStorage" | "async_hooks.AsyncLocalStorage.bind" | "async_hooks.AsyncLocalStorage.snapshot" | "async_hooks.AsyncResource" | "async_hooks.AsyncResource.bind" | "bench" | "bench.after" | "bench.afterEach" | "bench.before" | "bench.beforeEach" | "bench.bench" | "bench.bench.only" | "bench.bench.skip" | "bench.createRunner" | "bench.describe" | "bench.only" | "bench.run" | "bench.runFile" | "bench.skip" | "bench.suite" | "bench/reporters" | "bench/reporters.json" | "bench/reporters.spec" | "buffer" | "buffer.constants" | "buffer.INSPECT_MAX_BYTES" | "buffer.kMaxLength" | "buffer.kStringMaxLength" | "buffer.atob" | "buffer.btoa" | "buffer.isAscii" | "buffer.isLatin1" | "buffer.isUtf8" | "buffer.resolveObjectURL" | "buffer.transcode" | "buffer.SlowBuffer" | "buffer.Blob" | "new buffer.Buffer()" | "buffer.Buffer" | "buffer.Buffer.alloc" | "buffer.Buffer.allocUnsafe" | "buffer.Buffer.allocUnsafeSlow" | "buffer.Buffer.byteLength" | "buffer.Buffer.compare" | "buffer.Buffer.concat" | "buffer.Buffer.copyBytesFrom" | "buffer.Buffer.from" | "buffer.Buffer.isBuffer" | "buffer.Buffer.isEncoding" | "buffer.Buffer.stringLength" | "buffer.File" | "child_process" | "child_process.exec" | "child_process.execFile" | "child_process.fork" | "child_process.spawn" | "child_process.execFileSync" | "child_process.execSync" | "child_process.spawnSync" | "child_process.ChildProcess" | "cluster" | "cluster.isMaster" | "cluster.isPrimary" | "cluster.isWorker" | "cluster.schedulingPolicy" | "cluster.settings" | "cluster.worker" | "cluster.workers" | "cluster.disconnect" | "cluster.fork" | "cluster.setupMaster" | "cluster.setupPrimary" | "cluster.Worker" | "crypto.constants" | "crypto.fips" | "crypto.webcrypto" | "crypto.webcrypto.subtle" | "crypto.webcrypto.subtle.decapsulateBits" | "crypto.webcrypto.subtle.decapsulateKey" | "crypto.webcrypto.subtle.decrypt" | "crypto.webcrypto.subtle.deriveBits" | "crypto.webcrypto.subtle.deriveKey" | "crypto.webcrypto.subtle.digest" | "crypto.webcrypto.subtle.encapsulateBits" | "crypto.webcrypto.subtle.encapsulateKey" | "crypto.webcrypto.subtle.encrypt" | "crypto.webcrypto.subtle.exportKey" | "crypto.webcrypto.subtle.generateKey" | "crypto.webcrypto.subtle.getPublicKey" | "crypto.webcrypto.subtle.importKey" | "crypto.webcrypto.subtle.sign" | "crypto.webcrypto.subtle.unwrapKey" | "crypto.webcrypto.subtle.verify" | "crypto.webcrypto.subtle.wrapKey" | "crypto.webcrypto.getRandomValues" | "crypto.webcrypto.randomUUID" | "crypto.argon2" | "crypto.argon2Sync" | "crypto.checkPrime" | "crypto.checkPrimeSync" | "crypto.createCipher" | "crypto.createCipheriv" | "crypto.createDecipher" | "crypto.createDecipheriv" | "crypto.createDiffieHellman" | "crypto.createDiffieHellmanGroup" | "crypto.createECDH" | "crypto.createHash" | "crypto.createHmac" | "crypto.createMac" | "crypto.createPrivateKey" | "crypto.createPublicKey" | "crypto.createSecretKey" | "crypto.createSign" | "crypto.createVerify" | "crypto.decapsulate" | "crypto.diffieHellman" | "crypto.encapsulate" | "crypto.generateKey" | "crypto.generateKeyPair" | "crypto.generateKeyPairSync" | "crypto.generateKeySync" | "crypto.generatePrime" | "crypto.generatePrimeSync" | "crypto.getCipherInfo" | "crypto.getCiphers" | "crypto.getCurves" | "crypto.getDiffieHellman" | "crypto.getFips" | "crypto.getHashes" | "crypto.getMacs" | "crypto.hash" | "crypto.hkdf" | "crypto.hkdfSync" | "crypto.parsePKCS12" | "crypto.pbkdf2" | "crypto.pbkdf2Sync" | "crypto.privateDecrypt" | "crypto.privateEncrypt" | "crypto.publicDecrypt" | "crypto.publicEncrypt" | "crypto.randomBytes" | "crypto.randomFillSync" | "crypto.randomFill" | "crypto.randomInt" | "crypto.randomUUIDv7" | "crypto.scrypt" | "crypto.scryptSync" | "crypto.secureHeapUsed" | "crypto.setEngine" | "crypto.setFips" | "crypto.sign" | "crypto.timingSafeEqual" | "crypto.verify" | "crypto.Certificate" | "crypto.Certificate.exportChallenge" | "crypto.Certificate.exportPublicKey" | "crypto.Certificate.verifySpkac" | "crypto.Cipher" | "crypto.Decipher" | "crypto.DiffieHellman" | "crypto.DiffieHellmanGroup" | "crypto.ECDH" | "crypto.ECDH.convertKey" | "crypto.Hash()" | "new crypto.Hash()" | "crypto.Hash" | "crypto.Hmac()" | "new crypto.Hmac()" | "crypto.Hmac" | "crypto.KeyObject" | "crypto.KeyObject.from" | "crypto.Sign" | "crypto.Verify" | "crypto.X509Certificate" | "dgram" | "dgram.createSocket" | "dgram.Socket" | "diagnostics_channel" | "diagnostics_channel.hasSubscribers" | "diagnostics_channel.channel" | "diagnostics_channel.subscribe" | "diagnostics_channel.unsubscribe" | "diagnostics_channel.tracingChannel" | "diagnostics_channel.boundedChannel" | "diagnostics_channel.Channel" | "diagnostics_channel.TracingChannel" | "diagnostics_channel.BoundedChannel" | "dns" | "dns.Resolver" | "dns.getServers" | "dns.lookup" | "dns.lookupService" | "dns.resolve" | "dns.resolve4" | "dns.resolve6" | "dns.resolveAny" | "dns.resolveCname" | "dns.resolveCaa" | "dns.resolveMx" | "dns.resolveNaptr" | "dns.resolveNs" | "dns.resolvePtr" | "dns.resolveSoa" | "dns.resolveSrv" | "dns.resolveTlsa" | "dns.resolveTxt" | "dns.reverse" | "dns.setDefaultResultOrder" | "dns.getDefaultResultOrder" | "dns.setServers" | "dns.promises" | "dns.promises.Resolver" | "dns.promises.cancel" | "dns.promises.getServers" | "dns.promises.lookup" | "dns.promises.lookupService" | "dns.promises.resolve" | "dns.promises.resolve4" | "dns.promises.resolve6" | "dns.promises.resolveAny" | "dns.promises.resolveCaa" | "dns.promises.resolveCname" | "dns.promises.resolveMx" | "dns.promises.resolveNaptr" | "dns.promises.resolveNs" | "dns.promises.resolvePtr" | "dns.promises.resolveSoa" | "dns.promises.resolveSrv" | "dns.promises.resolveTlsa" | "dns.promises.resolveTxt" | "dns.promises.reverse" | "dns.promises.setDefaultResultOrder" | "dns.promises.getDefaultResultOrder" | "dns.promises.setServers" | "dns/promises" | "dns/promises.Resolver" | "dns/promises.cancel" | "dns/promises.getServers" | "dns/promises.lookup" | "dns/promises.lookupService" | "dns/promises.resolve" | "dns/promises.resolve4" | "dns/promises.resolve6" | "dns/promises.resolveAny" | "dns/promises.resolveCaa" | "dns/promises.resolveCname" | "dns/promises.resolveMx" | "dns/promises.resolveNaptr" | "dns/promises.resolveNs" | "dns/promises.resolvePtr" | "dns/promises.resolveSoa" | "dns/promises.resolveSrv" | "dns/promises.resolveTlsa" | "dns/promises.resolveTxt" | "dns/promises.reverse" | "dns/promises.setDefaultResultOrder" | "dns/promises.getDefaultResultOrder" | "dns/promises.setServers" | "dtls" | "dtls.connect" | "dtls.createSecureContext" | "dtls.listen" | "domain" | "domain.create" | "domain.Domain" | "events" | "events.Event" | "events.EventTarget" | "events.CustomEvent" | "events.NodeEventTarget" | "events.EventEmitter" | "events.EventEmitter.defaultMaxListeners" | "events.EventEmitter.errorMonitor" | "events.EventEmitter.captureRejections" | "events.EventEmitter.captureRejectionSymbol" | "events.EventEmitter.getEventListeners" | "events.EventEmitter.getMaxListeners" | "events.EventEmitter.once" | "events.EventEmitter.listenerCount" | "events.EventEmitter.on" | "events.EventEmitter.setMaxListeners" | "events.EventEmitter.addAbortListener" | "events.EventEmitterAsyncResource" | "events.EventEmitterAsyncResource.defaultMaxListeners" | "events.EventEmitterAsyncResource.errorMonitor" | "events.EventEmitterAsyncResource.captureRejections" | "events.EventEmitterAsyncResource.captureRejectionSymbol" | "events.EventEmitterAsyncResource.getEventListeners" | "events.EventEmitterAsyncResource.getMaxListeners" | "events.EventEmitterAsyncResource.once" | "events.EventEmitterAsyncResource.listenerCount" | "events.EventEmitterAsyncResource.on" | "events.EventEmitterAsyncResource.setMaxListeners" | "events.EventEmitterAsyncResource.addAbortListener" | "events.defaultMaxListeners" | "events.errorMonitor" | "events.captureRejections" | "events.captureRejectionSymbol" | "events.getEventListeners" | "events.getMaxListeners" | "events.once" | "events.listenerCount" | "events.on" | "events.setMaxListeners" | "events.addAbortListener" | "ffi" | "ffi.DynamicLibrary" | "ffi.dlclose" | "ffi.dlopen" | "ffi.dlsym" | "ffi.exportArrayBuffer" | "ffi.exportArrayBufferView" | "ffi.exportBuffer" | "ffi.exportString" | "ffi.getCurrentEventLoop" | "ffi.getFloat32" | "ffi.getFloat64" | "ffi.getInt16" | "ffi.getInt32" | "ffi.getInt64" | "ffi.getInt8" | "ffi.getRawPointer" | "ffi.getUint16" | "ffi.getUint32" | "ffi.getUint64" | "ffi.getUint8" | "ffi.setFloat32" | "ffi.setFloat64" | "ffi.setInt16" | "ffi.setInt32" | "ffi.setInt64" | "ffi.setInt8" | "ffi.setUint16" | "ffi.setUint32" | "ffi.setUint64" | "ffi.setUint8" | "ffi.suffix" | "ffi.toArrayBuffer" | "ffi.toBuffer" | "ffi.toString" | "ffi.types" | "fs" | "fs.promises" | "fs.promises.FileHandle" | "fs.promises.access" | "fs.promises.appendFile" | "fs.promises.chmod" | "fs.promises.chown" | "fs.promises.constants" | "fs.promises.copyFile" | "fs.promises.cp" | "fs.promises.glob" | "fs.promises.lchmod" | "fs.promises.lchown" | "fs.promises.link" | "fs.promises.lstat" | "fs.promises.lutimes" | "fs.promises.mkdir" | "fs.promises.mkdtemp" | "fs.promises.mkdtempDisposable" | "fs.promises.open" | "fs.promises.opendir" | "fs.promises.readFile" | "fs.promises.readdir" | "fs.promises.readlink" | "fs.promises.realpath" | "fs.promises.rename" | "fs.promises.rm" | "fs.promises.rmdir" | "fs.promises.stat" | "fs.promises.statfs" | "fs.promises.symlink" | "fs.promises.truncate" | "fs.promises.unlink" | "fs.promises.utimes" | "fs.promises.watch" | "fs.promises.writeFile" | "fs.access" | "fs.appendFile" | "fs.chmod" | "fs.chown" | "fs.close" | "fs.copyFile" | "fs.cp" | "fs.createReadStream" | "fs.createWriteStream" | "fs.exists" | "fs.fchmod" | "fs.fchown" | "fs.fdatasync" | "fs.fstat" | "fs.fsync" | "fs.ftruncate" | "fs.futimes" | "fs.glob" | "fs.lchmod" | "fs.lchown" | "fs.link" | "fs.lstat" | "fs.lutimes" | "fs.mkdir" | "fs.mkdtemp" | "fs.native" | "fs.open" | "fs.openAsBlob" | "fs.opendir" | "fs.read" | "fs.readdir" | "fs.readFile" | "fs.readlink" | "fs.readv" | "fs.realpath" | "fs.realpath.native" | "fs.rename" | "fs.rm" | "fs.rmdir" | "fs.stat" | "fs.statfs" | "fs.symlink" | "fs.truncate" | "fs.unlink" | "fs.unwatchFile" | "fs.utimes" | "fs.watch" | "fs.watchFile" | "fs.write" | "fs.writeFile" | "fs.writev" | "fs.accessSync" | "fs.appendFileSync" | "fs.chmodSync" | "fs.chownSync" | "fs.closeSync" | "fs.copyFileSync" | "fs.cpSync" | "fs.existsSync" | "fs.fchmodSync" | "fs.fchownSync" | "fs.fdatasyncSync" | "fs.fstatSync" | "fs.fsyncSync" | "fs.ftruncateSync" | "fs.futimesSync" | "fs.globSync" | "fs.lchmodSync" | "fs.lchownSync" | "fs.linkSync" | "fs.lstatSync" | "fs.lutimesSync" | "fs.mkdirSync" | "fs.mkdtempSync" | "fs.mkdtempDisposableSync" | "fs.opendirSync" | "fs.openSync" | "fs.openAsBlobSync" | "fs.readdirSync" | "fs.readFileSync" | "fs.readlinkSync" | "fs.readSync" | "fs.readvSync" | "fs.realpathSync" | "fs.realpathSync.native" | "fs.renameSync" | "fs.rmdirSync" | "fs.rmSync" | "fs.statfsSync" | "fs.statSync" | "fs.symlinkSync" | "fs.truncateSync" | "fs.unlinkSync" | "fs.utimesSync" | "fs.writeFileSync" | "fs.writeSync" | "fs.writevSync" | "fs.constants" | "fs.F_OK" | "fs.R_OK" | "fs.W_OK" | "fs.X_OK" | "fs.Dir" | "fs.Dirent" | "fs.FSWatcher" | "fs.StatWatcher" | "fs.ReadStream" | "fs.Stats()" | "new fs.Stats()" | "fs.Stats" | "fs.StatFs" | "fs.WriteStream" | "fs.Utf8Stream" | "fs.common_objects" | "fs/promises" | "fs/promises.FileHandle" | "fs/promises.access" | "fs/promises.appendFile" | "fs/promises.chmod" | "fs/promises.chown" | "fs/promises.constants" | "fs/promises.copyFile" | "fs/promises.cp" | "fs/promises.glob" | "fs/promises.lchmod" | "fs/promises.lchown" | "fs/promises.link" | "fs/promises.lstat" | "fs/promises.lutimes" | "fs/promises.mkdir" | "fs/promises.mkdtemp" | "fs/promises.mkdtempDisposable" | "fs/promises.open" | "fs/promises.opendir" | "fs/promises.readFile" | "fs/promises.readdir" | "fs/promises.readlink" | "fs/promises.realpath" | "fs/promises.rename" | "fs/promises.rm" | "fs/promises.rmdir" | "fs/promises.stat" | "fs/promises.statfs" | "fs/promises.symlink" | "fs/promises.truncate" | "fs/promises.unlink" | "fs/promises.utimes" | "fs/promises.watch" | "fs/promises.writeFile" | "http2" | "http2.constants" | "http2.sensitiveHeaders" | "http2.createServer" | "http2.createSecureServer" | "http2.connect" | "http2.getDefaultSettings" | "http2.getPackedSettings" | "http2.getUnpackedSettings" | "http2.performServerHandshake" | "http2.Http2Session" | "http2.ServerHttp2Session" | "http2.ClientHttp2Session" | "http2.Http2Stream" | "http2.ClientHttp2Stream" | "http2.ServerHttp2Stream" | "http2.Http2Server" | "http2.Http2SecureServer" | "http2.Http2ServerRequest" | "http2.Http2ServerResponse" | "http" | "http.METHODS" | "http.STATUS_CODES" | "http.globalAgent" | "http.maxHeaderSize" | "http.createServer" | "http.get" | "http.request" | "http.validateHeaderName" | "http.validateHeaderValue" | "http.isValidHeaderName" | "http.isValidHeaderValue" | "http.websocketMask" | "http.websocketUnmask" | "http.setMaxIdleHTTPParsers" | "http.setGlobalProxyFromEnv" | "http.Agent()" | "http.Agent" | "http.ClientRequest()" | "http.ClientRequest" | "http.Server()" | "http.Server" | "http.ServerResponse()" | "http.ServerResponse" | "http.IncomingMessage()" | "http.IncomingMessage" | "http.OutgoingMessage()" | "http.OutgoingMessage" | "http.WebSocket()" | "http.WebSocket" | "_http_agent" | "_http_client" | "_http_common" | "_http_incoming" | "_http_outgoing" | "_http_server" | "https" | "https.globalAgent" | "https.createServer" | "https.get" | "https.request" | "https.Agent" | "https.Server" | "inspector" | "inspector.Session" | "inspector.DOMStorage.domStorageItemAdded" | "inspector.DOMStorage.domStorageItemRemoved" | "inspector.DOMStorage.domStorageItemUpdated" | "inspector.DOMStorage.domStorageItemsCleared" | "inspector.DOMStorage.registerStorage" | "inspector.Network.dataReceived" | "inspector.Network.dataSent" | "inspector.Network.loadingFailed" | "inspector.Network.loadingFinished" | "inspector.Network.requestWillBeSent" | "inspector.Network.responseReceived" | "inspector.Network.webSocketCreated" | "inspector.Network.webSocketHandshakeResponseReceived" | "inspector.Network.webSocketClosed" | "inspector.NetworkResources.put" | "inspector.console" | "inspector.close" | "inspector.open" | "inspector.url" | "inspector.waitForDebugger" | "inspector/promises" | "inspector/promises.Session" | "inspector/promises.DOMStorage.domStorageItemAdded" | "inspector/promises.DOMStorage.domStorageItemRemoved" | "inspector/promises.DOMStorage.domStorageItemUpdated" | "inspector/promises.DOMStorage.domStorageItemsCleared" | "inspector/promises.DOMStorage.registerStorage" | "inspector/promises.Network.dataReceived" | "inspector/promises.Network.dataSent" | "inspector/promises.Network.loadingFailed" | "inspector/promises.Network.loadingFinished" | "inspector/promises.Network.requestWillBeSent" | "inspector/promises.Network.responseReceived" | "inspector/promises.Network.webSocketCreated" | "inspector/promises.Network.webSocketHandshakeResponseReceived" | "inspector/promises.Network.webSocketClosed" | "inspector/promises.NetworkResources.put" | "inspector/promises.console" | "inspector/promises.close" | "inspector/promises.open" | "inspector/promises.url" | "inspector/promises.waitForDebugger" | "module._debug" | "module.builtinModules" | "module.constants.compileCacheStatus" | "module.createRequire" | "module.createRequireFromPath" | "module.enableCompileCache" | "module.findPackageJSON" | "module.flushCompileCache" | "module.getCompileCacheDir" | "module.getSourceMapsSupport" | "module.isBuiltin" | "module.registerHooks" | "module.register" | "module.setSourceMapsSupport" | "module.stripTypeScriptTypes" | "module.syncBuiltinESMExports" | "module.findSourceMap" | "module.SourceMap" | "module.Module._debug" | "module.Module.builtinModules" | "module.Module.createRequire" | "module.Module.createRequireFromPath" | "module.Module.enableCompileCache" | "module.Module.findPackageJSON" | "module.Module.flushCompileCache" | "module.Module.getCompileCacheDir" | "module.Module.getSourceMapsSupport" | "module.Module.isBuiltin" | "module.Module.registerHooks" | "module.Module.register" | "module.Module.setSourceMapsSupport" | "module.Module.stripTypeScriptTypes" | "module.Module.syncBuiltinESMExports" | "module.Module.findSourceMap" | "module.Module.SourceMap" | "net" | "net.connect" | "net.createConnection" | "net.createServer" | "net.getDefaultAutoSelectFamily" | "net.setDefaultAutoSelectFamily" | "net.getDefaultAutoSelectFamilyAttemptTimeout" | "net.setDefaultAutoSelectFamilyAttemptTimeout" | "net.isIP" | "net.isIPv4" | "net.isIPv6" | "net.BoundSocket" | "net.BlockList" | "net.BlockList.isBlockList" | "net.BlockList.PRIVATE_RANGES" | "net.SocketAddress" | "net.SocketAddress.parse" | "net.Server" | "net.Socket" | "os" | "os.EOL" | "os.constants" | "os.constants.priority" | "os.devNull" | "os.availableParallelism" | "os.arch" | "os.cpus" | "os.endianness" | "os.freemem" | "os.getPriority" | "os.homedir" | "os.hostname" | "os.loadavg" | "os.machine" | "os.networkInterfaces" | "os.platform" | "os.release" | "os.setPriority" | "os.tmpdir" | "os.totalmem" | "os.type" | "os.uptime" | "os.userInfo" | "os.version" | "path" | "path.posix" | "path.posix.delimiter" | "path.posix.sep" | "path.posix.basename" | "path.posix.dirname" | "path.posix.extname" | "path.posix.format" | "path.posix.matchesGlob" | "path.posix.isAbsolute" | "path.posix.join" | "path.posix.normalize" | "path.posix.parse" | "path.posix.relative" | "path.posix.resolve" | "path.posix.toNamespacedPath" | "path.win32" | "path.win32.delimiter" | "path.win32.sep" | "path.win32.basename" | "path.win32.dirname" | "path.win32.extname" | "path.win32.format" | "path.win32.matchesGlob" | "path.win32.isAbsolute" | "path.win32.join" | "path.win32.normalize" | "path.win32.parse" | "path.win32.relative" | "path.win32.resolve" | "path.win32.toNamespacedPath" | "path.delimiter" | "path.sep" | "path.basename" | "path.dirname" | "path.extname" | "path.format" | "path.matchesGlob" | "path.isAbsolute" | "path.join" | "path.normalize" | "path.parse" | "path.relative" | "path.resolve" | "path.toNamespacedPath" | "path/posix" | "path/posix.delimiter" | "path/posix.sep" | "path/posix.basename" | "path/posix.dirname" | "path/posix.extname" | "path/posix.format" | "path/posix.matchesGlob" | "path/posix.isAbsolute" | "path/posix.join" | "path/posix.normalize" | "path/posix.parse" | "path/posix.relative" | "path/posix.resolve" | "path/posix.toNamespacedPath" | "path/win32" | "path/win32.delimiter" | "path/win32.sep" | "path/win32.basename" | "path/win32.dirname" | "path/win32.extname" | "path/win32.format" | "path/win32.matchesGlob" | "path/win32.isAbsolute" | "path/win32.join" | "path/win32.normalize" | "path/win32.parse" | "path/win32.relative" | "path/win32.resolve" | "path/win32.toNamespacedPath" | "perf_hooks" | "perf_hooks.performance" | "perf_hooks.performance.clearMarks" | "perf_hooks.performance.clearMeasures" | "perf_hooks.performance.clearResourceTimings" | "perf_hooks.performance.eventLoopUtilization" | "perf_hooks.performance.getEntries" | "perf_hooks.performance.getEntriesByName" | "perf_hooks.performance.getEntriesByType" | "perf_hooks.performance.mark" | "perf_hooks.performance.markResourceTiming" | "perf_hooks.performance.measure" | "perf_hooks.performance.nodeTiming" | "perf_hooks.performance.nodeTiming.bootstrapComplete" | "perf_hooks.performance.nodeTiming.environment" | "perf_hooks.performance.nodeTiming.idleTime" | "perf_hooks.performance.nodeTiming.loopExit" | "perf_hooks.performance.nodeTiming.loopStart" | "perf_hooks.performance.nodeTiming.nodeStart" | "perf_hooks.performance.nodeTiming.uvMetricsInfo" | "perf_hooks.performance.nodeTiming.v8Start" | "perf_hooks.performance.now" | "perf_hooks.performance.onresourcetimingbufferfull" | "perf_hooks.performance.setResourceTimingBufferSize" | "perf_hooks.performance.timeOrigin" | "perf_hooks.performance.timerify" | "perf_hooks.performance.toJSON" | "perf_hooks.createHistogram" | "perf_hooks.createSlidingWindowHistogram" | "perf_hooks.eventLoopUtilization" | "perf_hooks.importHistogram" | "perf_hooks.timerify" | "perf_hooks.monitorEventLoopDelay" | "perf_hooks.PerformanceEntry" | "perf_hooks.PerformanceMark" | "perf_hooks.PerformanceMeasure" | "perf_hooks.PerformanceNodeEntry" | "perf_hooks.PerformanceNodeTiming" | "perf_hooks.PerformanceResourceTiming" | "perf_hooks.PerformanceObserver" | "perf_hooks.PerformanceObserverEntryList" | "perf_hooks.Histogram" | "perf_hooks.IntervalHistogram" | "perf_hooks.RecordableHistogram" | "punycode" | "punycode.ucs2" | "punycode.version" | "punycode.decode" | "punycode.encode" | "punycode.toASCII" | "punycode.toUnicode" | "querystring" | "querystring.decode" | "querystring.encode" | "querystring.escape" | "querystring.parse" | "querystring.stringify" | "querystring.unescape" | "readline" | "readline.promises" | "readline.promises.createInterface" | "readline.promises.Interface" | "readline.promises.Readline" | "readline.clearLine" | "readline.clearScreenDown" | "readline.createInterface" | "readline.cursorTo" | "readline.moveCursor" | "readline.Interface" | "readline.emitKeypressEvents" | "readline.InterfaceConstructor" | "readline/promises" | "readline/promises.createInterface" | "readline/promises.Interface" | "readline/promises.Readline" | "repl" | "repl.start" | "repl.writer" | "repl.REPLServer()" | "repl.REPLServer" | "repl.REPL_MODE_MAGIC" | "repl.REPL_MODE_SLOPPY" | "repl.REPL_MODE_STRICT" | "repl.Recoverable()" | "repl.Recoverable" | "repl.builtinModules" | "sea" | "sea.isSea" | "sea.getAsset" | "sea.getAssetAsBlob" | "sea.getAssetKeys" | "sea.getRawAsset" | "sea.sea.isSea" | "sea.sea.getAsset" | "sea.sea.getAssetAsBlob" | "sea.sea.getAssetKeys" | "sea.sea.getRawAsset" | "stream" | "stream.promises" | "stream.promises.pipeline" | "stream.promises.finished" | "stream.finished" | "stream.pipeline" | "stream.compose" | "stream.duplexPair" | "stream.Readable" | "stream.Readable.from" | "stream.Readable.isDisturbed" | "stream.Readable.fromWeb" | "stream.Readable.toWeb" | "stream.Writable" | "stream.Writable.fromWeb" | "stream.Writable.toWeb" | "stream.Duplex" | "stream.Duplex.from" | "stream.Duplex.fromWeb" | "stream.Duplex.toWeb" | "stream.Transform" | "stream.isErrored" | "stream.isReadable" | "stream.addAbortSignal" | "stream.getDefaultHighWaterMark" | "stream.setDefaultHighWaterMark" | "stream/promises.pipeline" | "stream/promises.finished" | "stream/web" | "stream/web.ReadableStream" | "stream/web.ReadableStream.from" | "stream/web.ReadableStreamDefaultReader" | "stream/web.ReadableStreamBYOBReader" | "stream/web.ReadableStreamDefaultController" | "stream/web.ReadableByteStreamController" | "stream/web.ReadableStreamBYOBRequest" | "stream/web.ReadableStreamTee" | "stream/web.WritableStream" | "stream/web.WritableStreamDefaultWriter" | "stream/web.WritableStreamDefaultController" | "stream/web.TransformStream" | "stream/web.TransformStreamDefaultController" | "stream/web.ByteLengthQueuingStrategy" | "stream/web.CountQueuingStrategy" | "stream/web.TextEncoderStream" | "stream/web.TextDecoderStream" | "stream/web.CompressionStream" | "stream/web.DecompressionStream" | "stream/consumers" | "stream/consumers.arrayBuffer" | "stream/consumers.blob" | "stream/consumers.buffer" | "stream/consumers.bytes" | "stream/consumers.json" | "stream/consumers.text" | "stream/iter" | "stream/iter.array" | "stream/iter.arrayBuffer" | "stream/iter.arrayBufferSync" | "stream/iter.arraySync" | "stream/iter.broadcast" | "stream/iter.broadcastProtocol" | "stream/iter.bytes" | "stream/iter.bytesSync" | "stream/iter.drainableProtocol" | "stream/iter.dump" | "stream/iter.dumpSync" | "stream/iter.duplex" | "stream/iter.from" | "stream/iter.fromSync" | "stream/iter.merge" | "stream/iter.ondrain" | "stream/iter.pipeTo" | "stream/iter.pipeToSync" | "stream/iter.pull" | "stream/iter.pullSync" | "stream/iter.push" | "stream/iter.share" | "stream/iter.shareProtocol" | "stream/iter.shareSync" | "stream/iter.shareSyncProtocol" | "stream/iter.tap" | "stream/iter.tapSync" | "stream/iter.text" | "stream/iter.textSync" | "stream/iter.toAsyncStreamable" | "stream/iter.toStreamable" | "stream/iter.fromReadable" | "stream/iter.fromWritable" | "stream/iter.toReadable" | "stream/iter.toReadableSync" | "stream/iter.toWritable" | "stream/iter.Broadcast" | "stream/iter.Broadcast.from" | "stream/iter.Share" | "stream/iter.Share.from" | "stream/iter.Stream" | "stream/iter.Stream.array" | "stream/iter.Stream.arrayBuffer" | "stream/iter.Stream.arrayBufferSync" | "stream/iter.Stream.arraySync" | "stream/iter.Stream.broadcast" | "stream/iter.Stream.broadcastProtocol" | "stream/iter.Stream.bytes" | "stream/iter.Stream.bytesSync" | "stream/iter.Stream.drainableProtocol" | "stream/iter.Stream.dump" | "stream/iter.Stream.dumpSync" | "stream/iter.Stream.duplex" | "stream/iter.Stream.from" | "stream/iter.Stream.fromSync" | "stream/iter.Stream.merge" | "stream/iter.Stream.ondrain" | "stream/iter.Stream.pipeTo" | "stream/iter.Stream.pipeToSync" | "stream/iter.Stream.pull" | "stream/iter.Stream.pullSync" | "stream/iter.Stream.push" | "stream/iter.Stream.share" | "stream/iter.Stream.shareProtocol" | "stream/iter.Stream.shareSync" | "stream/iter.Stream.shareSyncProtocol" | "stream/iter.Stream.tap" | "stream/iter.Stream.tapSync" | "stream/iter.Stream.text" | "stream/iter.Stream.textSync" | "stream/iter.Stream.toAsyncStreamable" | "stream/iter.Stream.toStreamable" | "stream/iter.SyncShare" | "stream/iter.SyncShare.fromSync" | "_stream_duplex" | "_stream_passthrough" | "_stream_readable" | "_stream_transform" | "_stream_wrap" | "_stream_writable" | "string_decoder" | "string_decoder.StringDecoder" | "sqlite" | "sqlite.constants" | "sqlite.constants.SQLITE_CHANGESET_OMIT" | "sqlite.constants.SQLITE_CHANGESET_REPLACE" | "sqlite.constants.SQLITE_CHANGESET_ABORT" | "sqlite.backup" | "sqlite.Database" | "sqlite.DatabaseSync" | "sqlite.Session" | "sqlite.Statement" | "sqlite.StatementSync" | "sqlite.SQLITE_CHANGESET_OMIT" | "sqlite.SQLITE_CHANGESET_REPLACE" | "sqlite.SQLITE_CHANGESET_ABORT" | "test" | "test.after" | "test.afterEach" | "test.assert" | "test.assert.register" | "test.before" | "test.beforeEach" | "test.describe" | "test.describe.only" | "test.describe.skip" | "test.describe.todo" | "test.getTestContext" | "test.it" | "test.it.only" | "test.it.skip" | "test.it.todo" | "test.mock" | "test.mock.fn" | "test.mock.getter" | "test.mock.method" | "test.mock.module" | "test.mock.property" | "test.mock.reset" | "test.mock.restoreAll" | "test.mock.setter" | "test.mock.timers" | "test.mock.timers.enable" | "test.mock.timers.reset" | "test.mock.timers.tick" | "test.only" | "test.run" | "test.snapshot" | "test.snapshot.setDefaultSnapshotSerializers" | "test.snapshot.setResolveSnapshotPath" | "test.skip" | "test.suite" | "test.test" | "test.test.only" | "test.test.skip" | "test.test.todo" | "test.todo" | "timers" | "timers.Immediate" | "timers.Timeout" | "timers.setImmediate" | "timers.clearImmediate" | "timers.setInterval" | "timers.clearInterval" | "timers.setTimeout" | "timers.clearTimeout" | "timers.promises" | "timers.promises.setTimeout" | "timers.promises.setImmediate" | "timers.promises.setInterval" | "timers.promises.scheduler.wait" | "timers.promises.scheduler.yield" | "timers/promises" | "timers/promises.setTimeout" | "timers/promises.setImmediate" | "timers/promises.setInterval" | "timers/promises.scheduler.wait" | "timers/promises.scheduler.yield" | "tls" | "tls.checkServerIdentity" | "tls.connect" | "tls.createSecureContext" | "tls.createSecurePair" | "tls.createServer" | "tls.CryptoStream" | "tls.DEFAULT_CIPHERS" | "tls.DEFAULT_ECDH_CURVE" | "tls.DEFAULT_MAX_VERSION" | "tls.DEFAULT_MIN_VERSION" | "tls.getCertificateCompressionAlgorithms" | "tls.getCACertificates" | "tls.getCiphers" | "tls.rootCertificates" | "tls.SecureContext" | "tls.SecurePair" | "tls.Server" | "tls.setDefaultCACertificates" | "tls.TLSSocket" | "_tls_common" | "_tls_wrap" | "trace_events" | "trace_events.createTracing" | "trace_events.getEnabledCategories" | "tty" | "tty.isatty" | "tty.ReadStream" | "tty.WriteStream" | "url" | "url.domainToASCII" | "url.domainToUnicode" | "url.fileURLToPath" | "url.format" | "url.pathToFileURL" | "url.urlToHttpOptions" | "url.URL" | "url.URL.canParse" | "url.URL.createObjectURL" | "url.URL.revokeObjectURL" | "url.URLPattern" | "url.URLSearchParams" | "url.Url" | "util.promisify" | "util.promisify.custom" | "util.callbackify" | "util.convertProcessSignalToExitCode" | "util.debounce" | "util.debuglog" | "util.debug" | "util.deprecate" | "util.diff" | "util.format" | "util.formatWithOptions" | "util.getCallSite" | "util.getCallSites" | "util.getSystemErrorName" | "util.getSystemErrorMap" | "util.getSystemErrorMessage" | "util.inherits" | "util.inspect" | "util.inspect.custom" | "util.inspect.defaultOptions" | "util.inspect.replDefaults" | "util.isDeepStrictEqual" | "util.isPartialDeepStrictEqual" | "util.markPromiseAsHandled" | "util.parseArgs" | "util.parseEnv" | "util.setTraceSigInt" | "util.stripVTControlCharacters" | "util.styleText" | "util.throttle" | "util.toUSVString" | "util.transferableAbortController" | "util.transferableAbortSignal" | "util.aborted" | "util.MIMEType" | "util.MIMEType.parse" | "util.MIMEParams" | "util.TextDecoder" | "util.TextEncoder" | "util.types" | "util.types.isExternal" | "util.types.isDate" | "util.types.isArgumentsObject" | "util.types.isBigIntObject" | "util.types.isBooleanObject" | "util.types.isNumberObject" | "util.types.isStringObject" | "util.types.isSymbolObject" | "util.types.isNativeError" | "util.types.isRegExp" | "util.types.isAsyncFunction" | "util.types.isGeneratorFunction" | "util.types.isGeneratorObject" | "util.types.isPromise" | "util.types.isMap" | "util.types.isSet" | "util.types.isMapIterator" | "util.types.isSetIterator" | "util.types.isWeakMap" | "util.types.isWeakSet" | "util.types.isArrayBuffer" | "util.types.isDataView" | "util.types.isSharedArrayBuffer" | "util.types.isProxy" | "util.types.isModuleNamespaceObject" | "util.types.isAnyArrayBuffer" | "util.types.isBoxedPrimitive" | "util.types.isArrayBufferView" | "util.types.isTypedArray" | "util.types.isUint8Array" | "util.types.isUint8ClampedArray" | "util.types.isUint16Array" | "util.types.isUint32Array" | "util.types.isInt8Array" | "util.types.isInt16Array" | "util.types.isInt32Array" | "util.types.isFloat16Array" | "util.types.isFloat32Array" | "util.types.isFloat64Array" | "util.types.isBigInt64Array" | "util.types.isBigUint64Array" | "util.types.isKeyObject" | "util.types.isCryptoKey" | "util.types.isWebAssemblyCompiledModule" | "util._extend" | "util.isArray" | "util.isBoolean" | "util.isBuffer" | "util.isDate" | "util.isError" | "util.isFunction" | "util.isNull" | "util.isNullOrUndefined" | "util.isNumber" | "util.isObject" | "util.isPrimitive" | "util.isRegExp" | "util.isString" | "util.isSymbol" | "util.isUndefined" | "util.log" | "util" | "util/types" | "util/types.isExternal" | "util/types.isDate" | "util/types.isArgumentsObject" | "util/types.isBigIntObject" | "util/types.isBooleanObject" | "util/types.isNumberObject" | "util/types.isStringObject" | "util/types.isSymbolObject" | "util/types.isNativeError" | "util/types.isRegExp" | "util/types.isAsyncFunction" | "util/types.isGeneratorFunction" | "util/types.isGeneratorObject" | "util/types.isPromise" | "util/types.isMap" | "util/types.isSet" | "util/types.isMapIterator" | "util/types.isSetIterator" | "util/types.isWeakMap" | "util/types.isWeakSet" | "util/types.isArrayBuffer" | "util/types.isDataView" | "util/types.isSharedArrayBuffer" | "util/types.isProxy" | "util/types.isModuleNamespaceObject" | "util/types.isAnyArrayBuffer" | "util/types.isBoxedPrimitive" | "util/types.isArrayBufferView" | "util/types.isTypedArray" | "util/types.isUint8Array" | "util/types.isUint8ClampedArray" | "util/types.isUint16Array" | "util/types.isUint32Array" | "util/types.isInt8Array" | "util/types.isInt16Array" | "util/types.isInt32Array" | "util/types.isFloat16Array" | "util/types.isFloat32Array" | "util/types.isFloat64Array" | "util/types.isBigInt64Array" | "util/types.isBigUint64Array" | "util/types.isKeyObject" | "util/types.isCryptoKey" | "util/types.isWebAssemblyCompiledModule" | "v8" | "v8.serialize" | "v8.deserialize" | "v8.Serializer" | "v8.Deserializer" | "v8.DefaultSerializer" | "v8.DefaultDeserializer" | "v8.promiseHooks" | "v8.promiseHooks.onInit" | "v8.promiseHooks.onSettled" | "v8.promiseHooks.onBefore" | "v8.promiseHooks.onAfter" | "v8.promiseHooks.createHook" | "v8.startupSnapshot" | "v8.startupSnapshot.addSerializeCallback" | "v8.startupSnapshot.addDeserializeCallback" | "v8.startupSnapshot.setDeserializeMainFunction" | "v8.startupSnapshot.isBuildingSnapshot" | "v8.cachedDataVersionTag" | "v8.getHeapCodeStatistics" | "v8.getHeapSnapshot" | "v8.getHeapSpaceStatistics" | "v8.getHeapStatistics" | "v8.isStringOneByteRepresentation" | "v8.queryObjects" | "v8.setFlagsFromString" | "v8.stopCoverage" | "v8.takeCoverage" | "v8.writeHeapSnapshot" | "v8.setHeapSnapshotNearHeapLimit" | "v8.setHeapProfileNearHeapLimit" | "v8.GCProfiler" | "v8.startCpuProfile" | "v8.startHeapProfile" | "vfs" | "vfs.ComposableProvider" | "vfs.create" | "vfs.MemoryProvider" | "vfs.registerProvider" | "vfs.RealFSProvider" | "vfs.vfsBase" | "vfs.VirtualFileSystem" | "vfs.VirtualProvider" | "vfs.ZipProvider" | "vm.constants" | "vm.compileFunction" | "vm.createContext" | "vm.isContext" | "vm.measureMemory" | "vm.runInContext" | "vm.runInNewContext" | "vm.runInThisContext" | "vm.Script" | "vm.Module" | "vm.SourceTextModule" | "vm.SyntheticModule" | "vm" | "wasi.WASI" | "wasi" | "worker_threads" | "worker_threads.parentPort" | "worker_threads.resourceLimits" | "worker_threads.SHARE_ENV" | "worker_threads.threadId" | "worker_threads.threadName" | "worker_threads.workerData" | "worker_threads.getEnvironmentData" | "worker_threads.getHeapStatistics" | "worker_threads.markAsUncloneable" | "worker_threads.markAsUntransferable" | "worker_threads.isInternalThread" | "worker_threads.isMainThread" | "worker_threads.isMarkedAsUntransferable" | "worker_threads.locks" | "worker_threads.locks.request" | "worker_threads.locks.query" | "worker_threads.moveMessagePortToContext" | "worker_threads.postMessageToThread" | "worker_threads.receiveMessageOnPort" | "worker_threads.setEnvironmentData" | "worker_threads.BroadcastChannel" | "worker_threads.MessageChannel" | "worker_threads.MessagePort" | "worker_threads.Worker" | "zlib.brotliCompress" | "zlib.brotliCompressSync" | "zlib.brotliDecompress" | "zlib.brotliDecompressSync" | "zlib.constants" | "zlib.constants.ZSTD_e_continue" | "zlib.constants.ZSTD_e_flush" | "zlib.constants.ZSTD_e_end" | "zlib.constants.ZSTD_fast" | "zlib.constants.ZSTD_dfast" | "zlib.constants.ZSTD_greedy" | "zlib.constants.ZSTD_lazy" | "zlib.constants.ZSTD_lazy2" | "zlib.constants.ZSTD_btlazy2" | "zlib.constants.ZSTD_btopt" | "zlib.constants.ZSTD_btultra" | "zlib.constants.ZSTD_btultra2" | "zlib.constants.ZSTD_c_compressionLevel" | "zlib.constants.ZSTD_c_windowLog" | "zlib.constants.ZSTD_c_hashLog" | "zlib.constants.ZSTD_c_chainLog" | "zlib.constants.ZSTD_c_searchLog" | "zlib.constants.ZSTD_c_minMatch" | "zlib.constants.ZSTD_c_targetLength" | "zlib.constants.ZSTD_c_strategy" | "zlib.constants.ZSTD_c_enableLongDistanceMatching" | "zlib.constants.ZSTD_c_ldmHashLog" | "zlib.constants.ZSTD_c_ldmMinMatch" | "zlib.constants.ZSTD_c_ldmBucketSizeLog" | "zlib.constants.ZSTD_c_ldmHashRateLog" | "zlib.constants.ZSTD_c_contentSizeFlag" | "zlib.constants.ZSTD_c_checksumFlag" | "zlib.constants.ZSTD_c_dictIDFlag" | "zlib.constants.ZSTD_c_nbWorkers" | "zlib.constants.ZSTD_c_jobSize" | "zlib.constants.ZSTD_c_overlapLog" | "zlib.constants.ZSTD_d_windowLogMax" | "zlib.constants.ZSTD_CLEVEL_DEFAULT" | "zlib.constants.ZSTD_error_no_error" | "zlib.constants.ZSTD_error_GENERIC" | "zlib.constants.ZSTD_error_prefix_unknown" | "zlib.constants.ZSTD_error_version_unsupported" | "zlib.constants.ZSTD_error_frameParameter_unsupported" | "zlib.constants.ZSTD_error_frameParameter_windowTooLarge" | "zlib.constants.ZSTD_error_corruption_detected" | "zlib.constants.ZSTD_error_checksum_wrong" | "zlib.constants.ZSTD_error_literals_headerWrong" | "zlib.constants.ZSTD_error_dictionary_corrupted" | "zlib.constants.ZSTD_error_dictionary_wrong" | "zlib.constants.ZSTD_error_dictionaryCreation_failed" | "zlib.constants.ZSTD_error_parameter_unsupported" | "zlib.constants.ZSTD_error_parameter_combination_unsupported" | "zlib.constants.ZSTD_error_parameter_outOfBound" | "zlib.constants.ZSTD_error_tableLog_tooLarge" | "zlib.constants.ZSTD_error_maxSymbolValue_tooLarge" | "zlib.constants.ZSTD_error_maxSymbolValue_tooSmall" | "zlib.constants.ZSTD_error_stabilityCondition_notRespected" | "zlib.constants.ZSTD_error_stage_wrong" | "zlib.constants.ZSTD_error_init_missing" | "zlib.constants.ZSTD_error_memory_allocation" | "zlib.constants.ZSTD_error_workSpace_tooSmall" | "zlib.constants.ZSTD_error_dstSize_tooSmall" | "zlib.constants.ZSTD_error_srcSize_wrong" | "zlib.constants.ZSTD_error_dstBuffer_null" | "zlib.constants.ZSTD_error_noForwardProgress_destFull" | "zlib.constants.ZSTD_error_noForwardProgress_inputEmpty" | "zlib.crc32" | "zlib.createBrotliCompress" | "zlib.createBrotliDecompress" | "zlib.createDeflate" | "zlib.createDeflateRaw" | "zlib.createGunzip" | "zlib.createGzip" | "zlib.createInflate" | "zlib.createInflateRaw" | "zlib.createUnzip" | "zlib.createZstdCompress" | "zlib.createZstdDecompress" | "zlib.deflate" | "zlib.deflateRaw" | "zlib.deflateRawSync" | "zlib.deflateSync" | "zlib.gunzip" | "zlib.gunzipSync" | "zlib.gzip" | "zlib.gzipSync" | "zlib.inflate" | "zlib.inflateRaw" | "zlib.inflateRawSync" | "zlib.inflateSync" | "zlib.unzip" | "zlib.unzipSync" | "zlib.zstdCompress" | "zlib.zstdCompressSync" | "zlib.zstdDecompress" | "zlib.zstdDecompressSync" | "zlib.createZipArchive" | "zlib.createZipArchiveSync" | "zlib.getMaxZipContentSize" | "zlib.setMaxZipContentSize" | "zlib.zipFiles" | "zlib.BrotliCompress()" | "zlib.BrotliCompress" | "zlib.BrotliDecompress()" | "zlib.BrotliDecompress" | "zlib.Deflate()" | "zlib.Deflate" | "zlib.DeflateRaw()" | "zlib.DeflateRaw" | "zlib.Gunzip()" | "zlib.Gunzip" | "zlib.Gzip()" | "zlib.Gzip" | "zlib.Inflate()" | "zlib.Inflate" | "zlib.InflateRaw()" | "zlib.InflateRaw" | "zlib.Unzip()" | "zlib.Unzip" | "zlib.ZstdCompress" | "zlib.ZstdDecompress" | "zlib.ZstdOptions" | "zlib.ZipBuffer" | "zlib.ZipEntry" | "zlib.ZipEntry.create" | "zlib.ZipEntry.createStream" | "zlib.ZipEntry.createSymlink" | "zlib.ZipEntry.createSync" | "zlib.ZipEntry.read" | "zlib.ZipFile" | "zlib.ZipFile.open" | "zlib.ZipFile.openSync" | "zlib" | "zlib/iter" | "zlib/iter.compressBrotli" | "zlib/iter.compressBrotliSync" | "zlib/iter.compressDeflate" | "zlib/iter.compressDeflateSync" | "zlib/iter.compressGzip" | "zlib/iter.compressGzipSync" | "zlib/iter.compressZstd" | "zlib/iter.compressZstdSync" | "zlib/iter.decompressBrotli" | "zlib/iter.decompressBrotliSync" | "zlib/iter.decompressDeflate" | "zlib/iter.decompressDeflateSync" | "zlib/iter.decompressGzip" | "zlib/iter.decompressGzipSync" | "zlib/iter.decompressZstd" | "zlib/iter.decompressZstdSync" | "import.meta.resolve" | "import.meta.dirname" | "import.meta.filename" | "import.meta.main")[];
 }];
 type NodePreferGlobalBuffer = [] | [("always" | "never")];
@@ -5936,8 +6190,8 @@ type PerfectionistSortClasses = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("async" | "protected" | "private" | "public" | "static" | "abstract" | "override" | "readonly" | "decorated" | "declare" | "optional")[];
-      selector?: ("accessor-property" | "index-signature" | "constructor" | "static-block" | "get-method" | "set-method" | "function-property" | "property" | "method");
+      modifiers?: ("static" | "declare" | "abstract" | "decorated" | "override" | "readonly" | "protected" | "private" | "public" | "optional" | "async")[];
+      selector?: ("function-property" | "accessor-property" | "property" | "constructor" | "get-method" | "set-method" | "method" | "index-signature" | "static-block");
       decoratorNamePattern?: (({
         pattern: string;
         flags?: string;
@@ -5960,8 +6214,8 @@ type PerfectionistSortClasses = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("async" | "protected" | "private" | "public" | "static" | "abstract" | "override" | "readonly" | "decorated" | "declare" | "optional")[];
-      selector?: ("accessor-property" | "index-signature" | "constructor" | "static-block" | "get-method" | "set-method" | "function-property" | "property" | "method");
+      modifiers?: ("static" | "declare" | "abstract" | "decorated" | "override" | "readonly" | "protected" | "private" | "public" | "optional" | "async")[];
+      selector?: ("function-property" | "accessor-property" | "property" | "constructor" | "get-method" | "set-method" | "method" | "index-signature" | "static-block");
       decoratorNamePattern?: (({
         pattern: string;
         flags?: string;
@@ -5993,8 +6247,8 @@ type PerfectionistSortClasses = {
       pattern: string;
       flags?: string;
     } | string));
-    modifiers?: ("async" | "protected" | "private" | "public" | "static" | "abstract" | "override" | "readonly" | "decorated" | "declare" | "optional")[];
-    selector?: ("accessor-property" | "index-signature" | "constructor" | "static-block" | "get-method" | "set-method" | "function-property" | "property" | "method");
+    modifiers?: ("static" | "declare" | "abstract" | "decorated" | "override" | "readonly" | "protected" | "private" | "public" | "optional" | "async")[];
+    selector?: ("function-property" | "accessor-property" | "property" | "constructor" | "get-method" | "set-method" | "method" | "index-signature" | "static-block");
     decoratorNamePattern?: (({
       pattern: string;
       flags?: string;
@@ -6991,8 +7245,8 @@ type PerfectionistSortImports = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("default" | "multiline" | "named" | "require" | "side-effect" | "singleline" | "ts-equals" | "type" | "value" | "wildcard")[];
-      selector?: ("side-effect-style" | "tsconfig-path" | "side-effect" | "external" | "internal" | "builtin" | "sibling" | "subpath" | "import" | "parent" | "index" | "style" | "type");
+      modifiers?: ("side-effect" | "type" | "value" | "ts-equals" | "require" | "default" | "wildcard" | "named" | "multiline" | "singleline")[];
+      selector?: ("type" | "side-effect-style" | "side-effect" | "style" | "tsconfig-path" | "index" | "sibling" | "parent" | "subpath" | "internal" | "builtin" | "external" | "import");
     }, ...({
       elementNamePattern?: (({
         pattern: string;
@@ -7001,8 +7255,8 @@ type PerfectionistSortImports = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("default" | "multiline" | "named" | "require" | "side-effect" | "singleline" | "ts-equals" | "type" | "value" | "wildcard")[];
-      selector?: ("side-effect-style" | "tsconfig-path" | "side-effect" | "external" | "internal" | "builtin" | "sibling" | "subpath" | "import" | "parent" | "index" | "style" | "type");
+      modifiers?: ("side-effect" | "type" | "value" | "ts-equals" | "require" | "default" | "wildcard" | "named" | "multiline" | "singleline")[];
+      selector?: ("type" | "side-effect-style" | "side-effect" | "style" | "tsconfig-path" | "index" | "sibling" | "parent" | "subpath" | "internal" | "builtin" | "external" | "import");
     })[]];
   } | {
     fallbackSort?: {
@@ -7022,8 +7276,8 @@ type PerfectionistSortImports = {
       pattern: string;
       flags?: string;
     } | string));
-    modifiers?: ("default" | "multiline" | "named" | "require" | "side-effect" | "singleline" | "ts-equals" | "type" | "value" | "wildcard")[];
-    selector?: ("side-effect-style" | "tsconfig-path" | "side-effect" | "external" | "internal" | "builtin" | "sibling" | "subpath" | "import" | "parent" | "index" | "style" | "type");
+    modifiers?: ("side-effect" | "type" | "value" | "ts-equals" | "require" | "default" | "wildcard" | "named" | "multiline" | "singleline")[];
+    selector?: ("type" | "side-effect-style" | "side-effect" | "style" | "tsconfig-path" | "index" | "sibling" | "parent" | "subpath" | "internal" | "builtin" | "external" | "import");
   })[];
   newlinesInside?: (("ignore" | number) | "newlinesBetween");
   groups?: (string | [string, ...(string)[]] | {
@@ -7113,8 +7367,8 @@ type PerfectionistSortInterfaces = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("optional" | "required" | "multiline")[];
-      selector?: ("index-signature" | "member" | "method" | "property");
+      modifiers?: ("multiline" | "optional" | "required")[];
+      selector?: ("index-signature" | "method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -7130,8 +7384,8 @@ type PerfectionistSortInterfaces = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("optional" | "required" | "multiline")[];
-      selector?: ("index-signature" | "member" | "method" | "property");
+      modifiers?: ("multiline" | "optional" | "required")[];
+      selector?: ("index-signature" | "method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -7158,8 +7412,8 @@ type PerfectionistSortInterfaces = {
       pattern: string;
       flags?: string;
     } | string));
-    modifiers?: ("optional" | "required" | "multiline")[];
-    selector?: ("index-signature" | "member" | "method" | "property");
+    modifiers?: ("multiline" | "optional" | "required")[];
+    selector?: ("index-signature" | "method" | "property" | "member");
     elementValuePattern?: (({
       pattern: string;
       flags?: string;
@@ -7591,7 +7845,7 @@ type PerfectionistSortModules = [] | [{
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("async" | "declare" | "decorated" | "default" | "export")[];
+      modifiers?: ("arrow" | "declare" | "default" | "async" | "decorated" | "export")[];
       selector?: ("enum" | "function" | "interface" | "type" | "class");
       decoratorNamePattern?: (({
         pattern: string;
@@ -7608,7 +7862,7 @@ type PerfectionistSortModules = [] | [{
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("async" | "declare" | "decorated" | "default" | "export")[];
+      modifiers?: ("arrow" | "declare" | "default" | "async" | "decorated" | "export")[];
       selector?: ("enum" | "function" | "interface" | "type" | "class");
       decoratorNamePattern?: (({
         pattern: string;
@@ -7634,7 +7888,7 @@ type PerfectionistSortModules = [] | [{
       pattern: string;
       flags?: string;
     } | string));
-    modifiers?: ("async" | "declare" | "decorated" | "default" | "export")[];
+    modifiers?: ("arrow" | "declare" | "default" | "async" | "decorated" | "export")[];
     selector?: ("enum" | "function" | "interface" | "type" | "class");
     decoratorNamePattern?: (({
       pattern: string;
@@ -7660,6 +7914,7 @@ type PerfectionistSortModules = [] | [{
   })[];
   newlinesBetween?: ("ignore" | number);
   additionalModuleBlockTypes?: string[];
+  sortArrowFunctions?: boolean;
   useExperimentalDependencyDetection?: boolean;
   newlinesBetweenOverloadSignatures?: ("ignore" | number);
   partitionByComment?: (boolean | (({
@@ -7943,7 +8198,7 @@ type PerfectionistSortObjects = {
         flags?: string;
       } | string));
       modifiers?: ("multiline")[];
-      selector?: ("member" | "method" | "property");
+      selector?: ("method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -7960,7 +8215,7 @@ type PerfectionistSortObjects = {
         flags?: string;
       } | string));
       modifiers?: ("multiline")[];
-      selector?: ("member" | "method" | "property");
+      selector?: ("method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -7988,7 +8243,7 @@ type PerfectionistSortObjects = {
       flags?: string;
     } | string));
     modifiers?: ("multiline")[];
-    selector?: ("member" | "method" | "property");
+    selector?: ("method" | "property" | "member");
     elementValuePattern?: (({
       pattern: string;
       flags?: string;
@@ -8119,8 +8374,8 @@ type PerfectionistSortObjectTypes = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("optional" | "required" | "multiline")[];
-      selector?: ("index-signature" | "member" | "method" | "property");
+      modifiers?: ("multiline" | "optional" | "required")[];
+      selector?: ("index-signature" | "method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -8136,8 +8391,8 @@ type PerfectionistSortObjectTypes = {
         pattern: string;
         flags?: string;
       } | string));
-      modifiers?: ("optional" | "required" | "multiline")[];
-      selector?: ("index-signature" | "member" | "method" | "property");
+      modifiers?: ("multiline" | "optional" | "required")[];
+      selector?: ("index-signature" | "method" | "property" | "member");
       elementValuePattern?: (({
         pattern: string;
         flags?: string;
@@ -8164,8 +8419,8 @@ type PerfectionistSortObjectTypes = {
       pattern: string;
       flags?: string;
     } | string));
-    modifiers?: ("optional" | "required" | "multiline")[];
-    selector?: ("index-signature" | "member" | "method" | "property");
+    modifiers?: ("multiline" | "optional" | "required")[];
+    selector?: ("index-signature" | "method" | "property" | "member");
     elementValuePattern?: (({
       pattern: string;
       flags?: string;
@@ -8599,14 +8854,18 @@ type PnpmJsonValidCatalog = [] | [{
   autoInsertDefaultSpecifier?: string;
   autofix?: boolean;
   enforceNoConflict?: boolean;
-  fields?: unknown[];
+  fields?: string[];
 }];
 type PnpmYamlEnforceSettings = [] | [{
   autofix?: boolean;
   settings?: {
     [k: string]: unknown | undefined;
   };
-  requiredFields?: string[];
+  requiredFields?: ({
+    [k: string]: unknown | undefined;
+  } | (string | {
+    [k: string]: unknown | undefined;
+  })[]);
   forbiddenFields?: string[];
 }];
 type PnpmYamlNoDuplicateCatalogItem = [] | [{
@@ -8703,6 +8962,18 @@ type ReactRefreshOnlyExportComponents = [] | [{
 }];
 type ReactRulesOfHooks = [] | [{
   additionalHooks?: string;
+}];
+type ReactUnstableExhaustiveDeps = [] | [{
+  additionalHooks?: string;
+  enableDangerousAutofixThisMayCauseInfiniteLoops?: boolean;
+  experimental_autoDependenciesHooks?: string[];
+  hooks?: {
+    name: string;
+    closureIndex?: number;
+    dependenciesIndex?: number;
+    stableResult?: (boolean | number | [number, ...(number)[]]);
+  }[];
+  requireExplicitEffectDeps?: boolean;
 }];
 type ReactUseState = [] | [{
   enforceAssignment?: boolean;
@@ -8965,6 +9236,7 @@ type SonarjsFileHeader = [] | [{
 }];
 type SonarjsFunctionName = [] | [{
   format?: string;
+  ignoreCallArgumentKeys?: boolean;
 }];
 type SonarjsMaxLines = [] | [{
   maximum?: number;
@@ -9222,7 +9494,7 @@ type StyleCurlyNewline = [] | [(("always" | "never") | {
   consistent?: boolean;
 })];
 type StyleDotLocation = [] | [("object" | "property")];
-type StyleEolLast = [] | [("always" | "never" | "unix" | "windows")];
+type StyleEolLast = [] | [("always" | "never")];
 type StyleExpJsxPropsStyle = [] | [{
   singleLine?: {
     maxItems?: number;
@@ -9230,39 +9502,6 @@ type StyleExpJsxPropsStyle = [] | [{
   multiLine?: {
     minItems?: number;
     maxItemsPerLine?: number;
-  };
-}];
-type StyleExpListStyle = [] | [{
-  singleLine?: _StyleExpListStyle_SingleLineConfig;
-  multiLine?: _StyleExpListStyle_MultiLineConfig;
-  overrides?: {
-    "()"?: (_StyleExpListStyle_BaseConfig | "off");
-    "[]"?: (_StyleExpListStyle_BaseConfig | "off");
-    "{}"?: (_StyleExpListStyle_BaseConfig | "off");
-    "<>"?: (_StyleExpListStyle_BaseConfig | "off");
-    ArrayExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    ArrayPattern?: (_StyleExpListStyle_BaseConfig | "off");
-    ArrowFunctionExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    CallExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    ExportNamedDeclaration?: (_StyleExpListStyle_BaseConfig | "off");
-    FunctionDeclaration?: (_StyleExpListStyle_BaseConfig | "off");
-    FunctionExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    IfStatement?: (_StyleExpListStyle_BaseConfig | "off");
-    ImportAttributes?: (_StyleExpListStyle_BaseConfig | "off");
-    ImportDeclaration?: (_StyleExpListStyle_BaseConfig | "off");
-    JSONArrayExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    JSONObjectExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    NewExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    ObjectExpression?: (_StyleExpListStyle_BaseConfig | "off");
-    ObjectPattern?: (_StyleExpListStyle_BaseConfig | "off");
-    TSDeclareFunction?: (_StyleExpListStyle_BaseConfig | "off");
-    TSEnumBody?: (_StyleExpListStyle_BaseConfig | "off");
-    TSFunctionType?: (_StyleExpListStyle_BaseConfig | "off");
-    TSInterfaceBody?: (_StyleExpListStyle_BaseConfig | "off");
-    TSTupleType?: (_StyleExpListStyle_BaseConfig | "off");
-    TSTypeLiteral?: (_StyleExpListStyle_BaseConfig | "off");
-    TSTypeParameterDeclaration?: (_StyleExpListStyle_BaseConfig | "off");
-    TSTypeParameterInstantiation?: (_StyleExpListStyle_BaseConfig | "off");
   };
 }];
 type StyleFunctionCallArgumentNewline = [] | [("always" | "never" | "consistent")];
@@ -9333,10 +9572,10 @@ type StyleIndent = [] | [("tab" | number)] | [("tab" | number), {
     AwaitExpression?: boolean;
     NewExpression?: boolean;
   });
-  offsetTernaryExpressionsOffsetCallExpressions?: boolean;
   ignoredNodes?: string[];
   ignoreComments?: boolean;
   tabLength?: number;
+  jsx?: (number | "half");
 }];
 type StyleIndentBinaryOps = [] | [(number | "tab")];
 type StyleJsxClosingBracketLocation = [] | [(("after-props" | "props-aligned" | "tag-aligned" | "line-aligned") | {
@@ -9404,10 +9643,6 @@ type StyleJsxCurlySpacing = [] | [({
 type StyleJsxEqualsSpacing = [] | [("always" | "never")];
 type StyleJsxFirstPropNewLine = [] | [("always" | "never" | "multiline" | "multiline-multiprop" | "multiprop")];
 type StyleJsxFunctionCallNewline = [] | [("always" | "multiline")];
-type StyleJsxIndent = [] | [("tab" | number)] | [("tab" | number), {
-  checkAttributes?: boolean;
-  indentLogicalExpressions?: boolean;
-}];
 type StyleJsxIndentProps = [] | [(("tab" | "first") | number | {
   indentMode?: (("tab" | "first") | number);
   ignoreTernaryOperator?: boolean;
@@ -9438,17 +9673,6 @@ type StyleJsxQuotes = [] | [("prefer-single" | "prefer-double")];
 type StyleJsxSelfClosingComp = [] | [{
   component?: boolean;
   html?: boolean;
-}];
-type StyleJsxSortProps = [] | [{
-  callbacksLast?: boolean;
-  shorthandFirst?: boolean;
-  shorthandLast?: boolean;
-  multiline?: ("ignore" | "first" | "last");
-  ignoreCase?: boolean;
-  noSortAlphabetically?: boolean;
-  reservedFirst?: (string[] | boolean);
-  reservedLast?: string[];
-  locale?: string;
 }];
 type StyleJsxTagSpacing = [] | [{
   closingSlash?: ("always" | "never" | "allow");
@@ -9818,7 +10042,6 @@ type StyleLinebreakStyle = [] | [("unix" | "windows")];
 type StyleLineCommentPosition = [] | [(("above" | "beside") | {
   position?: ("above" | "beside");
   ignorePattern?: string;
-  applyDefaultPatterns?: boolean;
   applyDefaultIgnorePatterns?: boolean;
 })];
 type StyleLinesAroundComment = [] | [{
@@ -9869,6 +10092,40 @@ type StyleLinesBetweenClassMembers = [] | [({
 } | ("always" | "never")), {
   exceptAfterSingleLine?: boolean;
   exceptAfterOverload?: boolean;
+}];
+type StyleListStyle = [] | [{
+  empty?: ("ignore" | "always" | "never");
+  singleLine?: _StyleListStyle_SingleLineConfig;
+  multiLine?: _StyleListStyle_MultiLineConfig;
+  overrides?: {
+    "()"?: (_StyleListStyle_BaseConfig | "off");
+    "[]"?: (_StyleListStyle_BaseConfig | "off");
+    "{}"?: (_StyleListStyle_BaseConfig | "off");
+    "<>"?: (_StyleListStyle_BaseConfig | "off");
+    ArrayExpression?: (_StyleListStyle_BaseConfig | "off");
+    ArrayPattern?: (_StyleListStyle_BaseConfig | "off");
+    ArrowFunctionExpression?: (_StyleListStyle_BaseConfig | "off");
+    CallExpression?: (_StyleListStyle_BaseConfig | "off");
+    ExportNamedDeclaration?: (_StyleListStyle_BaseConfig | "off");
+    FunctionDeclaration?: (_StyleListStyle_BaseConfig | "off");
+    FunctionExpression?: (_StyleListStyle_BaseConfig | "off");
+    IfStatement?: (_StyleListStyle_BaseConfig | "off");
+    ImportAttributes?: (_StyleListStyle_BaseConfig | "off");
+    ImportDeclaration?: (_StyleListStyle_BaseConfig | "off");
+    JSONArrayExpression?: (_StyleListStyle_BaseConfig | "off");
+    JSONObjectExpression?: (_StyleListStyle_BaseConfig | "off");
+    NewExpression?: (_StyleListStyle_BaseConfig | "off");
+    ObjectExpression?: (_StyleListStyle_BaseConfig | "off");
+    ObjectPattern?: (_StyleListStyle_BaseConfig | "off");
+    TSDeclareFunction?: (_StyleListStyle_BaseConfig | "off");
+    TSEnumBody?: (_StyleListStyle_BaseConfig | "off");
+    TSFunctionType?: (_StyleListStyle_BaseConfig | "off");
+    TSInterfaceBody?: (_StyleListStyle_BaseConfig | "off");
+    TSTupleType?: (_StyleListStyle_BaseConfig | "off");
+    TSTypeLiteral?: (_StyleListStyle_BaseConfig | "off");
+    TSTypeParameterDeclaration?: (_StyleListStyle_BaseConfig | "off");
+    TSTypeParameterInstantiation?: (_StyleListStyle_BaseConfig | "off");
+  };
 }];
 type StyleMaxLen = [] | [({
   code?: number;
@@ -9994,7 +10251,7 @@ type StyleNoMixedOperators = [] | [{
   groups?: [("+" | "-" | "*" | "/" | "%" | "**" | "&" | "|" | "^" | "~" | "<<" | ">>" | ">>>" | "==" | "!=" | "===" | "!==" | ">" | ">=" | "<" | "<=" | "&&" | "||" | "in" | "instanceof" | "?:" | "??"), ("+" | "-" | "*" | "/" | "%" | "**" | "&" | "|" | "^" | "~" | "<<" | ">>" | ">>>" | "==" | "!=" | "===" | "!==" | ">" | ">=" | "<" | "<=" | "&&" | "||" | "in" | "instanceof" | "?:" | "??"), ...(("+" | "-" | "*" | "/" | "%" | "**" | "&" | "|" | "^" | "~" | "<<" | ">>" | ">>>" | "==" | "!=" | "===" | "!==" | ">" | ">=" | "<" | "<=" | "&&" | "||" | "in" | "instanceof" | "?:" | "??"))[]][];
   allowSamePrecedence?: boolean;
 }];
-type StyleNoMixedSpacesAndTabs = [] | [("smart-tabs" | boolean)];
+type StyleNoMixedSpacesAndTabs = [] | ["smart-tabs"];
 type StyleNoMultipleEmptyLines = [] | [{
   max: number;
   maxEOF?: number;
@@ -10111,11 +10368,11 @@ type StyleQuoteProps = ([] | [("always" | "as-needed" | "consistent" | "consiste
   unnecessary?: boolean;
   numbers?: boolean;
 }]);
-type StyleQuotes = [] | [("single" | "double" | "backtick")] | [("single" | "double" | "backtick"), ("avoid-escape" | {
+type StyleQuotes = [] | [("single" | "double" | "backtick")] | [("single" | "double" | "backtick"), {
   avoidEscape?: boolean;
-  allowTemplateLiterals?: (boolean | ("never" | "avoidEscape" | "always"));
+  allowTemplateLiterals?: ("never" | "avoidEscape" | "always");
   ignoreStringLiterals?: boolean;
-})];
+}];
 type StyleRestSpreadSpacing = [] | [("always" | "never")];
 type StyleSemi = ([] | ["never"] | ["never", {
   beforeStatementContinuationChars?: ("always" | "any" | "never");
@@ -10155,6 +10412,7 @@ type StyleSpacedComment = [] | [("always" | "never")] | [("always" | "never"), {
 }];
 type StyleSpaceInfixOps = [] | [{
   int32Hint?: boolean;
+  ignoreOperators?: string[];
   ignoreTypes?: boolean;
 }];
 type StyleSpaceInParens = [] | [("always" | "never")] | [("always" | "never"), {
@@ -10178,12 +10436,16 @@ type StyleTypeAnnotationSpacing = [] | [{
   after?: boolean;
   overrides?: {
     colon?: _StyleTypeAnnotationSpacing_SpacingConfig;
-    arrow?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
-    variable?: _StyleTypeAnnotationSpacing_SpacingConfig;
-    parameter?: _StyleTypeAnnotationSpacing_SpacingConfig;
-    property?: _StyleTypeAnnotationSpacing_SpacingConfig;
-    returnType?: _StyleTypeAnnotationSpacing_SpacingConfig;
+    variable?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
+    parameter?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
+    property?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
+    returnType?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
+    questionMark?: ("ignore" | _StyleTypeAnnotationSpacing_SpacingConfig);
   };
+}];
+type StyleTypeGenericSpacing = [] | [{
+  before?: boolean;
+  after?: boolean;
 }];
 type StyleWrapIife = [] | [("outside" | "inside" | "any")] | [("outside" | "inside" | "any"), {
   functionPrototypeMethods?: boolean;
@@ -10584,6 +10846,9 @@ type TomlSpacedComment = [] | [("always" | "never")] | [("always" | "never"), {
   markers?: string[];
 }];
 type TomlTableBracketSpacing = [] | [("always" | "never")];
+type TsAdjacentOverloadSignatures = [] | [{
+  ignoreAccessors?: boolean;
+}];
 type TsArrayType = [] | [{
   default?: ("array" | "generic" | "array-simple");
   readonly?: ("array" | "generic" | "array-simple");
@@ -11435,6 +11700,7 @@ type TsSortTypeConstituents = [] | [{
 }];
 type TsStrictBooleanExpressions = [] | [{
   allowAny?: boolean;
+  allowEnum?: boolean;
   allowNullableBoolean?: boolean;
   allowNullableEnum?: boolean;
   allowNullableNumber?: boolean;
@@ -11487,6 +11753,9 @@ type UnicornClassReferenceInStaticMethods = [] | [{
   preferSuper?: boolean;
 }];
 type UnicornCommentContent = [] | [{
+  ignore?: (string | {
+    [k: string]: unknown | undefined;
+  })[];
   checkUniformCase?: boolean;
   extendDefaultReplacements?: boolean;
   replacements?: {
@@ -11540,6 +11809,9 @@ type UnicornConsistentFunctionStyle = [] | [{
   typedVariables?: ("function-expression" | "arrow-function" | "ignore");
 }];
 type UnicornConsistentJsonFileRead = [] | [("string" | "buffer")];
+type UnicornCustomErrorDefinition = [] | [{
+  checkNamePlacement?: boolean;
+}];
 type UnicornDefaultExportStyle = [] | [{
   functions?: ("inline" | "separate" | "ignore");
   classes?: ("inline" | "separate" | "ignore");
@@ -11641,7 +11913,12 @@ type UnicornNameReplacements = [] | [{
   extendDefaultReplacements?: boolean;
   replacements?: _UnicornNameReplacements_NameReplacements;
   extendDefaultAllowList?: boolean;
-  allowList?: _UnicornNameReplacements_BooleanObject;
+  allowList?: _UnicornNameReplacements_BooleanObject1;
+  ignore?: (string | {
+    [k: string]: unknown | undefined;
+  })[];
+}];
+type UnicornNoAdjacentBlockComments = [] | [{
   ignore?: (string | {
     [k: string]: unknown | undefined;
   })[];
@@ -11665,6 +11942,7 @@ type UnicornNoEmptyFile = [] | [{
   allowComments?: boolean;
 }];
 type UnicornNoImmediateMutation = [] | [{
+  checkCollections?: boolean;
   checkConditionals?: boolean;
 }];
 type UnicornNoInstanceofBuiltins = [] | [{
@@ -11684,6 +11962,9 @@ type UnicornNoKeywordPrefix = [] | [{
   checkProperties?: boolean;
   onlyCamelCase?: boolean;
 }];
+type UnicornNoMissingLocalResource = [] | [{
+  ignore?: string[];
+}];
 type UnicornNoNegatedComparison = [] | [{
   checkLogicalExpressions?: boolean;
 }];
@@ -11698,6 +11979,7 @@ type UnicornNoNull = [] | [{
   checkStrictEquality?: boolean;
 }];
 type UnicornNoTopLevelSideEffects = [] | [{
+  checkUnknownCalls?: boolean;
   allow?: {
     [k: string]: string[] | undefined;
   };
@@ -11715,6 +11997,9 @@ type UnicornNoUnnecessaryPolyfills = [] | [{
 }];
 type UnicornNoUnreadableArrayDestructuring = [] | [{
   maximumIgnoredElements?: number;
+}];
+type UnicornNoUselessSpread = [] | [{
+  checkConditionalPushSpreads?: boolean;
 }];
 type UnicornNoUselessUndefined = [] | [{
   checkArguments?: boolean;
@@ -11795,12 +12080,18 @@ type UnicornPreferMinimalTernary = [] | [{
   checkVaryingBase?: boolean;
   checkComputedMemberAccess?: boolean;
 }];
+type UnicornPreferNamedCharacterReferences = [] | [{
+  checkStrings?: boolean;
+}];
 type UnicornPreferNumberProperties = [] | [{
   checkInfinity?: boolean;
   checkNaN?: boolean;
 }];
 type UnicornPreferObjectFromEntries = [] | [{
   functions?: string[];
+}];
+type UnicornPreferOptionsParameter = [] | [{
+  checkWithoutOptionsObject?: boolean;
 }];
 type UnicornPreferQuerySelector = [] | [{
   allowWithVariables?: boolean;
@@ -11818,6 +12109,9 @@ type UnicornPreferSimplifiedConditions = [] | [{
 }];
 type UnicornPreferSingleCall = [] | [{
   ignore?: string[];
+}];
+type UnicornPreferSmallerScope = [] | [{
+  checkTypeAliases?: boolean;
 }];
 type UnicornPreferStringRepeat = [] | [{
   minimumRepetitions?: number;
@@ -11837,6 +12131,13 @@ type UnicornPreferTemporal = [] | [{
 type UnicornPreferTernary = [] | [("always" | "only-single-line")] | [("always" | "only-single-line"), {
   checkVaryingBase?: boolean;
   checkComputedMemberAccess?: boolean;
+  checkNestedTernaries?: boolean;
+}];
+type UnicornPreferUint8ArrayBase64 = [] | [{
+  checkBufferDecoding?: boolean;
+}];
+type UnicornPreferUint8ArrayHex = [] | [{
+  checkBufferDecoding?: boolean;
 }];
 type UnicornRelativeUrlStyle = [] | [("never" | "always")];
 type UnicornRequireCssEscape = [] | [{
@@ -12018,6 +12319,7 @@ type VueBlockLang = [] | [{
   [k: string]: {
     lang?: (string | string[]);
     allowNoLang?: boolean;
+    required?: boolean;
   };
 }];
 type VueBlockOrder = [] | [{
@@ -12523,6 +12825,9 @@ type VueMatchComponentFileName = [] | [{
   extensions?: string[];
   shouldMatchCase?: boolean;
 }];
+type VueMatchComponentImportName = [] | [{
+  ignoreConflictingNames?: boolean;
+}];
 type VueMaxAttributesPerLine = [] | [{
   singleline?: (number | {
     max?: number;
@@ -12632,6 +12937,7 @@ type VueMultilineHtmlElementContentNewline = [] | [{
   ignoreWhenEmpty?: boolean;
   ignores?: string[];
   allowEmptyLines?: boolean;
+  ignoreComments?: boolean;
 }];
 type VueMultilineTernary = [] | [("always" | "always-multiline" | "never")] | [("always" | "always-multiline" | "never"), {
   ignoreJSX?: boolean;
@@ -12663,6 +12969,9 @@ type VueNoConsole = [] | [{
 }];
 type VueNoConstantCondition = [] | [{
   checkLoops?: ("all" | "allExceptWhileTrue" | "none" | true | false);
+}];
+type VueNoDeprecatedHtmlElements = [] | [{
+  ignores?: string[];
 }];
 type VueNoDeprecatedModelDefinition = [] | [{
   allowVue3Compat?: boolean;
@@ -12985,6 +13294,7 @@ type VuePaddingLineBetweenTags = [] | [{
   blankLine: ("always" | "never" | "consistent");
   prev: string;
   next: string;
+  betweenConditionalTags?: boolean;
 }[]];
 type VuePaddingLinesInComponentDefinition = [] | [(("always" | "never") | {
   betweenOptions?: ("never" | "always" | "ignore");
@@ -13012,6 +13322,7 @@ type VueRequireDirectExport = [] | [{
 }];
 type VueRequireExplicitEmits = [] | [{
   allowProps?: boolean;
+  ignoreMixins?: boolean;
 }];
 type VueRequireMacroVariableName = [] | [{
   defineProps?: string;
@@ -13019,6 +13330,9 @@ type VueRequireMacroVariableName = [] | [{
   defineSlots?: string;
   useSlots?: string;
   useAttrs?: string;
+}];
+type VueRequireNameProperty = [] | [{
+  checkScriptSetup?: boolean;
 }];
 type VueRequirePropComment = [] | [{
   type?: ("JSDoc" | "line" | "block" | "any");
@@ -13046,6 +13360,7 @@ type VueSinglelineHtmlElementContentNewline = [] | [{
   ignoreWhenEmpty?: boolean;
   ignores?: string[];
   externalIgnores?: string[];
+  ignoreComments?: boolean;
 }];
 type VueSlotNameCasing = [] | [("camelCase" | "kebab-case" | "singleword")];
 type VueSortKeys = [] | [("asc" | "desc")] | [("asc" | "desc"), {
@@ -13058,6 +13373,7 @@ type VueSortKeys = [] | [("asc" | "desc")] | [("asc" | "desc"), {
 }];
 type VueSpaceInfixOps = [] | [{
   int32Hint?: boolean;
+  ignoreOperators?: string[];
   ignoreTypes?: boolean;
 }];
 type VueSpaceInParens = [] | [("always" | "never")] | [("always" | "never"), {
@@ -13094,7 +13410,7 @@ type VueVOnEventHyphenation = [] | [("always" | "never")] | [("always" | "never"
   })[];
   ignoreTags?: string[];
 }];
-type VueVOnHandlerStyle = [] | [(("inline" | "inline-function") | ["method", ("inline" | "inline-function")])] | [(("inline" | "inline-function") | ["method", ("inline" | "inline-function")]), {
+type VueVOnHandlerStyle = [] | [(("inline" | "inline-function") | [("method" | "inline"), ("inline" | "inline-function")])] | [(("inline" | "inline-function") | [("method" | "inline"), ("inline" | "inline-function")]), {
   ignoreIncludesComment?: boolean;
 }];
 type VueVOnStyle = [] | [("shorthand" | "longform")];
@@ -13201,6 +13517,16 @@ type YamlKeySpacing = [] | [({
     afterColon?: boolean;
   };
 })];
+type YamlMaxLen = [] | [{
+  code?: number;
+  comments?: number;
+  tabWidth?: number;
+  ignorePattern?: string;
+  ignoreComments?: boolean;
+  ignoreTrailingComments?: boolean;
+  ignoreUrls?: boolean;
+  ignoreStrings?: boolean;
+}];
 type YamlNoIrregularWhitespace = [] | [{
   skipComments?: boolean;
   skipQuotedScalars?: boolean;

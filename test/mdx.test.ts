@@ -1,31 +1,32 @@
-import type { OptionsMarkdown } from '../src/types'
-import fs from 'node:fs/promises'
-import { resolve } from 'node:path'
+import type { OptionsConfig } from '../src/types'
 import { ESLint } from 'eslint'
 import { describe, expect, it } from 'vitest'
 import { antfu } from '../src'
 
-async function createConfigs(markdown?: OptionsMarkdown, ...userConfigs: any[]) {
-  return await antfu({
-    formatters: false,
-    markdown,
-    react: false,
-    stylistic: false,
-    typescript: false,
-  }, ...userConfigs)
-}
-
-async function createESLint(markdown?: OptionsMarkdown, ...userConfigs: any[]) {
+async function createESLint(options: OptionsConfig = {}, ...userConfigs: any[]) {
   return new ESLint({
+    fix: true,
     overrideConfigFile: true,
-    overrideConfig: await createConfigs(markdown, ...userConfigs) as any,
+    overrideConfig: await antfu({
+      formatters: false,
+      mdx: true,
+      react: false,
+      stylistic: false,
+      typescript: false,
+      ...options,
+    }, ...userConfigs) as any,
   })
 }
 
-describe('markdown mdx', () => {
-  it('parses and lints MDX by default', async () => {
+describe('mdx', () => {
+  it('is disabled by default', async () => {
+    const configs = await antfu()
+    expect(configs.some(config => config.name?.startsWith('antfu/mdx/'))).toBe(false)
+  })
+
+  it('parses and lints MDX when enabled', async () => {
     const eslint = await createESLint(
-      undefined,
+      {},
       {
         languageOptions: {
           globals: {
@@ -50,33 +51,66 @@ describe('markdown mdx', () => {
     ])
   })
 
-  it('lints Markdown with eslint-plugin-mdx', async () => {
-    const input = await fs.readFile('fixtures/input/markdown.md', 'utf8')
-    const configs = await antfu({
-      formatters: false,
-      markdown: { parser: 'mdx' },
-      react: false,
-      typescript: false,
+  it('lints and autofixes fenced code blocks in MDX', async () => {
+    const eslint = await createESLint({
+      stylistic: true,
+      typescript: true,
     })
-    const eslint = new ESLint({
-      fix: true,
-      overrideConfigFile: true,
-      overrideConfig: configs as any,
-    })
-    const [result] = await eslint.lintText(input, { filePath: 'fixtures/input/markdown.md' })
+    const input = [
+      '# Hello',
+      '',
+      '```ts',
+      'const   x:  number =  1;',
+      '```',
+      '',
+    ].join('\n')
 
-    await expect(result.output).toMatchFileSnapshot(resolve('fixtures/output/mdx-markdown/markdown.md'))
+    const [result] = await eslint.lintText(input, { filePath: 'test.mdx' })
+
+    expect(result.messages).toEqual([])
+    expect(result.output).toBe([
+      '# Hello',
+      '',
+      '```ts',
+      'const x: number = 1',
+      '```',
+      '',
+    ].join('\n'))
   })
 
-  it('uses eslint-plugin-mdx for Markdown only when requested', async () => {
-    const defaultConfigs = await createConfigs()
-    const mdxConfigs = await createConfigs({ parser: 'mdx' })
+  it('excludes MDX virtual code blocks from type-aware TypeScript linting', async () => {
+    const eslint = await createESLint({
+      react: true,
+      stylistic: true,
+      typescript: {
+        tsconfigPath: './tsconfig.json',
+      },
+    })
+    const input = [
+      '# Type-aware test',
+      '',
+      '```ts',
+      'const x: number = 1',
+      '```',
+      '',
+    ].join('\n')
 
-    expect(defaultConfigs.some(config => config.name === 'antfu/markdown/mdx' && config.files?.includes('**/*.mdx'))).toBe(true)
-    expect(defaultConfigs.some(config => config.name === 'antfu/markdown/mdx' && config.files?.includes('**/*.md'))).toBe(false)
-    expect(defaultConfigs.some(config => config.name === 'antfu/markdown/parser')).toBe(true)
+    const [result] = await eslint.lintText(input, { filePath: 'test.mdx' })
 
-    expect(mdxConfigs.some(config => config.name === 'antfu/markdown/mdx' && config.files?.includes('**/*.md'))).toBe(true)
-    expect(mdxConfigs.some(config => config.name === 'antfu/markdown/parser')).toBe(false)
+    expect(result.messages).toEqual([])
+  })
+
+  it('formats MDX with Prettier when formatters.markdown is enabled without mdx linting', async () => {
+    const eslint = await createESLint({
+      formatters: {
+        markdown: true,
+      },
+      markdown: false,
+      mdx: false,
+    })
+    const [result] = await eslint.lintText('#   Hello,   world!\n', { filePath: 'test.mdx' })
+
+    expect(result.messages).toEqual([])
+    expect(result.output).toBe('# Hello, world!\n')
   })
 })

@@ -86,8 +86,6 @@ function buildMarkdownConfigs(
   options: OptionsFormatters,
   prettierOptions: VendoredPrettierOptions,
   dprintOptions: Record<string, unknown>,
-  markdownMdx: boolean,
-  mdxEnabled: boolean,
 ): TypedFlatConfigItem[] {
   const formater = options.markdown === true
     ? 'prettier'
@@ -103,13 +101,9 @@ function buildMarkdownConfigs(
     {
       files: [GLOB_MARKDOWN],
       ignores: GLOB_SLIDEV,
-      ...(markdownMdx
-        ? {}
-        : {
-            languageOptions: {
-              parser: parserPlain,
-            },
-          }),
+      languageOptions: {
+        parser: parserPlain,
+      },
       name: 'antfu/formatter/markdown',
       rules: {
         [`format/${formater}`]: [
@@ -150,9 +144,12 @@ function buildMarkdownConfigs(
     })
   }
 
-  if (mdxEnabled && formater === 'prettier') {
+  if (formater === 'prettier') {
     configs.push({
       files: [GLOB_MDX],
+      languageOptions: {
+        parser: parserPlain,
+      },
       name: 'antfu/formatter/mdx',
       rules: {
         'format/prettier': [
@@ -274,8 +271,6 @@ function getFormattersPackagesToEnsure(options: OptionsFormatters): (string | un
 export async function formatters(
   rawOptions: OptionsFormatters | true = {},
   stylistic: StylisticConfig = {},
-  markdownMdx = false,
-  mdxEnabled = true,
 ): Promise<TypedFlatConfigItem[]> {
   const options = resolveFormattersOptions(rawOptions)
 
@@ -352,7 +347,7 @@ export async function formatters(
     configs.push(buildXmlLikeConfig(prettierOptions, prettierXmlOptions, [GLOB_SVG], 'antfu/formatter/svg'))
 
   if (options.markdown)
-    configs.push(...buildMarkdownConfigs(options, prettierOptions, dprintOptions, markdownMdx, mdxEnabled))
+    configs.push(...buildMarkdownConfigs(options, prettierOptions, dprintOptions))
 
   if (options.astro)
     configs.push(...buildAstroConfigs(prettierOptions))

@@ -321,7 +321,6 @@
       "style",
     ],
     "rules": [
-      "style/array-bracket-spacing",
       "style/arrow-parens",
       "style/arrow-spacing",
       "style/block-spacing",
@@ -338,6 +337,7 @@
       "style/key-spacing",
       "style/keyword-spacing",
       "style/lines-between-class-members",
+      "style/list-style",
       "style/max-statements-per-line",
       "style/member-delimiter-style",
       "style/multiline-ternary",
@@ -351,7 +351,6 @@
       "style/no-tabs",
       "style/no-trailing-spaces",
       "style/no-whitespace-before-property",
-      "style/object-curly-spacing",
       "style/operator-linebreak",
       "style/padded-blocks",
       "style/quote-props",
@@ -902,29 +901,6 @@
     ],
   },
   {
-    "files": [
-      "**/*.mdx",
-    ],
-    "languageOptions": {
-      "parser": "eslint-mdx",
-      "parserOptions": {
-        "ecmaFeatures": {
-          "jsx": true,
-        },
-      },
-    },
-    "name": "antfu/markdown/mdx",
-    "plugins": [
-      "mdx",
-    ],
-    "processor": "mdx/remark",
-    "rules": [
-      "mdx/remark",
-      "no-unused-expressions",
-      "- react/react-in-jsx-scope",
-    ],
-  },
-  {
     "name": "antfu/markdown/setup",
     "plugins": [
       "markdown",
@@ -975,9 +951,7 @@
   {
     "files": [
       "**/*.md/**/*.?([cm])[jt]s?(x)",
-      "**/*.mdx/**/*.?([cm])[jt]s?(x)",
       "**/*.md/**/*.vue",
-      "**/*.mdx/**/*.vue",
     ],
     "languageOptions": {
       "parserOptions": {

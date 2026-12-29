@@ -379,6 +379,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "languageOptions": {
@@ -472,6 +473,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "antfu/typescript/rules-type-aware",
@@ -589,7 +591,6 @@
       "style",
     ],
     "rules": [
-      "- style/array-bracket-spacing",
       "style/arrow-parens",
       "style/arrow-spacing",
       "style/block-spacing",
@@ -606,6 +607,7 @@
       "style/key-spacing",
       "style/keyword-spacing",
       "style/lines-between-class-members",
+      "style/list-style",
       "style/max-statements-per-line",
       "style/member-delimiter-style",
       "style/multiline-ternary",
@@ -619,7 +621,6 @@
       "style/no-tabs",
       "style/no-trailing-spaces",
       "style/no-whitespace-before-property",
-      "- style/object-curly-spacing",
       "style/operator-linebreak",
       "style/padded-blocks",
       "style/quote-props",
@@ -654,13 +655,6 @@
       "style/jsx-quotes",
       "style/jsx-tag-spacing",
       "style/jsx-wrap-multilines",
-      "- style/array-bracket-newline",
-      "- style/array-element-newline",
-      "style/exp-list-style",
-      "- style/function-call-argument-newline",
-      "- style/function-paren-newline",
-      "- style/object-curly-newline",
-      "- style/object-property-newline",
       "style/exp-jsx-props-style",
       "antfu/consistent-chaining",
       "antfu/consistent-list-newline",
@@ -1097,6 +1091,7 @@
     ],
     "ignores": [
       "**/*.md/**",
+      "**/*.mdx/**",
       "**/*.astro/*.ts",
     ],
     "name": "antfu/react/type-aware-rules",
@@ -1580,29 +1575,6 @@
     ],
   },
   {
-    "files": [
-      "**/*.mdx",
-    ],
-    "languageOptions": {
-      "parser": "eslint-mdx",
-      "parserOptions": {
-        "ecmaFeatures": {
-          "jsx": true,
-        },
-      },
-    },
-    "name": "antfu/markdown/mdx",
-    "plugins": [
-      "mdx",
-    ],
-    "processor": "mdx/remark",
-    "rules": [
-      "mdx/remark",
-      "no-unused-expressions",
-      "- react/react-in-jsx-scope",
-    ],
-  },
-  {
     "name": "antfu/markdown/setup",
     "plugins": [
       "markdown",
@@ -1653,9 +1625,7 @@
   {
     "files": [
       "**/*.md/**/*.?([cm])[jt]s?(x)",
-      "**/*.mdx/**/*.?([cm])[jt]s?(x)",
       "**/*.md/**/*.vue",
-      "**/*.mdx/**/*.vue",
     ],
     "languageOptions": {
       "parserOptions": {
@@ -1790,6 +1760,9 @@
     "files": [
       "**/*.mdx",
     ],
+    "languageOptions": {
+      "parser": "parser-plain",
+    },
     "name": "antfu/formatter/mdx",
     "rules": [
       "format/prettier",
@@ -1833,6 +1806,73 @@
     "name": "antfu/formatter/graphql",
     "rules": [
       "format/prettier",
+    ],
+  },
+  {
+    "name": "antfu/mdx/setup",
+    "plugins": [
+      "mdx",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx",
+    ],
+    "languageOptions": {
+      "parser": "eslint-mdx",
+      "parserOptions": {
+        "ecmaFeatures": {
+          "jsx": true,
+        },
+      },
+    },
+    "name": "antfu/mdx/rules",
+    "processor": "mdx/remark",
+    "rules": [
+      "mdx/remark",
+      "no-unused-expressions",
+    ],
+  },
+  {
+    "files": [
+      "**/*.mdx/**/*.?([cm])[jt]s?(x)",
+      "**/*.mdx/**/*.vue",
+    ],
+    "languageOptions": {
+      "parserOptions": {
+        "ecmaFeatures": {
+          "impliedStrict": true,
+        },
+      },
+    },
+    "name": "antfu/mdx/disables/code",
+    "rules": [
+      "- antfu/no-top-level-await",
+      "- e18e/prefer-static-regex",
+      "- no-alert",
+      "- no-console",
+      "- no-labels",
+      "- no-lone-blocks",
+      "- no-restricted-syntax",
+      "- no-undef",
+      "- no-unused-expressions",
+      "- no-unused-labels",
+      "- no-unused-vars",
+      "- node/prefer-global/process",
+      "- style/comma-dangle",
+      "- style/eol-last",
+      "- style/padding-line-between-statements",
+      "- ts/consistent-type-imports",
+      "- ts/explicit-function-return-type",
+      "- ts/no-namespace",
+      "- ts/no-redeclare",
+      "- ts/no-require-imports",
+      "- ts/no-unused-expressions",
+      "- ts/no-unused-vars",
+      "- ts/no-use-before-define",
+      "- unicode-bom",
+      "- unused-imports/no-unused-imports",
+      "- unused-imports/no-unused-vars",
     ],
   },
   {

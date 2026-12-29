@@ -19,6 +19,7 @@ import {
   jsonc,
   jsx,
   markdown,
+  mdx,
   nextjs,
   node,
   perfectionist,
@@ -100,6 +101,7 @@ export function antfu(
     imports: enableImports = true,
     jsdoc: enableJsdoc = true,
     jsx: enableJsx = true,
+    mdx: enableMdx = false,
     nextjs: enableNextjs = false,
     node: enableNode = true,
     perfectionist: enablePerfectionist = true,
@@ -407,9 +409,6 @@ export function antfu(
     configs.push(
       markdown({
         componentExts,
-        ...typeof options.markdown === 'object'
-          ? options.markdown
-          : {},
         overrides: getOverrides(options, 'markdown'),
       }),
     )
@@ -422,9 +421,16 @@ export function antfu(
         typeof stylisticOptions === 'boolean'
           ? {}
           : stylisticOptions,
-        typeof options.markdown === 'object' && options.markdown.parser === 'mdx',
-        options.markdown !== false,
       ),
+    )
+  }
+
+  if (enableMdx) {
+    configs.push(
+      mdx({
+        componentExts,
+        overrides: getOverrides(options, 'mdx'),
+      }),
     )
   }
 
@@ -460,13 +466,7 @@ export function antfu(
   // methods like `getAllComments`. Without this, any rule override registered
   // without a `files` constraint would apply globally and crash on `.md` files.
   // See https://github.com/antfu/eslint-config/issues/837.
-  if (
-    (options.markdown ?? true)
-    && !(
-      typeof options.markdown === 'object'
-      && options.markdown.parser === 'mdx'
-    )
-  ) {
+  if (options.markdown ?? true) {
     composer = composer.setDefaultIgnores(prev => [...prev, GLOB_MARKDOWN])
   }
 

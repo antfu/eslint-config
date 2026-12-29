@@ -11,7 +11,7 @@ export async function command() {}
 export async function comments() {}
 export async function disables() {}
 export async function ensurePackages(_) {}
-export async function formatters(_, _, _, _) {}
+export async function formatters(_, _) {}
 export function getOverrides(_, _) {}
 export async function ignores(_, _) {}
 export async function imports(_) {}
@@ -24,6 +24,7 @@ export async function jsdoc(_) {}
 export async function jsonc(_) {}
 export async function jsx(_) {}
 export async function markdown(_) {}
+export async function mdx(_) {}
 export async function nextjs(_) {}
 export async function node() {}
 export async function perfectionist(_) {}
