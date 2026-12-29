@@ -147,7 +147,9 @@ function buildMarkdownConfigs(
   return configs
 }
 
-function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): TypedFlatConfigItem[] {
+async function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): Promise<TypedFlatConfigItem[]> {
+  const pluginStylistic = await interopDefault(import('@stylistic/eslint-plugin'))
+
   return [
     {
       files: [GLOB_ASTRO],
@@ -171,13 +173,15 @@ function buildAstroConfigs(prettierOptions: VendoredPrettierOptions): TypedFlatC
       files: [GLOB_ASTRO, GLOB_ASTRO_TS],
       name: 'antfu/formatter/astro/disables',
       rules: {
-        'style/arrow-parens': 'off',
-        'style/block-spacing': 'off',
-        'style/comma-dangle': 'off',
-        'style/indent': 'off',
-        'style/no-multi-spaces': 'off',
-        'style/quotes': 'off',
-        'style/semi': 'off',
+        'antfu/consistent-chaining': 'off',
+        'antfu/consistent-list-newline': 'off',
+        'antfu/if-newline': 'off',
+        'antfu/reasonable-newline': 'off',
+        ...Object.fromEntries(
+          Object.keys(pluginStylistic.rules)
+            .sort()
+            .map(rule => [`style/${rule}`, 'off']),
+        ),
       },
     },
   ]
@@ -331,7 +335,7 @@ export async function formatters(
     configs.push(...buildMarkdownConfigs(options, prettierOptions, dprintOptions))
 
   if (options.astro)
-    configs.push(...buildAstroConfigs(prettierOptions))
+    configs.push(...await buildAstroConfigs(prettierOptions))
 
   if (options.graphql)
     configs.push(buildGraphqlConfig(prettierOptions))

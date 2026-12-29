@@ -22,7 +22,7 @@ const content = "hi!";
   function someFunction() {
     const theme = (() => {
       if (
-        typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+        typeof localStorage !== 'undefined' && localStorage.getItem('theme') && typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
       ) {
         return localStorage.getItem('theme')
       }
@@ -32,6 +32,7 @@ const content = "hi!";
     } else {
       document.documentElement.classList.add('dark')
     }
+    if (!theme) document.documentElement.classList.remove('dark')
     return
   }
   someFunction()
