@@ -419,7 +419,6 @@
       "style",
     ],
     "rules": [
-      "style/array-bracket-spacing",
       "style/arrow-parens",
       "style/arrow-spacing",
       "style/block-spacing",
@@ -436,6 +435,7 @@
       "style/key-spacing",
       "style/keyword-spacing",
       "style/lines-between-class-members",
+      "style/list-style",
       "style/max-statements-per-line",
       "style/member-delimiter-style",
       "style/multiline-ternary",
@@ -449,7 +449,6 @@
       "style/no-tabs",
       "style/no-trailing-spaces",
       "style/no-whitespace-before-property",
-      "style/object-curly-spacing",
       "style/operator-linebreak",
       "style/padded-blocks",
       "style/quote-props",
