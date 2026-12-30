@@ -16,18 +16,7 @@ async function detectCatalogUsage(): Promise<boolean> {
 export async function pnpm(
   options: OptionsPnpm,
 ): Promise<TypedFlatConfigItem[]> {
-  const [
-    pluginPnpm,
-    pluginYaml,
-    yamlParser,
-  ] = await Promise.all([
-    interopDefault(import('eslint-plugin-pnpm')),
-    interopDefault(import('eslint-plugin-yml')),
-    interopDefault(import('yaml-eslint-parser')),
-  ])
-
   const {
-    catalogs = await detectCatalogUsage(),
     isInEditor = false,
     json = true,
     sort = true,
@@ -35,9 +24,21 @@ export async function pnpm(
     yaml = true,
   } = options
 
+  const [
+    pluginPnpm,
+    pluginYaml,
+    yamlParser,
+    catalogs,
+  ] = await Promise.all([
+    json || yaml ? interopDefault(import('eslint-plugin-pnpm')) : undefined,
+    yaml && sort ? interopDefault(import('eslint-plugin-yml')) : undefined,
+    yaml ? interopDefault(import('yaml-eslint-parser')) : undefined,
+    options.catalogs ?? (json ? detectCatalogUsage() : false),
+  ])
+
   const configs: TypedFlatConfigItem[] = []
 
-  if (json) {
+  if (json && pluginPnpm) {
     configs.push(
       {
         files: [
@@ -74,7 +75,7 @@ export async function pnpm(
     )
   }
 
-  if (yaml) {
+  if (yaml && pluginPnpm && yamlParser) {
     configs.push({
       files: ['pnpm-workspace.yaml'],
       languageOptions: {
@@ -116,7 +117,7 @@ export async function pnpm(
       })
     }
 
-    if (sort) {
+    if (sort && pluginYaml) {
       configs.push({
         files: ['pnpm-workspace.yaml'],
         languageOptions: {
