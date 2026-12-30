@@ -14,7 +14,16 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
         'jsonc/sort-array-values': [
           'error',
           {
-            order: { type: 'asc' },
+            order: [
+              {
+                order: { type: 'asc' },
+                valuePattern: '^[^!]',
+              },
+              {
+                order: { type: 'asc' },
+                valuePattern: '^!',
+              },
+            ],
             pathPattern: '^files$',
           },
         ],
