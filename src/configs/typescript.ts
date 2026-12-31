@@ -14,7 +14,7 @@ import type {
 import process from 'node:process'
 import { GLOB_ASTRO_TS, GLOB_MARKDOWN, GLOB_MDX, GLOB_TS, GLOB_TSX } from '../globs'
 import { pluginAntfu } from '../plugins'
-import { interopDefault, renameRules } from '../utils'
+import { ensurePackages, interopDefault, renameRules } from '../utils'
 
 export async function typescript(
   options: OptionsFiles & OptionsComponentExts & OptionsOverrides & OptionsTypeScriptWithTypes & OptionsTypeScriptParserOptions & OptionsProjectType & OptionsTypeScriptErasableOnly = {},
@@ -27,6 +27,12 @@ export async function typescript(
     parserOptions = {},
     type = 'app',
   } = options
+
+  if (erasableOnly) {
+    await ensurePackages([
+      'eslint-plugin-erasable-syntax-only',
+    ])
+  }
 
   const files = options.files ?? [
     GLOB_TS,
