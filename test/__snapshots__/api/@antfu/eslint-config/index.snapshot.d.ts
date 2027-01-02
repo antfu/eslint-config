@@ -23,22 +23,22 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
   unicorn?: boolean | OptionsUnicorn;
   perfectionist?: boolean | OptionsOverrides;
   imports?: boolean | OptionsOverrides;
-  test?: boolean | OptionsOverrides;
+  test?: boolean | (OptionsOverrides & OptionsFiles);
   vue?: boolean | OptionsVue;
-  jsonc?: boolean | OptionsOverrides;
-  yaml?: boolean | OptionsOverrides;
-  toml?: boolean | OptionsOverrides;
-  astro?: boolean | OptionsOverrides;
+  jsonc?: boolean | (OptionsOverrides & OptionsFiles);
+  yaml?: boolean | (OptionsOverrides & OptionsFiles);
+  toml?: boolean | (OptionsOverrides & OptionsFiles);
+  astro?: boolean | (OptionsOverrides & OptionsFiles);
   angular?: boolean | OptionsOverrides;
   antislop?: boolean | OptionsAntislop;
   markdown?: boolean | OptionsMarkdown;
-  mdx?: boolean | OptionsOverrides;
+  mdx?: boolean | (OptionsOverrides & OptionsFiles);
   stylistic?: boolean | (StylisticConfig & OptionsOverrides);
   regexp?: boolean | (OptionsRegExp & OptionsOverrides);
   react?: boolean | OptionsReact;
-  nextjs?: boolean | OptionsOverrides;
-  solid?: boolean | OptionsOverrides;
-  svelte?: boolean | OptionsOverrides;
+  nextjs?: boolean | (OptionsOverrides & OptionsFiles);
+  solid?: boolean | (OptionsOverrides & OptionsFiles);
+  svelte?: boolean | (OptionsOverrides & OptionsFiles);
   unocss?: boolean | OptionsUnoCSS;
   pnpm?: boolean | OptionsPnpm;
   formatters?: boolean | OptionsFormatters;
@@ -90,7 +90,7 @@ export interface OptionsJSX {
   a11y?: boolean | OptionsJSXA11y;
 }
 export interface OptionsJSXA11y extends OptionsOverrides {}
-export interface OptionsMarkdown extends OptionsOverrides {
+export interface OptionsMarkdown extends OptionsOverrides, OptionsFiles {
   gfm?: boolean;
   overridesMarkdown?: TypedFlatConfigItem['rules'];
 }
@@ -106,7 +106,7 @@ export interface OptionsPnpm extends OptionsIsInEditor, OptionsStylistic {
 export interface OptionsProjectType {
   type?: 'app' | 'lib';
 }
-export interface OptionsReact extends OptionsOverrides {}
+export interface OptionsReact extends OptionsOverrides, OptionsFiles {}
 export interface OptionsRegExp {
   level?: 'error' | 'warn';
 }
@@ -141,7 +141,7 @@ export interface OptionsUnoCSS extends OptionsOverrides {
   attributify?: boolean;
   strict?: boolean;
 }
-export interface OptionsVue extends OptionsOverrides {
+export interface OptionsVue extends OptionsOverrides, OptionsFiles {
   sfcBlocks?: boolean | Options;
   vueVersion?: 2 | 3;
   a11y?: boolean;
@@ -2720,7 +2720,7 @@ export interface StylisticOptions extends StylisticConfig, OptionsOverrides {
 // #region Types
 export type Awaitable<T> = T | Promise<T>;
 export type ConfigNames = 'antfu/gitignore' | 'antfu/ignores' | 'antfu/javascript/setup' | 'antfu/javascript/rules' | 'antfu/eslint-comments/rules' | 'antfu/command/rules' | 'antfu/perfectionist/setup' | 'antfu/node/setup' | 'antfu/node/rules' | 'antfu/jsdoc/setup' | 'antfu/jsdoc/rules' | 'antfu/imports/rules' | 'antfu/e18e/rules' | 'antfu/unicorn/setup' | 'antfu/unicorn/rules' | 'antfu/jsx/setup' | 'antfu/typescript/setup' | 'antfu/typescript/parser' | 'antfu/typescript/type-aware-parser' | 'antfu/typescript/rules' | 'antfu/typescript/rules-type-aware' | 'antfu/typescript/erasable-syntax-only' | 'antfu/antislop/setup' | 'antfu/antislop/rules/universal' | 'antfu/antislop/rules/javascript' | 'antfu/stylistic/rules' | 'antfu/regexp/rules' | 'antfu/test/setup' | 'antfu/test/rules' | 'antfu/vue/setup' | 'antfu/vue/rules' | 'antfu/react/setup' | 'antfu/react/rules' | 'antfu/react/typescript' | 'antfu/react/type-aware-rules' | 'antfu/nextjs/setup' | 'antfu/nextjs/rules' | 'antfu/solid/setup' | 'antfu/solid/rules' | 'antfu/svelte/setup' | 'antfu/svelte/rules' | 'antfu/unocss' | 'antfu/astro/setup' | 'antfu/astro/rules' | 'antfu/angular/setup' | 'antfu/angular/rules/ts' | 'antfu/angular/rules/template' | 'antfu/jsonc/setup' | 'antfu/jsonc/rules' | 'antfu/sort/package-json' | 'antfu/sort/tsconfig-json' | 'antfu/pnpm/package-json' | 'antfu/pnpm/pnpm-workspace-yaml' | 'antfu/pnpm/pnpm-workspace-yaml-stylistic' | 'antfu/pnpm/pnpm-workspace-yaml-sort' | 'antfu/yaml/setup' | 'antfu/yaml/rules' | 'antfu/toml/setup' | 'antfu/toml/rules' | 'antfu/markdown/setup' | 'antfu/markdown/processor' | 'antfu/markdown/parser' | 'antfu/markdown/rules' | 'antfu/markdown/disables/code' | 'antfu/formatter/setup' | 'antfu/formatter/css' | 'antfu/formatter/scss' | 'antfu/formatter/less' | 'antfu/formatter/html' | 'antfu/formatter/xml' | 'antfu/formatter/svg' | 'antfu/formatter/markdown' | 'antfu/formatter/mdx' | 'antfu/formatter/astro' | 'antfu/formatter/astro/disables' | 'antfu/formatter/graphql' | 'antfu/mdx/setup' | 'antfu/mdx/rules' | 'antfu/mdx/disables/code' | 'antfu/disables/scripts' | 'antfu/disables/cli' | 'antfu/disables/bin' | 'antfu/disables/dts' | 'antfu/disables/cjs' | 'antfu/disables/config-files';
-export type OptionsTypescript = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly) | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly);
+export type OptionsTypescript = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly & OptionsFiles) | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly & OptionsFiles);
 export type ResolvedOptions<T> = T extends boolean ? never : NonNullable<T>;
 export type Rules = Record<string, Linter.RuleEntry<any> | undefined> & RuleOptions;
 export type TypedFlatConfigItem = Omit<ConfigWithExtends, 'plugins' | 'rules'> & {

@@ -283,6 +283,7 @@ export function antfu(
   if (options.test ?? true) {
     configs.push(
       test({
+        ...resolveSubOptions(options, 'test'),
         isInEditor,
         overrides: getOverrides(options, 'test'),
       }),
@@ -301,9 +302,10 @@ export function antfu(
   }
 
   if (enableReact) {
+    const { files: _tsFiles, ...reactTypescriptOptions } = typescriptOptions
     configs.push(
       react({
-        ...typescriptOptions,
+        ...reactTypescriptOptions,
         ...resolveSubOptions(options, 'react'),
         overrides: getOverrides(options, 'react'),
         tsconfigPath,
@@ -314,6 +316,7 @@ export function antfu(
   if (enableNextjs) {
     configs.push(
       nextjs({
+        ...resolveSubOptions(options, 'nextjs'),
         overrides: getOverrides(options, 'nextjs'),
       }),
     )
@@ -322,6 +325,7 @@ export function antfu(
   if (enableSolid) {
     configs.push(
       solid({
+        ...resolveSubOptions(options, 'solid'),
         overrides: getOverrides(options, 'solid'),
         tsconfigPath,
         typescript: !!enableTypeScript,
@@ -332,6 +336,7 @@ export function antfu(
   if (enableSvelte) {
     configs.push(
       svelte({
+        ...resolveSubOptions(options, 'svelte'),
         overrides: getOverrides(options, 'svelte'),
         stylistic: stylisticOptions,
         typescript: !!enableTypeScript,
@@ -351,6 +356,7 @@ export function antfu(
   if (enableAstro) {
     configs.push(
       astro({
+        ...resolveSubOptions(options, 'astro'),
         overrides: getOverrides(options, 'astro'),
         stylistic: stylisticOptions,
       }),
@@ -366,6 +372,7 @@ export function antfu(
   if (options.jsonc ?? true) {
     configs.push(
       jsonc({
+        ...resolveSubOptions(options, 'jsonc'),
         overrides: getOverrides(options, 'jsonc'),
         stylistic: stylisticOptions,
       }),
@@ -390,6 +397,7 @@ export function antfu(
   if (options.yaml ?? true) {
     configs.push(
       yaml({
+        ...resolveSubOptions(options, 'yaml'),
         overrides: getOverrides(options, 'yaml'),
         stylistic: stylisticOptions,
       }),
@@ -399,6 +407,7 @@ export function antfu(
   if (options.toml ?? true) {
     configs.push(
       toml({
+        ...resolveSubOptions(options, 'toml'),
         overrides: getOverrides(options, 'toml'),
         stylistic: stylisticOptions,
       }),
@@ -408,6 +417,7 @@ export function antfu(
   if (options.markdown ?? true) {
     configs.push(
       markdown({
+        ...resolveSubOptions(options, 'markdown'),
         componentExts,
         overrides: getOverrides(options, 'markdown'),
       }),
@@ -428,6 +438,7 @@ export function antfu(
   if (enableMdx) {
     configs.push(
       mdx({
+        ...resolveSubOptions(options, 'mdx'),
         componentExts,
         overrides: getOverrides(options, 'mdx'),
       }),
