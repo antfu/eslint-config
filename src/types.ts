@@ -42,7 +42,7 @@ export interface OptionsFiles {
   files?: string[]
 }
 
-export interface OptionsVue extends OptionsOverrides {
+export interface OptionsVue extends OptionsOverrides, OptionsFiles {
   /**
    * Create virtual files for Vue SFC blocks to enable linting.
    *
@@ -85,8 +85,8 @@ export interface OptionsJSX {
 }
 
 export type OptionsTypescript
-  = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly)
-    | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly)
+  = (OptionsTypeScriptWithTypes & OptionsOverrides & OptionsTypeScriptErasableOnly & OptionsFiles)
+    | (OptionsTypeScriptParserOptions & OptionsOverrides & OptionsTypeScriptErasableOnly & OptionsFiles)
 
 export interface OptionsFormatters {
   /**
@@ -245,7 +245,7 @@ export interface OptionsUnicorn extends OptionsOverrides {
   allRecommended?: boolean
 }
 
-export interface OptionsMarkdown extends OptionsOverrides {
+export interface OptionsMarkdown extends OptionsOverrides, OptionsFiles {
   /**
    * Enable GFM (GitHub Flavored Markdown) support.
    *
@@ -380,7 +380,7 @@ export interface OptionsUnoCSS extends OptionsOverrides {
   strict?: boolean
 }
 
-export interface OptionsReact extends OptionsOverrides {
+export interface OptionsReact extends OptionsOverrides, OptionsFiles {
 }
 
 export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType {
@@ -485,7 +485,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default true
    */
-  test?: boolean | OptionsOverrides
+  test?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable Vue support.
@@ -499,21 +499,21 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default true
    */
-  jsonc?: boolean | OptionsOverrides
+  jsonc?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable YAML support.
    *
    * @default true
    */
-  yaml?: boolean | OptionsOverrides
+  yaml?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable TOML support.
    *
    * @default true
    */
-  toml?: boolean | OptionsOverrides
+  toml?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable ASTRO support.
@@ -526,7 +526,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default false
    */
-  astro?: boolean | OptionsOverrides
+  astro?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable Angular support.
@@ -578,7 +578,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default false
    */
-  mdx?: boolean | OptionsOverrides
+  mdx?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable stylistic rules.
@@ -615,7 +615,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default false
    */
-  nextjs?: boolean | OptionsOverrides
+  nextjs?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable solid rules.
@@ -625,7 +625,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default false
    */
-  solid?: boolean | OptionsOverrides
+  solid?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable svelte rules.
@@ -635,7 +635,7 @@ export interface OptionsConfig extends OptionsComponentExts, OptionsProjectType 
    *
    * @default false
    */
-  svelte?: boolean | OptionsOverrides
+  svelte?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enable unocss rules.
